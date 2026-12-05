@@ -9,6 +9,7 @@ import {
   ensureChartJsRegistered,
   resolveCssColor,
   isArabicLocale,
+  useDocumentThemeKey,
 } from "../lib/chartjs";
 import { ChartShell } from "./chart-shell";
 
@@ -35,7 +36,6 @@ export interface ChartBarProps {
   /** Domain max for the track; defaults to the largest item value. */
   max?: number;
   className?: string;
-  height?: number;
   interactive?: boolean;
 }
 
@@ -56,70 +56,33 @@ export const chartBarDemoItems: ChartBarItem[] = [
   { key: "e", label: "Category E", labelAr: "الفئة هـ", value: 70, tone: "info" },
 ];
 
-/**
- * Figma ChartBar (`40:187`) — Chart.js horizontal `bar` (`indexAxis: "y"`)
- * with a stacked muted track dataset to approximate the pill track + fill.
- * RTL: `scales.y.reverse` keeps first category at the top reading order.
- */
-export function ChartBar({
-  title = "Top categories",
-  titleAr = "أعلى الفئات",
-  locale,
-  items,
-  max,
-  className,
-  height = 220,
-  interactive = true,
-}: ChartBarProps) {
+type RowColors = { fill: string; track: string };
+
+function ChartBarTrack({
+  value,
+  domain,
+  fill,
+  track,
+  isAr,
+  interactive,
+  ariaLabel,
+}: {
+  value: number;
+  domain: number;
+  fill: string;
+  track: string;
+  isAr: boolean;
+  interactive: boolean;
+  ariaLabel: string;
+}) {
   ensureChartJsRegistered();
-  const isAr = isArabicLocale(locale);
-  const heading = isAr ? titleAr : title;
-  const rootRef = React.useRef<HTMLDivElement>(null);
-  const domain = max ?? Math.max(...items.map((item) => item.value), 1);
-
-  const [colors, setColors] = React.useState({
-    fills: items.map(() => CHART_TOKEN_FALLBACKS.chart1),
-    track: CHART_TOKEN_FALLBACKS.muted,
-    muted: CHART_TOKEN_FALLBACKS.mutedForeground,
-    foreground: CHART_TOKEN_FALLBACKS.foreground,
-  });
-
-  React.useLayoutEffect(() => {
-    const el = rootRef.current;
-    setColors({
-      fills: items.map((item) =>
-        resolveCssColor(
-          TONE_VAR[item.tone ?? "primary"],
-          CHART_TOKEN_FALLBACKS.chart1,
-          el,
-        ),
-      ),
-      track: resolveCssColor("var(--muted)", CHART_TOKEN_FALLBACKS.muted, el),
-      muted: resolveCssColor(
-        "var(--muted-foreground)",
-        CHART_TOKEN_FALLBACKS.mutedForeground,
-        el,
-      ),
-      foreground: resolveCssColor(
-        "var(--foreground)",
-        CHART_TOKEN_FALLBACKS.foreground,
-        el,
-      ),
-    });
-  }, [items, locale]);
-
-  const labels = items.map((item) => {
-    const label = isAr && item.labelAr != null ? item.labelAr : item.label;
-    return typeof label === "string" ? label : item.key;
-  });
-
   const chartData: ChartData<"bar"> = {
-    labels,
+    labels: [""],
     datasets: [
       {
         label: "value",
-        data: items.map((item) => item.value),
-        backgroundColor: colors.fills,
+        data: [value],
+        backgroundColor: fill,
         borderSkipped: false,
         borderRadius: Number.MAX_VALUE,
         barThickness: 12,
@@ -127,8 +90,8 @@ export function ChartBar({
       },
       {
         label: "remainder",
-        data: items.map((item) => Math.max(0, domain - item.value)),
-        backgroundColor: colors.track,
+        data: [Math.max(0, domain - value)],
+        backgroundColor: track,
         borderSkipped: false,
         borderRadius: Number.MAX_VALUE,
         barThickness: 12,
@@ -142,15 +105,12 @@ export function ChartBar({
     responsive: true,
     maintainAspectRatio: false,
     animation: interactive ? undefined : false,
-    locale: isAr ? "ar" : "en-US",
     plugins: {
       legend: { display: false },
       tooltip: {
         rtl: isAr,
         filter: (item) => item.datasetIndex === 0,
-        callbacks: {
-          label: (ctx) => `${ctx.parsed.x}`,
-        },
+        callbacks: { label: (ctx) => `${ctx.parsed.x}` },
       },
     },
     scales: {
@@ -165,32 +125,93 @@ export function ChartBar({
       },
       y: {
         stacked: true,
-        reverse: false,
+        display: false,
         border: { display: false },
         grid: { display: false },
-        ticks: {
-          color: colors.foreground,
-          font: { size: 12, family: "inherit", weight: 500 },
-          crossAlign: isAr ? "far" : "near",
-        },
       },
     },
   };
 
   return (
+    <div className="h-3 w-full" role="meter" aria-valuemin={0} aria-valuemax={domain} aria-valuenow={value} aria-label={ariaLabel}>
+      <Bar data={chartData} options={options} />
+    </div>
+  );
+}
+
+/**
+ * Figma ChartBar (`40:187`) — label above full-width pill track (HTML),
+ * fill via Chart.js horizontal stacked bar (no Y-axis ticks → no clipping).
+ */
+export function ChartBar({
+  title = "Top categories",
+  titleAr = "أعلى الفئات",
+  locale,
+  items,
+  max,
+  className,
+  interactive = true,
+}: ChartBarProps) {
+  const isAr = isArabicLocale(locale);
+  const heading = isAr ? titleAr : title;
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const themeKey = useDocumentThemeKey();
+  const domain = max ?? Math.max(...items.map((item) => item.value), 1);
+
+  const [rowColors, setRowColors] = React.useState<RowColors[]>(() =>
+    items.map(() => ({
+      fill: CHART_TOKEN_FALLBACKS.chart1,
+      track: CHART_TOKEN_FALLBACKS.muted,
+    })),
+  );
+
+  React.useLayoutEffect(() => {
+    const el = rootRef.current;
+    setRowColors(
+      items.map((item) => ({
+        fill: resolveCssColor(
+          TONE_VAR[item.tone ?? "primary"],
+          CHART_TOKEN_FALLBACKS.chart1,
+          el,
+        ),
+        track: resolveCssColor("var(--muted)", CHART_TOKEN_FALLBACKS.muted, el),
+      })),
+    );
+  }, [items, locale, themeKey]);
+
+  return (
     <ChartShell title={heading} className={cn("gap-3.5", className)}>
       <div
         ref={rootRef}
-        data-slot="chart-bar-canvas"
-        className="relative w-full"
-        style={{ height }}
+        data-slot="chart-bar-list"
+        className="flex w-full flex-col gap-3.5"
         dir={isAr ? "rtl" : "ltr"}
       >
-        <Bar
-          data={chartData}
-          options={options}
-          aria-label={typeof heading === "string" ? heading : "Bar chart"}
-        />
+        {items.map((item, i) => {
+          const label =
+            isAr && item.labelAr != null ? item.labelAr : item.label;
+          const labelText = typeof label === "string" ? label : item.key;
+          const colors = rowColors[i] ?? {
+            fill: CHART_TOKEN_FALLBACKS.chart1,
+            track: CHART_TOKEN_FALLBACKS.muted,
+          };
+          return (
+            <div key={item.key} className="flex w-full flex-col gap-1">
+              <span className="text-xs font-medium text-foreground">
+                {label}
+              </span>
+              <ChartBarTrack
+                value={item.value}
+                domain={domain}
+                fill={colors.fill}
+                track={colors.track}
+                isAr={isAr}
+                interactive={interactive}
+                ariaLabel={labelText}
+              />
+            </div>
+          );
+        })}
       </div>
     </ChartShell>
   );

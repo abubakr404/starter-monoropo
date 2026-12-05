@@ -10,6 +10,7 @@ import {
   ensureChartJsRegistered,
   resolveCssColor,
   isArabicLocale,
+  useDocumentThemeKey,
   type ChartSeriesMap,
 } from "../lib/chartjs";
 import { ChartShell, type ChartLegendItem } from "./chart-shell";
@@ -65,6 +66,7 @@ export function ChartLine({
   const isAr = isArabicLocale(locale);
   const heading = isAr ? titleAr : title;
   const rootRef = React.useRef<HTMLDivElement>(null);
+  const themeKey = useDocumentThemeKey();
   const seriesKeys = ["seriesA", "seriesB"] as const;
 
   const [palette, setPalette] = React.useState({
@@ -98,7 +100,7 @@ export function ChartLine({
         el,
       ),
     });
-  }, [config, locale]);
+  }, [config, locale, themeKey]);
 
   const legend: ChartLegendItem[] = seriesKeys.map((key) => ({
     key,

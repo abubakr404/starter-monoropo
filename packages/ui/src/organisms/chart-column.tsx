@@ -10,21 +10,25 @@ import {
   ensureChartJsRegistered,
   resolveCssColor,
   isArabicLocale,
+  useDocumentThemeKey,
   type ChartSeriesMap,
 } from "../lib/chartjs";
 import { ChartShell, type ChartLegendItem } from "./chart-shell";
 
-export type ChartColumnDatum = Record<string, string | number>;
+export type ChartColumnSeriesKey = "seriesA" | "seriesB";
 
-export interface ChartColumnProps<T extends ChartColumnDatum = ChartColumnDatum> {
+/** One vertical bar — Figma ChartColumn uses alternating singles, not groups. */
+export type ChartColumnBar = {
+  period: string;
+  value: number;
+  series: ChartColumnSeriesKey;
+};
+
+export interface ChartColumnProps {
   title?: React.ReactNode;
   titleAr?: React.ReactNode;
   locale?: "en" | "ar";
-  data: T[];
-  /** Category field (x-axis labels). */
-  index: keyof T & string;
-  /** Series keys; defaults to keys of `config`. */
-  keys?: string[];
+  data: ChartColumnBar[];
   config?: ChartSeriesMap;
   className?: string;
   height?: number;
@@ -38,48 +42,49 @@ const DEFAULT_CONFIG: ChartSeriesMap = {
   seriesB: { label: "Series B", color: "var(--chart-2)" },
 };
 
-/** Demo data aligned with Figma ChartColumn specimen (`40:152`). */
-export const chartColumnDemoData = [
-  { period: "Jan", seriesA: 48, seriesB: 36 },
-  { period: "Feb", seriesA: 64, seriesB: 72 },
-  { period: "Mar", seriesA: 96, seriesB: 58 },
-  { period: "Apr", seriesA: 72, seriesB: 64 },
-  { period: "May", seriesA: 112, seriesB: 80 },
-  { period: "Jun", seriesA: 88, seriesB: 70 },
-] as const;
+/**
+ * Demo aligned with Figma `40:152`: six alternating single bars (A/B/A/B/A/B),
+ * heights from the specimen. Labels Jan–Jun align under every bar (no
+ * `justify-end` empty leading slots from the Figma layout quirk).
+ */
+export const chartColumnDemoData: ChartColumnBar[] = [
+  { period: "Jan", value: 48, series: "seriesA" },
+  { period: "Feb", value: 72, series: "seriesB" },
+  { period: "Mar", value: 96, series: "seriesA" },
+  { period: "Apr", value: 64, series: "seriesB" },
+  { period: "May", value: 112, series: "seriesA" },
+  { period: "Jun", value: 80, series: "seriesB" },
+];
 
 /**
  * Figma ChartColumn (`40:152` / section `41:318`) — Chart.js vertical `bar`
- * (grouped columns), token colors, RTL-aware axis via `scales.x.reverse`.
+ * with one dataset of alternating series colors (not grouped 2×N).
  */
-export function ChartColumn<T extends ChartColumnDatum = ChartColumnDatum>({
+export function ChartColumn({
   title = "Series by period",
   titleAr = "السلاسل حسب الفترة",
   locale,
   data,
-  index,
   config = DEFAULT_CONFIG,
-  keys,
   className,
   height = 160,
   showLegend = true,
   interactive = true,
-}: ChartColumnProps<T>) {
+}: ChartColumnProps) {
   ensureChartJsRegistered();
   const isAr = isArabicLocale(locale);
   const heading = isAr ? titleAr : title;
   const rootRef = React.useRef<HTMLDivElement>(null);
-  const seriesKeys = React.useMemo(
-    () => keys ?? Object.keys(config),
-    [keys, config],
-  );
+  const themeKey = useDocumentThemeKey();
 
   const [palette, setPalette] = React.useState<{
-    series: string[];
+    seriesA: string;
+    seriesB: string;
     muted: string;
     foreground: string;
   }>(() => ({
-    series: seriesKeys.map(() => CHART_TOKEN_FALLBACKS.chart1),
+    seriesA: CHART_TOKEN_FALLBACKS.chart1,
+    seriesB: CHART_TOKEN_FALLBACKS.chart2,
     muted: CHART_TOKEN_FALLBACKS.mutedForeground,
     foreground: CHART_TOKEN_FALLBACKS.foreground,
   }));
@@ -87,12 +92,15 @@ export function ChartColumn<T extends ChartColumnDatum = ChartColumnDatum>({
   React.useLayoutEffect(() => {
     const el = rootRef.current;
     setPalette({
-      series: seriesKeys.map((key, i) =>
-        resolveCssColor(
-          config[key]?.color ?? `var(--chart-${(i % 5) + 1})`,
-          i === 0 ? CHART_TOKEN_FALLBACKS.chart1 : CHART_TOKEN_FALLBACKS.chart2,
-          el,
-        ),
+      seriesA: resolveCssColor(
+        config.seriesA?.color ?? "var(--chart-1)",
+        CHART_TOKEN_FALLBACKS.chart1,
+        el,
+      ),
+      seriesB: resolveCssColor(
+        config.seriesB?.color ?? "var(--chart-2)",
+        CHART_TOKEN_FALLBACKS.chart2,
+        el,
       ),
       muted: resolveCssColor(
         "var(--muted-foreground)",
@@ -105,27 +113,39 @@ export function ChartColumn<T extends ChartColumnDatum = ChartColumnDatum>({
         el,
       ),
     });
-  }, [config, seriesKeys, locale]);
+  }, [config, locale, themeKey]);
 
-  const legend: ChartLegendItem[] = seriesKeys.map((key, i) => ({
-    key,
-    label: config[key]?.label ?? key,
-    color: palette.series[i],
-  }));
+  const legend: ChartLegendItem[] = [
+    {
+      key: "seriesA",
+      label: config.seriesA?.label ?? "Series A",
+      color: palette.seriesA,
+    },
+    {
+      key: "seriesB",
+      label: config.seriesB?.label ?? "Series B",
+      color: palette.seriesB,
+    },
+  ];
 
-  const labels = data.map((row) => String(row[index] ?? ""));
+  const barColors = data.map((row) =>
+    row.series === "seriesA" ? palette.seriesA : palette.seriesB,
+  );
+
   const chartData: ChartData<"bar"> = {
-    labels,
-    datasets: seriesKeys.map((key, i) => ({
-      label: config[key]?.label ?? key,
-      data: data.map((row) => Number(row[key] ?? 0)),
-      backgroundColor: palette.series[i],
-      borderRadius: 4,
-      borderSkipped: false,
-      maxBarThickness: 28,
-      categoryPercentage: 0.7,
-      barPercentage: 0.85,
-    })),
+    labels: data.map((row) => row.period),
+    datasets: [
+      {
+        label: "value",
+        data: data.map((row) => row.value),
+        backgroundColor: barColors,
+        borderRadius: 4,
+        borderSkipped: false,
+        maxBarThickness: 28,
+        categoryPercentage: 0.85,
+        barPercentage: 0.9,
+      },
+    ],
   };
 
   const options: ChartOptions<"bar"> = {

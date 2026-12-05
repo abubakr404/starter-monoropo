@@ -5,13 +5,19 @@ import { figmaComponentNodes } from "../theme/figma-bridge";
 import { themeTokenGroups } from "../theme/tokens";
 
 describe("charts batch", () => {
-  it("ships ChartColumn demo rows for six periods", () => {
+  it("ships ChartColumn as six alternating singles (not grouped pairs)", () => {
     expect(chartColumnDemoData).toHaveLength(6);
-    expect(chartColumnDemoData[0]).toMatchObject({
-      period: "Jan",
-      seriesA: expect.any(Number),
-      seriesB: expect.any(Number),
-    });
+    expect(chartColumnDemoData.map((row) => row.series)).toEqual([
+      "seriesA",
+      "seriesB",
+      "seriesA",
+      "seriesB",
+      "seriesA",
+      "seriesB",
+    ]);
+    expect(chartColumnDemoData.every((row) => row.value > 0)).toBe(true);
+    expect(chartColumnDemoData[0]?.period).toBe("Jan");
+    expect(chartColumnDemoData[5]?.period).toBe("Jun");
   });
 
   it("ships ChartBar demo categories with positive values", () => {

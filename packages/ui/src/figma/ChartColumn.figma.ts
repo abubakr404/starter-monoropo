@@ -7,11 +7,7 @@ figma.selectedInstance;
 
 export default {
   example: figma.code`
-    <ChartColumn
-      title="Series by period"
-      data={chartColumnDemoData}
-      index="period"
-    />
+    <ChartColumn title="Series by period" data={chartColumnDemoData} />
   `,
   imports: [
     'import { ChartColumn, chartColumnDemoData } from "@starter-monoropo/ui/organisms/chart-column"',

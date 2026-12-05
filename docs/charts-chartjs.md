@@ -25,8 +25,8 @@ Honest note: the first charts commit targeted “chart3d.js”; the user clarifi
 | Component | Chart.js type | Figma |
 |-----------|---------------|-------|
 | `ChartShell` | Card chrome | Charts card |
-| `ChartColumn` | `bar` (vertical, grouped) | `40:152` |
-| `ChartBar` | `bar` + `indexAxis: "y"` (stacked value + muted track) | `40:187` |
+| `ChartColumn` | `bar` — **six alternating singles** (A/B colors), labels under each bar | `40:152` |
+| `ChartBar` | HTML label above track + Chart.js horizontal stacked pill (`indexAxis: "y"`) | `40:187` |
 | `ChartLine` | `line` | Optional (not on `41:318`) |
 
 Code Connect helpers: `figma/ChartColumn.figma.ts`, `figma/ChartBar.figma.ts`.
@@ -35,10 +35,14 @@ Code Connect helpers: `figma/ChartColumn.figma.ts`, `figma/ChartBar.figma.ts`.
 
 - Shell title/legend follow `dir`
 - Column/Line: `scales.x.reverse` when Arabic
-- Bar: `scales.x.reverse` so fills grow from inline-start; category labels stay top-to-bottom
+- Bar: HTML labels above tracks; fills grow from inline-start via `scales.x.reverse`
+
+## Dark mode
+
+Canvas colors re-resolve when `html` class/dir changes (`useDocumentThemeKey`) so Series A (`--chart-1`) stays visible after theme flips.
 
 ## Demo / QA
 
 - `/qa-charts?theme=light|dark&locale=en|ar`
 - Capture: `scripts/capture-qa-charts.mjs`
-- Screenshots: store `media/implement-ds/charts/`
+- Screenshots: store `media/implement-ds/charts/` (+ `charts-fix/` after G10 remediation)

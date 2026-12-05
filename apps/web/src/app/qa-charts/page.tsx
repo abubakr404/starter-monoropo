@@ -39,7 +39,11 @@ function applyDocumentMode(mode: Mode) {
 }
 
 function useModeFromQuery(): Mode {
-  const [mode, setMode] = React.useState<Mode>(readMode);
+  const [mode, setMode] = React.useState<Mode>(() => {
+    const next = readMode();
+    if (typeof document !== "undefined") applyDocumentMode(next);
+    return next;
+  });
   React.useLayoutEffect(() => {
     const next = readMode();
     setMode(next);
@@ -91,8 +95,7 @@ export default function QaChartsPage() {
           <div data-qa="chart-column-inner" className="inline-block">
             <ChartColumn
               locale={locale}
-              data={[...chartColumnDemoData]}
-              index="period"
+              data={chartColumnDemoData}
               interactive={false}
             />
           </div>
@@ -100,7 +103,7 @@ export default function QaChartsPage() {
 
         <Panel
           id="chart-bar"
-          title="ChartBar (40:187) · Chart.js bar (indexAxis y)"
+          title="ChartBar (40:187) · label above track"
         >
           <div data-qa="chart-bar-inner" className="inline-block">
             <ChartBar

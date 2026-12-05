@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   ArcElement,
   BarElement,
@@ -63,6 +64,26 @@ export function isArabicLocale(locale?: "en" | "ar"): boolean {
   if (locale === "en") return false;
   if (typeof document === "undefined") return false;
   return document.documentElement.dir === "rtl";
+}
+
+/**
+ * Bumps when `html` class / dir / data-theme changes so canvas colors
+ * re-resolve after dark mode is applied (child effects can run first).
+ */
+export function useDocumentThemeKey(): number {
+  const [key, setKey] = React.useState(0);
+  React.useLayoutEffect(() => {
+    const root = document.documentElement;
+    const bump = () => setKey((n) => n + 1);
+    bump();
+    const obs = new MutationObserver(bump);
+    obs.observe(root, {
+      attributes: true,
+      attributeFilter: ["class", "dir", "data-theme", "lang", "style"],
+    });
+    return () => obs.disconnect();
+  }, []);
+  return key;
 }
 
 /** Shared Chart.js defaults: no legend (shell owns it), token-aware ticks, RTL-aware. */
