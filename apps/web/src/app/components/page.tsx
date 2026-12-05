@@ -61,6 +61,13 @@ import {
   ChartSparkline,
   chartSparklineDemoValues,
 } from "@starter-monoropo/ui/organisms/chart-sparkline";
+import { RatingsSummary } from "@starter-monoropo/ui/organisms/ratings-summary";
+import { ListingCard } from "@starter-monoropo/ui/organisms/listing-card";
+import { BookingCard } from "@starter-monoropo/ui/organisms/booking-card";
+import { ReviewCard } from "@starter-monoropo/ui/organisms/review-card";
+import { PromoCard } from "@starter-monoropo/ui/organisms/promo-card";
+import { HostCard } from "@starter-monoropo/ui/organisms/host-card";
+import { WalletCard } from "@starter-monoropo/ui/organisms/wallet-card";
 import { AppShell } from "@starter-monoropo/ui/templates/app-shell";
 import { ProductLayout } from "@starter-monoropo/ui/templates/product-layout";
 import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
@@ -74,7 +81,8 @@ type CategoryId =
   | "chips"
   | "empty"
   | "shells"
-  | "charts";
+  | "charts"
+  | "domain";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -92,6 +100,7 @@ const CATEGORIES: {
   { id: "empty", label: "Empty states", labelAr: "حالات فارغة", icon: ImageIcon },
   { id: "shells", label: "Shells", labelAr: "الهياكل", icon: House },
   { id: "charts", label: "Charts", labelAr: "الرسوم", icon: Settings },
+  { id: "domain", label: "Domain cards", labelAr: "بطاقات المجال", icon: ImageIcon },
 ];
 
 function Panel({
@@ -307,6 +316,80 @@ function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function DomainCardsPanel({ locale }: { locale: "en" | "ar" }) {
+  const [favorited, setFavorited] = React.useState(true);
+  const [masked, setMasked] = React.useState(false);
+
+  return (
+    <Panel title="Domain cards" titleAr="بطاقات المجال" locale={locale}>
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            RatingsSummary · 54:309
+          </p>
+          <RatingsSummary locale={locale} />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            ListingCard · 80:49
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <ListingCard locale={locale} layout="vertical" />
+            <ListingCard
+              locale={locale}
+              layout="horizontal"
+              favorited={favorited}
+              onFavoriteToggle={() => setFavorited((v) => !v)}
+            />
+            <ListingCard locale={locale} layout="compact" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            BookingCard · 46:6
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <BookingCard locale={locale} status="confirmed" />
+            <BookingCard locale={locale} status="pending" />
+            <BookingCard locale={locale} status="cancelled" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            ReviewCard · 80:149
+          </p>
+          <ReviewCard locale={locale} />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            PromoCard · 80:177
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <PromoCard locale={locale} />
+            <PromoCard locale={locale} selected />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            HostCard · 80:211
+          </p>
+          <HostCard locale={locale} />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            WalletCard · 80:225
+          </p>
+          <WalletCard
+            locale={locale}
+            masked={masked}
+            onToggleMask={() => setMasked((v) => !v)}
+          />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
 function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
   return (
     <Panel title="Charts" titleAr="الرسوم البيانية" locale={locale}>
@@ -393,6 +476,8 @@ function CategoryContent({
       return <ShellsPanel locale={locale} />;
     case "charts":
       return <ChartsPanel locale={locale} />;
+    case "domain":
+      return <DomainCardsPanel locale={locale} />;
     default:
       return null;
   }

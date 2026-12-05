@@ -255,4 +255,11 @@ export const figmaComponentNodes = {
   ChartPie: "83:169",
   ChartDonut: "83:205",
   ChartSparkline: "83:211",
+  RatingsSummary: "54:309",
+  ListingCard: "80:49",
+  BookingCard: "46:6",
+  ReviewCard: "80:149",
+  PromoCard: "80:177",
+  HostCard: "80:211",
+  WalletCard: "80:225",
 } as const;
