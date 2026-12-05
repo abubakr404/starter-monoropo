@@ -4,37 +4,80 @@
  * used by the Starter Monorepo Design System Figma file.
  *
  * Figma file: https://www.figma.com/design/yw5Yit1ljqnVWiWWjDAAlJ/Starter-Monorepo-Design-System
+ * Foundations palette: node `124:2`
  */
 
 export const FIGMA_FILE_KEY = "yw5Yit1ljqnVWiWWjDAAlJ" as const;
 export const FIGMA_FILE_URL =
   "https://www.figma.com/design/yw5Yit1ljqnVWiWWjDAAlJ/Starter-Monorepo-Design-System" as const;
 
+/** Primitive shade scales (50–950) ↔ Figma Color collection */
+export const primitiveShadeBridge = {
+  "--ui-primary-50": "primitive/primary/50",
+  "--ui-primary-100": "primitive/primary/100",
+  "--ui-primary-200": "primitive/primary/200",
+  "--ui-primary-300": "primitive/primary/300",
+  "--ui-primary-400": "primitive/primary/400",
+  "--ui-primary-500": "primitive/primary/500",
+  "--ui-primary-600": "primitive/primary/600",
+  "--ui-primary-700": "primitive/primary/700",
+  "--ui-primary-800": "primitive/primary/800",
+  "--ui-primary-900": "primitive/primary/900",
+  "--ui-primary-950": "primitive/primary/950",
+  "--ui-secondary-50": "primitive/secondary/50",
+  "--ui-secondary-100": "primitive/secondary/100",
+  "--ui-secondary-500": "primitive/secondary/500",
+  "--ui-secondary-950": "primitive/secondary/950",
+  "--ui-grey-50": "primitive/grey/50",
+  "--ui-grey-500": "primitive/grey/500",
+  "--ui-grey-900": "primitive/grey/900",
+  "--ui-grey-950": "primitive/grey/950",
+  "--ui-info-500": "primitive/info/500",
+  "--ui-success-500": "primitive/success/500",
+  "--ui-warning-500": "primitive/warning/500",
+  "--ui-error-500": "primitive/error/500",
+} as const;
+
 /** Semantic color CSS vars ↔ Figma Color collection variable paths */
 export const colorTokenBridge = {
-  "--ui-background": "color/background",
-  "--ui-foreground": "color/foreground",
-  "--ui-card": "color/card",
-  "--ui-card-foreground": "color/card-foreground",
-  "--ui-primary": "color/primary",
-  "--ui-primary-foreground": "color/primary-foreground",
-  "--ui-secondary": "color/secondary",
-  "--ui-secondary-foreground": "color/secondary-foreground",
-  "--ui-muted": "color/muted",
-  "--ui-muted-foreground": "color/muted-foreground",
-  "--ui-accent": "color/accent",
-  "--ui-accent-foreground": "color/accent-foreground",
-  "--ui-destructive": "color/destructive",
-  "--ui-destructive-foreground": "color/destructive-foreground",
-  "--ui-success": "color/success",
-  "--ui-success-foreground": "color/success-foreground",
-  "--ui-warning": "color/warning",
-  "--ui-warning-foreground": "color/warning-foreground",
-  "--ui-info": "color/info",
-  "--ui-info-foreground": "color/info-foreground",
+  "--ui-background": "color/background/default",
+  "--ui-background-paper": "color/background/paper",
+  "--ui-background-neutral": "color/background/neutral",
+  "--ui-foreground": "color/text/primary",
+  "--ui-text-secondary": "color/text/secondary",
+  "--ui-text-disabled": "color/text/disabled",
+  "--ui-divider": "color/divider",
+  "--ui-card": "color/background/paper",
+  "--ui-card-foreground": "color/text/primary",
+  "--ui-primary": "color/primary/main",
+  "--ui-primary-main": "color/primary/main",
+  "--ui-primary-lighter": "color/primary/lighter",
+  "--ui-primary-light": "color/primary/light",
+  "--ui-primary-dark": "color/primary/dark",
+  "--ui-primary-darker": "color/primary/darker",
+  "--ui-primary-border": "color/primary/border",
+  "--ui-primary-contrast": "color/primary/contrastText",
+  "--ui-primary-foreground": "color/primary/contrastText",
+  "--ui-secondary": "color/secondary/main",
+  "--ui-secondary-main": "color/secondary/main",
+  "--ui-secondary-lighter": "color/secondary/lighter",
+  "--ui-secondary-foreground": "color/secondary/contrastText",
+  "--ui-muted": "color/background/neutral",
+  "--ui-muted-foreground": "color/text/secondary",
+  "--ui-accent": "color/primary/lighter",
+  "--ui-accent-foreground": "color/primary/main",
+  "--ui-destructive": "color/error/main",
+  "--ui-destructive-foreground": "color/error/contrastText",
+  "--ui-success": "color/success/main",
+  "--ui-success-foreground": "color/success/contrastText",
+  "--ui-warning": "color/warning/main",
+  "--ui-warning-foreground": "color/warning/contrastText",
+  "--ui-info": "color/info/main",
+  "--ui-info-foreground": "color/info/contrastText",
+  "--ui-error-main": "color/error/main",
   "--ui-border": "color/border",
-  "--ui-input": "color/input",
-  "--ui-ring": "color/ring",
+  "--ui-input": "color/border",
+  "--ui-ring": "color/primary/main",
 } as const;
 
 export const spacingTokenBridge = {
@@ -66,7 +109,7 @@ export const controlTokenBridge = {
   "--ui-control-lg": "control/lg",
 } as const;
 
-/** Figma component node ids used by Code Connect templates */
+/** Figma component node ids used by Code Connect templates / mapping helpers */
 export const figmaComponentNodes = {
   Button: "1:210",
   Input: "1:271",
@@ -86,7 +129,6 @@ export const figmaComponentNodes = {
   Alert: "5:58",
   Table: "5:71",
   IconButton: "5:86",
-  // Tour DS adaptations → Starter catalog (Selection & progress)
   Chip: "31:114",
   Fab: "31:121",
   ToggleGroup: "31:126",
@@ -97,7 +139,6 @@ export const figmaComponentNodes = {
   QuantityStepper: "31:173",
   AvatarGroup: "31:180",
   ButtonGroup: "31:187",
-  // Batch 2 — Media & pickers / Lists & menus
   CalendarDay: "36:33",
   DatePicker: "36:42",
   Upload: "36:68",
@@ -110,5 +151,16 @@ export const figmaComponentNodes = {
   MenuItem: "37:84",
   Snackbar: "37:95",
   SegmentedControl: "37:106",
-  CalendarMonth: "37:128",
+  CalendarMonth: "76:455",
+  IconTitle: "53:293",
+  IconMark: "54:267",
+  ButtonIcon: "54:287",
+  FormFieldPhone: "75:284",
+  EmptyState: "54:250",
+  AppShell: "47:2",
+  WebShell: "47:46",
+  HostSidebar: "52:9",
+  AppBar: "52:90",
+  ColorPalette: "124:2",
+  IconsBoard: "111:3",
 } as const;

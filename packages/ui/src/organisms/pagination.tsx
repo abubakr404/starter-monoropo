@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeft as ChevronLeft, CaretRight as ChevronRight } from "../icons";
 import { cn } from "../lib/utils";
 import { Button } from "../atoms/button";
 

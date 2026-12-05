@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeft as ChevronLeft, CaretRight as ChevronRight } from "../icons";
 import * as React from "react";
 import { DayPicker } from "react-day-picker";
 import { buttonVariants } from "./button";
@@ -9,7 +9,7 @@ import { cn } from "../lib/utils";
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
 /**
- * Token-driven calendar (Tour CalendarDay/Month → shadcn DayPicker).
+ * Token-driven calendar built on DayPicker with range + RTL-ready nav hooks.
  */
 export function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
   return (

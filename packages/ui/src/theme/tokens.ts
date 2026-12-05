@@ -5,6 +5,46 @@
  * Figma pairing: see `./figma-bridge.ts` and docs/figma-code-sync.md
  */
 export const themeTokenGroups = {
+  primitiveFamilies: [
+    "primary",
+    "secondary",
+    "grey",
+    "info",
+    "success",
+    "warning",
+    "error",
+  ],
+  shadeSteps: [
+    "50",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900",
+    "950",
+  ],
+  semanticRoles: [
+    "main",
+    "lighter",
+    "light",
+    "dark",
+    "darker",
+    "border",
+    "contrast",
+  ],
+  surfaces: [
+    "background",
+    "background-paper",
+    "background-neutral",
+    "foreground",
+    "text-secondary",
+    "text-disabled",
+    "divider",
+  ],
   colors: [
     "background",
     "foreground",
@@ -25,6 +65,8 @@ export const themeTokenGroups = {
 } as const;
 
 export type ThemeColor = (typeof themeTokenGroups.colors)[number];
+export type ShadeStep = (typeof themeTokenGroups.shadeSteps)[number];
+export type SemanticRole = (typeof themeTokenGroups.semanticRoles)[number];
 
 export {
   FIGMA_FILE_KEY,

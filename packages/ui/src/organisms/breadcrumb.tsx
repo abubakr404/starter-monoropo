@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { CaretRight as ChevronRight } from "../icons";
 import { cn } from "../lib/utils";
 
 export interface BreadcrumbItem {

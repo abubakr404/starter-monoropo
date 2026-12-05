@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Settings, User } from "lucide-react";
+import { LogOut, Settings, User } from "../icons";
 import {
   DropdownMenu,
   DropdownMenuContent,

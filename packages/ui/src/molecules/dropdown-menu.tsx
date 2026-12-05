@@ -1,7 +1,7 @@
 "use client";
 
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, CaretRight as ChevronRight } from "../icons";
 import * as React from "react";
 import { cn } from "../lib/utils";
 

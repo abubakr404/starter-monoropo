@@ -1,6 +1,6 @@
 "use client";
 
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "../icons";
 import * as React from "react";
 import { Button } from "./button";
 import { cn } from "../lib/utils";

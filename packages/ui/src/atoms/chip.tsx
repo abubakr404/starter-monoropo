@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 
 /**
- * Soft pill label adapted from Tour Chip — token tones, not Tour brand colors.
+ * Soft pill label with semantic tone tokens (lighter/main text contrast).
  */
 const chipVariants = cva(
   "inline-flex items-center justify-center gap-1.5 rounded-full border text-ui-xs font-medium transition-colors",

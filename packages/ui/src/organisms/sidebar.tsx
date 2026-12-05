@@ -3,12 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "../lib/utils";
-import {
-  LayoutDashboard,
-  Users,
-  Settings,
-  Bell,
-} from "lucide-react";
+import { LayoutDashboard, Users, Settings, Bell } from "../icons";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "../icons";
 import * as React from "react";
 import { Button } from "../atoms/button";
 

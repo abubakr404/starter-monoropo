@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
+import { Calendar as CalendarIcon } from "../icons";
 import * as React from "react";
 import { Calendar } from "../atoms/calendar";
 import { Button } from "../atoms/button";

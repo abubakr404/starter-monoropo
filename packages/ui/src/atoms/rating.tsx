@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Star } from "../icons";
 import * as React from "react";
 import { cn } from "../lib/utils";
 

@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon } from "../icons";
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { Spinner } from "./spinner";

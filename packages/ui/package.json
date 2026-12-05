@@ -13,7 +13,9 @@
     "./atoms/*": "./src/atoms/*.tsx",
     "./molecules/*": "./src/molecules/*.tsx",
     "./organisms/*": "./src/organisms/*.tsx",
-    "./templates/*": "./src/templates/*.tsx"
+    "./templates/*": "./src/templates/*.tsx",
+    "./icons": "./src/icons/index.ts",
+    "./icons/*": "./src/icons/*.tsx"
   },
   "scripts": {
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
@@ -26,6 +28,7 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-accordion": "^1.2.21",
     "@radix-ui/react-alert-dialog": "^1.2.1",
     "@radix-ui/react-aspect-ratio": "^1.2.0",
@@ -56,7 +59,6 @@
     "cmdk": "1.0.4",
     "date-fns": "4.1.0",
     "embla-carousel-react": "8.5.1",
-    "lucide-react": "^0.513.0",
     "react-day-picker": "9.4.3",
     "tailwind-merge": "^3.3.0"
   },
