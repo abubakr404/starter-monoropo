@@ -13,7 +13,7 @@ import {
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { useDirection } from "../lib/direction";
-import { LogoMark } from "../atoms/logo-mark";
+import { LogoAppIcon } from "../atoms/logo-app-icon";
 import { Button } from "../atoms/button";
 import { ButtonIcon } from "../atoms/button-icon";
 import { Icon } from "../icons";
@@ -105,7 +105,7 @@ export function WebTopNav({
           isAr && "flex-row-reverse",
         )}
       >
-        <LogoMark size="sm" />
+        <LogoAppIcon size="sm" tone="primary" />
         <span className="text-[15px] font-bold text-foreground">
           {isAr ? brandAr : brand}
         </span>

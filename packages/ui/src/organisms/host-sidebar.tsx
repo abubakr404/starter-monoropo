@@ -10,7 +10,7 @@ import {
 } from "@phosphor-icons/react";
 import * as React from "react";
 import { cn } from "../lib/utils";
-import { LogoMark } from "../atoms/logo-mark";
+import { LogoAppIcon } from "../atoms/logo-app-icon";
 import { Icon } from "../icons";
 import { useDirection } from "../lib/direction";
 
@@ -80,8 +80,8 @@ export function HostSidebar({
           isAr && "flex-row-reverse justify-end",
         )}
       >
-        <LogoMark tone="primary" size="sm" className="dark:hidden" />
-        <LogoMark tone="onDark" size="sm" className="hidden dark:inline-flex" />
+        <LogoAppIcon tone="primary" size="sm" className="dark:hidden" />
+        <LogoAppIcon tone="onDark" size="sm" className="hidden dark:inline-flex" />
         <span className="text-base font-semibold">{title}</span>
       </div>
       <nav className="flex flex-col gap-1">

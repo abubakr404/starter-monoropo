@@ -6,13 +6,17 @@ import { Button } from "../atoms/button";
 import { FormField } from "../molecules/form-field";
 import { InputOTP } from "../atoms/input-otp";
 import { LogoWordmark } from "../atoms/logo-wordmark";
+import { AuthIconBadge } from "../atoms/auth-icon-badge";
 import { SocialIcon } from "../atoms/social-icon";
 
 export type LoginContentMode = "signIn" | "signUp" | "otp";
+/** Figma Login page uses badge; dialogs/gallery may use wordmark. */
+export type LoginContentHeader = "wordmark" | "badge" | "none";
 
 export interface LoginContentProps extends React.HTMLAttributes<HTMLDivElement> {
   locale?: "en" | "ar";
   mode?: LoginContentMode;
+  header?: LoginContentHeader;
   email?: string;
   password?: string;
   name?: string;
@@ -36,6 +40,7 @@ export interface LoginContentProps extends React.HTMLAttributes<HTMLDivElement> 
 export function LoginContent({
   locale = "en",
   mode = "signIn",
+  header = "wordmark",
   email = "",
   password = "",
   name = "",
@@ -80,6 +85,7 @@ export function LoginContent({
     <div
       data-slot="login-content"
       data-mode={mode}
+      data-header={header}
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
         "w-full max-w-[400px] space-y-5 rounded-2xl border border-border bg-card p-6 shadow-sm",
@@ -87,8 +93,18 @@ export function LoginContent({
       )}
       {...props}
     >
-      <div className={cn("space-y-3", isAr ? "text-right" : "text-left")}>
-        <LogoWordmark locale={locale} />
+      <div
+        className={cn(
+          "space-y-3",
+          header === "badge" ? "text-center" : isAr ? "text-right" : "text-left",
+        )}
+      >
+        {header === "wordmark" ? <LogoWordmark locale={locale} /> : null}
+        {header === "badge" ? (
+          <div className="flex justify-center">
+            <AuthIconBadge />
+          </div>
+        ) : null}
         <div>
           <h1 className="text-xl font-semibold text-foreground">
             {isAr ? titles[mode].ar : titles[mode].en}

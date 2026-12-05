@@ -12,9 +12,14 @@ describe("auth + brand foundations", () => {
     expect(figmaComponentNodes.NavLink).toBe("47:481");
     expect(figmaComponentNodes.SocialIcon).toBe("87:295");
     expect(figmaComponentNodes.AuthDialog).toBe("86:68");
+    expect(figmaComponentNodes.AuthIconBadge).toBe("86:30");
     expect(figmaComponentNodes.LoginContent).toBe("86:235");
+    expect(figmaComponentNodes.LoginWebContent).toBe("86:332");
+    expect(figmaComponentNodes.Login).toBe("86:601");
+    expect(figmaComponentNodes.LoginWeb).toBe("86:808");
     expect(figmaComponentNodes.OnboardingContent).toBe("47:147");
     expect(figmaComponentNodes.OnboardingStepper).toBe("47:122");
+    expect(figmaComponentNodes.Onboarding).toBe("47:244");
   });
 
   it("exposes NavLink active styles", () => {

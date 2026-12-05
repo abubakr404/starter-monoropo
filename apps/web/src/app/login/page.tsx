@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AuthLayout } from "@starter-monoropo/ui/templates/auth-layout";
-import {
-  LoginContent,
-  type LoginContentMode,
-} from "@starter-monoropo/ui/templates/login-content";
+import { LoginPage } from "@starter-monoropo/ui/templates/login-page";
+import { LoginWebPage } from "@starter-monoropo/ui/templates/login-web-page";
+import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
+import type { LoginContentMode } from "@starter-monoropo/ui/templates/login-content";
 import { api } from "@/lib/api";
 
-export default function LoginPage() {
+export default function LoginRoutePage() {
   const router = useRouter();
+  const shell = useShellVariant();
   const [locale] = useState<"en" | "ar">("en");
   const [mode, setMode] = useState<LoginContentMode>("signIn");
   const [email, setEmail] = useState("");
@@ -57,34 +57,28 @@ export default function LoginPage() {
     router.push(dest);
   };
 
-  return (
-    <AuthLayout
-      title={locale === "ar" ? "تسجيل الدخول" : "Sign in"}
-      description={
-        locale === "ar"
-          ? "استخدم نموذج LoginContent من نظام التصميم"
-          : "Aligned with Figma LoginContent"
-      }
-    >
-      <LoginContent
-        locale={locale}
-        mode={mode}
-        email={email}
-        password={password}
-        name={name}
-        otp={otp}
-        error={error}
-        loading={loading}
-        onEmailChange={setEmail}
-        onPasswordChange={setPassword}
-        onNameChange={setName}
-        onOtpChange={setOtp}
-        onSubmit={handleSubmit}
-        onModeChange={setMode}
-        onSkip={handleSkipLogin}
-        showSkip
-        className="mx-auto border-0 p-0 shadow-none"
-      />
-    </AuthLayout>
-  );
+  const shared = {
+    locale,
+    mode,
+    email,
+    password,
+    name,
+    otp,
+    error,
+    loading,
+    onEmailChange: setEmail,
+    onPasswordChange: setPassword,
+    onNameChange: setName,
+    onOtpChange: setOtp,
+    onSubmit: handleSubmit,
+    onModeChange: setMode,
+    onSkip: handleSkipLogin,
+    showSkip: true as const,
+  };
+
+  if (shell === "web") {
+    return <LoginWebPage {...shared} />;
+  }
+
+  return <LoginPage {...shared} />;
 }

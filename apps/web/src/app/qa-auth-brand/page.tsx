@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Auth + brand QA surface.
+ * Auth + brand QA surface (includes page frames).
  * Query: ?theme=light|dark&locale=en|ar
  */
 import * as React from "react";
@@ -9,10 +9,16 @@ import { LogoAppIcon } from "@starter-monoropo/ui/atoms/logo-app-icon";
 import { LogoWordmark } from "@starter-monoropo/ui/atoms/logo-wordmark";
 import { SocialIcon } from "@starter-monoropo/ui/atoms/social-icon";
 import { NavLink } from "@starter-monoropo/ui/atoms/nav-link";
+import { AuthIconBadge } from "@starter-monoropo/ui/atoms/auth-icon-badge";
 import { OnboardingStepper } from "@starter-monoropo/ui/organisms/onboarding-stepper";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
+import { LoginWebContent } from "@starter-monoropo/ui/templates/login-web-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
+import { LoginPage } from "@starter-monoropo/ui/templates/login-page";
+import { LoginWebPage } from "@starter-monoropo/ui/templates/login-web-page";
+import { OnboardingPage } from "@starter-monoropo/ui/templates/onboarding-page";
+import { AuthLayout } from "@starter-monoropo/ui/templates/auth-layout";
 import { Button } from "@starter-monoropo/ui/atoms/button";
 
 type Mode = {
@@ -88,8 +94,8 @@ export default function QaAuthBrandPage() {
         QA Auth & brand · theme={theme} · locale={locale}
       </header>
 
-      <div className="mx-auto grid max-w-[1100px] gap-6 p-6 md:grid-cols-2">
-        <Panel id="logo-wordmark" title="LogoWordmark EN/AR + LogoAppIcon">
+      <div className="mx-auto grid max-w-[1200px] gap-6 p-6 md:grid-cols-2">
+        <Panel id="logo-wordmark" title="LogoWordmark + LogoAppIcon (shells)">
           <div className="flex flex-wrap items-center gap-4">
             <LogoWordmark locale={locale} tone="onLight" />
             <div className="rounded-lg bg-primary-main px-3 py-2">
@@ -99,8 +105,9 @@ export default function QaAuthBrandPage() {
           </div>
         </Panel>
 
-        <Panel id="social-nav" title="SocialIcon + NavLink">
+        <Panel id="social-nav" title="SocialIcon + NavLink + AuthIconBadge">
           <div className="flex flex-wrap items-center gap-3">
+            <AuthIconBadge />
             <SocialIcon provider="google" tone={socialTone} />
             <SocialIcon provider="apple" tone={socialTone} />
             <SocialIcon provider="facebook" tone={socialTone} />
@@ -114,18 +121,33 @@ export default function QaAuthBrandPage() {
           </div>
         </Panel>
 
-        <Panel id="onboarding" title="OnboardingStepper + OnboardingContent">
-          <div className="flex flex-col items-start gap-4">
-            <OnboardingStepper locale={locale} activeStep={2} />
-            <OnboardingContent locale={locale} step={2} />
+        <Panel id="onboarding" title="Onboarding page 47:244">
+          <OnboardingPage locale={locale} step={2} framed />
+        </Panel>
+
+        <Panel id="login-page" title="Login page 86:601">
+          <LoginPage locale={locale} mode="signIn" framed />
+        </Panel>
+
+        <Panel id="login-web" title="LoginWeb page 86:808">
+          <div className="overflow-hidden rounded-xl border border-border">
+            <div className="h-[420px] origin-top-left scale-[0.48]">
+              <LoginWebPage locale={locale} mode="signIn" />
+            </div>
           </div>
         </Panel>
 
-        <Panel id="login-content" title="LoginContent (signIn)">
-          <LoginContent locale={locale} mode="signIn" />
+        <Panel id="login-web-content" title="LoginWebContent 86:332">
+          <AuthLayout locale={locale} variant="centered" className="min-h-0 py-0">
+            <LoginWebContent locale={locale} mode="signIn" />
+          </AuthLayout>
         </Panel>
 
-        <Panel id="auth-dialog" title="AuthDialog">
+        <Panel id="login-content" title="LoginContent badge header">
+          <LoginContent locale={locale} mode="signIn" header="badge" />
+        </Panel>
+
+        <Panel id="auth-dialog" title="AuthDialog 86:68">
           <Button onClick={() => setAuthOpen(true)}>
             {locale === "ar" ? "فتح الحوار" : "Open dialog"}
           </Button>
@@ -134,16 +156,10 @@ export default function QaAuthBrandPage() {
             open={authOpen}
             onOpenChange={setAuthOpen}
           />
-          {/* Static preview chrome for screenshots when closed */}
-          {!authOpen ? (
-            <div className="mt-3 rounded-2xl border border-border bg-card p-5">
-              <LoginContent
-                locale={locale}
-                mode="signIn"
-                className="border-0 p-0 shadow-none"
-              />
-            </div>
-          ) : null}
+          <div className="mt-3">
+            <OnboardingStepper locale={locale} activeStep={1} />
+            <OnboardingContent locale={locale} step={1} className="mt-3" />
+          </div>
         </Panel>
       </div>
     </div>

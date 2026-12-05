@@ -20,6 +20,9 @@ const cropIds = [
   "logo-wordmark",
   "social-nav",
   "onboarding",
+  "login-page",
+  "login-web",
+  "login-web-content",
   "login-content",
   "auth-dialog",
 ];

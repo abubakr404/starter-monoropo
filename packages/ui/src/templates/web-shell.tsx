@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { DirectionProvider, type UiDirection } from "../lib/direction";
-import { LogoMark } from "../atoms/logo-mark";
+import { LogoAppIcon } from "../atoms/logo-app-icon";
 import {
   WebTopNav,
   type WebTopNavAuth,
@@ -75,7 +75,7 @@ export function WebShell({
           isAr && "flex-row-reverse",
         )}
       >
-        <LogoMark size="sm" />
+        <LogoAppIcon size="sm" tone="primary" />
         <span>{isAr ? brandAr : brand}</span>
       </div>
     </footer>

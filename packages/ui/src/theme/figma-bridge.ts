@@ -268,7 +268,12 @@ export const figmaComponentNodes = {
   NavLink: "47:481",
   SocialIcon: "87:295",
   AuthDialog: "86:68",
+  AuthIconBadge: "86:30",
   LoginContent: "86:235",
+  LoginWebContent: "86:332",
+  Login: "86:601",
+  LoginWeb: "86:808",
   OnboardingContent: "47:147",
   OnboardingStepper: "47:122",
+  Onboarding: "47:244",
 } as const;

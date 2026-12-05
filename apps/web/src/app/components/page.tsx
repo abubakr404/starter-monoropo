@@ -76,6 +76,11 @@ import { OnboardingStepper } from "@starter-monoropo/ui/organisms/onboarding-ste
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
+import { AuthIconBadge } from "@starter-monoropo/ui/atoms/auth-icon-badge";
+import { LoginPage } from "@starter-monoropo/ui/templates/login-page";
+import { LoginWebPage } from "@starter-monoropo/ui/templates/login-web-page";
+import { OnboardingPage } from "@starter-monoropo/ui/templates/onboarding-page";
+import { LoginWebContent } from "@starter-monoropo/ui/templates/login-web-content";
 import { AppShell } from "@starter-monoropo/ui/templates/app-shell";
 import { ProductLayout } from "@starter-monoropo/ui/templates/product-layout";
 import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
@@ -405,12 +410,14 @@ function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
 
         <div className="space-y-2">
           <p className="text-xs font-medium text-text-secondary">
-            LoginContent · AuthDialog
+            AuthIconBadge · LoginContent · AuthDialog
           </p>
           <div className="flex flex-wrap items-start gap-4">
+            <AuthIconBadge />
             <LoginContent
               locale={locale}
               mode={loginMode}
+              header="badge"
               onModeChange={setLoginMode}
               className="max-w-[360px]"
             />
@@ -424,6 +431,22 @@ function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
                 onOpenChange={setAuthOpen}
               />
             </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            Page frames · Login / LoginWeb / Onboarding
+          </p>
+          <div className="flex flex-wrap items-start gap-4">
+            <LoginPage locale={locale} mode="signIn" framed />
+            <div className="w-full max-w-[640px] overflow-hidden rounded-xl border border-border">
+              <div className="origin-top-left scale-[0.55]">
+                <LoginWebPage locale={locale} mode="signIn" />
+              </div>
+            </div>
+            <OnboardingPage locale={locale} step={onboardingStep} framed />
+            <LoginWebContent locale={locale} mode="signIn" className="max-w-[320px] rounded-xl border border-border p-4" />
           </div>
         </div>
       </div>
