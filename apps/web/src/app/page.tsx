@@ -182,12 +182,7 @@ export default function HomePage() {
       webShell={{
         layout: "public",
         brand: "Starter",
-        brandAr: "مبتدئ",
-        navItems: [
-          { label: "Home", labelAr: "الرئيسية", href: "/" },
-          { label: "Components", labelAr: "المكوّنات", href: "/components" },
-          { label: "Dashboard", labelAr: "لوحة التحكم", href: "/dashboard" },
-        ],
+        brandAr: "ستارتر",
         ctaLabel: "Get started",
         ctaLabelAr: "ابدأ الآن",
       }}

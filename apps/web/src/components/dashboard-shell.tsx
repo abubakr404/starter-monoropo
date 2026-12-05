@@ -121,14 +121,7 @@ export function DashboardShell({
         layout: "dashboard",
         auth: user ? "signedIn" : "guest",
         brand: "Starter",
-        brandAr: "مبتدئ",
-        navItems: [
-          { label: "Explore", labelAr: "استكشف", href: "/" },
-          { label: "Components", labelAr: "المكوّنات", href: "/components" },
-          { label: "Dashboard", labelAr: "لوحة التحكم", href: "/dashboard" },
-        ],
-        ctaLabel: user ? "Account" : "Sign in",
-        ctaLabelAr: user ? "الحساب" : "تسجيل الدخول",
+        brandAr: "ستارتر",
         onCtaClick: user ? onLogout : () => router.push("/login"),
       }}
       appShell={{

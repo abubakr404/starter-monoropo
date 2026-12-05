@@ -62,6 +62,23 @@ describe("app shell phone-first", () => {
     expect(figmaComponentNodes.WebTopNav).toBe("85:127");
     expect(figmaComponentNodes.DashboardHeader).toBe("85:137");
   });
+
+  it("ships WebTopNav Figma defaults Explore/Features/Pricing + ستارتر", async () => {
+    const { DEFAULT_WEB_TOP_NAV_ITEMS } = await import(
+      "../organisms/web-top-nav"
+    );
+    expect(DEFAULT_WEB_TOP_NAV_ITEMS.map((i) => i.label)).toEqual([
+      "Explore",
+      "Features",
+      "Pricing",
+    ]);
+    expect(DEFAULT_WEB_TOP_NAV_ITEMS.every((i) => Boolean(i.icon))).toBe(true);
+    expect(DEFAULT_WEB_TOP_NAV_ITEMS.map((i) => i.labelAr)).toEqual([
+      "استكشف",
+      "المزايا",
+      "الأسعار",
+    ]);
+  });
 });
 
 describe("figma bridge path hygiene", () => {

@@ -39,14 +39,10 @@ export function WebShell({
   locale,
   layout = "public",
   brand = "Starter",
-  brandAr = "مبتدئ",
-  navItems = [
-    { label: "Product", labelAr: "المنتج" },
-    { label: "Pricing", labelAr: "الأسعار" },
-    { label: "Docs", labelAr: "الوثائق" },
-  ],
-  ctaLabel = "Get started",
-  ctaLabelAr = "ابدأ الآن",
+  brandAr = "ستارتر",
+  navItems,
+  ctaLabel,
+  ctaLabelAr,
   auth = "guest",
   showUtilityActions = true,
   onCtaClick,
@@ -64,7 +60,7 @@ export function WebShell({
     <footer className="flex h-11 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-ui-xs text-text-secondary">
       <span>
         {isAr
-          ? "© 2026 مبتدئ. جميع الحقوق محفوظة."
+          ? "© 2026 ستارتر. جميع الحقوق محفوظة."
           : "© 2026 Starter. All rights reserved."}
       </span>
       <span>
