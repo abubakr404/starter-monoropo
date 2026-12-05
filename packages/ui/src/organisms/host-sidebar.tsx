@@ -91,12 +91,13 @@ export function HostSidebar({
             <button
               key={item.id}
               type="button"
+              data-active={item.active ? "true" : undefined}
               onClick={() => onNavigate?.(item.id)}
               className={cn(
                 "flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px] transition-colors",
                 isAr && "flex-row-reverse justify-end text-right",
                 item.active
-                  ? "font-semibold text-primary-dark bg-primary-lighter dark:bg-[hsl(var(--ui-primary-500))] dark:text-white"
+                  ? "ui-host-nav-active font-semibold"
                   : "font-medium text-text-secondary hover:bg-background-neutral",
               )}
             >
@@ -104,11 +105,7 @@ export function HostSidebar({
                 icon={item.icon}
                 size={20}
                 weight={item.active ? "bold" : "regular"}
-                className={cn(
-                  item.active
-                    ? "text-primary-dark dark:text-white"
-                    : "text-current",
-                )}
+                className={item.active ? "ui-host-nav-active-icon" : "text-current"}
               />
               <span>{label}</span>
             </button>
