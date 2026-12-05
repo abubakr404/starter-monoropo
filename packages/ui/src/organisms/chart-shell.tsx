@@ -2,12 +2,12 @@
 
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
+import {
+  ChartLegend,
+  type ChartLegendItem,
+} from "./chart-legend";
 
-export type ChartLegendItem = {
-  key: string;
-  label: ReactNode;
-  color?: string;
-};
+export type { ChartLegendItem };
 
 export interface ChartShellProps {
   title: ReactNode;
@@ -39,27 +39,7 @@ export function ChartShell({
       )}
     >
       <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-      {legend && legend.length > 0 ? (
-        <ul
-          data-slot="chart-legend"
-          className="flex flex-wrap items-center gap-3"
-        >
-          {legend.map((item) => (
-            <li key={item.key} className="flex items-center gap-1.5">
-              <span
-                aria-hidden
-                className="size-2.5 shrink-0 rounded-[2px]"
-                style={{
-                  backgroundColor: item.color ?? `var(--color-${item.key})`,
-                }}
-              />
-              <span className="text-[11px] text-muted-foreground">
-                {item.label}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {legend && legend.length > 0 ? <ChartLegend items={legend} /> : null}
       {toolbar}
       <div data-slot="chart-plot" className="w-full min-w-0">
         {children}
