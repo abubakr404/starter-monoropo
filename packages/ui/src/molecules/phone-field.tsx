@@ -5,12 +5,7 @@ import { CaretDown } from "@phosphor-icons/react";
 import { Label } from "../atoms/label";
 import { cn } from "../lib/utils";
 import { Flag, PHONE_COUNTRIES, type FlagCode } from "../assets/flags";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "./dropdown-menu";
+import { SearchableMenuSelect } from "./searchable-menu";
 
 export interface PhoneFieldProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
@@ -20,6 +15,9 @@ export interface PhoneFieldProps
   country?: FlagCode;
   onCountryChange?: (code: FlagCode) => void;
   countries?: typeof PHONE_COUNTRIES;
+  /** Search box placeholder in the country menu. */
+  countrySearchPlaceholder?: string;
+  countryEmptyText?: string;
 }
 
 export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
@@ -33,6 +31,8 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
       country: countryProp,
       onCountryChange,
       countries = PHONE_COUNTRIES,
+      countrySearchPlaceholder = "Search country or code…",
+      countryEmptyText = "No countries found",
       defaultValue,
       disabled,
       ...props
@@ -60,6 +60,22 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
       onCountryChange?.(next);
     };
 
+    const options = React.useMemo(
+      () =>
+        countries.map((c) => ({
+          value: c.code,
+          keywords: `${c.name} ${c.dial} ${c.code}`,
+          label: (
+            <>
+              <Flag code={c.code} />
+              <span className="min-w-0 flex-1 truncate">{c.name}</span>
+              <span className="tabular-nums text-text-secondary">{c.dial}</span>
+            </>
+          ),
+        })),
+      [countries],
+    );
+
     return (
       <div className={cn("space-y-2", className)}>
         {label ? (
@@ -78,42 +94,33 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
             disabled && "cursor-not-allowed bg-background-neutral opacity-60",
           )}
         >
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild disabled={disabled}>
-              <button
-                type="button"
-                aria-label="Country code"
-                disabled={disabled}
-                className={cn(
-                  "inline-flex min-w-[5.5rem] items-center gap-1.5 border-e border-input bg-background-neutral px-2.5 text-ui-sm text-foreground outline-none",
-                  "hover:bg-background-neutral/80 focus-visible:ring-2 focus-visible:ring-ring",
-                  "disabled:pointer-events-none",
-                )}
-              >
+          <SearchableMenuSelect
+            value={selected.code}
+            onValueChange={selectCountry}
+            options={options}
+            disabled={disabled}
+            aria-label="Country code"
+            placeholder={countrySearchPlaceholder}
+            emptyText={countryEmptyText}
+            align="start"
+            contentClassName="min-w-[16rem]"
+            listClassName="max-h-60"
+            triggerClassName={cn(
+              "inline-flex h-full min-w-[5.5rem] items-center gap-1.5 border-e border-input bg-background-neutral px-2.5 text-ui-sm text-foreground outline-none",
+              "hover:bg-background-neutral/80 focus-visible:ring-2 focus-visible:ring-ring",
+              "disabled:pointer-events-none",
+            )}
+            trigger={
+              <>
                 <Flag code={selected.code} />
                 <span className="font-medium tabular-nums">{selected.dial}</span>
                 <CaretDown
                   className="size-3.5 text-text-secondary"
                   weight="bold"
                 />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="min-w-[16rem]">
-              {countries.map((c) => (
-                <DropdownMenuItem
-                  key={c.code}
-                  className="gap-2"
-                  onSelect={() => selectCountry(c.code)}
-                >
-                  <Flag code={c.code} />
-                  <span className="flex-1 truncate">{c.name}</span>
-                  <span className="tabular-nums text-text-secondary">
-                    {c.dial}
-                  </span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+              </>
+            }
+          />
           <input
             ref={ref}
             id={fieldId}

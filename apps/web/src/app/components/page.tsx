@@ -301,14 +301,20 @@ function PhonePanel({ locale }: { locale: "en" | "ar" }) {
     <Panel title="Phone field" titleAr="حقل الهاتف" locale={locale}>
       <p className="text-xs text-muted-foreground">
         {locale === "ar"
-          ? "أعلام فيجما · 130:2 · 24 علماً"
-          : "Figma flags · 130:2 · 24 flags"}
+          ? "أعلام فيجما · 130:2 · قائمة دول قابلة للتمرير والبحث (SearchableMenu)"
+          : "Figma flags · 130:2 · scrollable searchable country menu (SearchableMenu)"}
       </p>
       <PhoneField
         value={value}
         onChange={(e) => setValue(e.target.value)}
         country="SA"
         countries={PHONE_COUNTRIES}
+        countrySearchPlaceholder={
+          locale === "ar" ? "ابحث عن دولة أو رمز…" : "Search country or code…"
+        }
+        countryEmptyText={
+          locale === "ar" ? "لا توجد نتائج" : "No countries found"
+        }
         label={locale === "ar" ? "الهاتف" : "Phone"}
         className="max-w-sm"
       />
