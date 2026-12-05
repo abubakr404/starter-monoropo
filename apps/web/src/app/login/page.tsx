@@ -3,15 +3,20 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthLayout } from "@starter-monoropo/ui/templates/auth-layout";
-import { Button } from "@starter-monoropo/ui/atoms/button";
-import { FormField } from "@starter-monoropo/ui/molecules/form-field";
-import { Card, CardContent } from "@starter-monoropo/ui/molecules/card";
+import {
+  LoginContent,
+  type LoginContentMode,
+} from "@starter-monoropo/ui/templates/login-content";
 import { api } from "@/lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [locale] = useState<"en" | "ar">("en");
+  const [mode, setMode] = useState<LoginContentMode>("signIn");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -26,6 +31,14 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      if (mode === "otp") {
+        setMode("signIn");
+        return;
+      }
+      if (mode === "signUp") {
+        setMode("otp");
+        return;
+      }
       const { accessToken, refreshToken } = await api.login(email, password);
       api.setSession(accessToken, refreshToken);
       router.push(nextPath());
@@ -45,43 +58,33 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthLayout title="Welcome back" description="Sign in to your account">
-      <Card>
-        <CardContent className="pt-6">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <FormField
-              label="Email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <FormField
-              label="Password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign In"}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={handleSkipLogin}
-              data-testid="skip-login"
-            >
-              تخطي تسجيل الدخول / Skip login
-            </Button>
-            <p className="text-center text-xs text-muted-foreground">
-              Browse the components gallery and demo shell without credentials.
-            </p>
-          </form>
-        </CardContent>
-      </Card>
+    <AuthLayout
+      title={locale === "ar" ? "تسجيل الدخول" : "Sign in"}
+      description={
+        locale === "ar"
+          ? "استخدم نموذج LoginContent من نظام التصميم"
+          : "Aligned with Figma LoginContent"
+      }
+    >
+      <LoginContent
+        locale={locale}
+        mode={mode}
+        email={email}
+        password={password}
+        name={name}
+        otp={otp}
+        error={error}
+        loading={loading}
+        onEmailChange={setEmail}
+        onPasswordChange={setPassword}
+        onNameChange={setName}
+        onOtpChange={setOtp}
+        onSubmit={handleSubmit}
+        onModeChange={setMode}
+        onSkip={handleSkipLogin}
+        showSkip
+        className="mx-auto border-0 p-0 shadow-none"
+      />
     </AuthLayout>
   );
 }

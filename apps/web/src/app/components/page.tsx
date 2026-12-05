@@ -68,6 +68,14 @@ import { ReviewCard } from "@starter-monoropo/ui/organisms/review-card";
 import { PromoCard } from "@starter-monoropo/ui/organisms/promo-card";
 import { HostCard } from "@starter-monoropo/ui/organisms/host-card";
 import { WalletCard } from "@starter-monoropo/ui/organisms/wallet-card";
+import { LogoAppIcon } from "@starter-monoropo/ui/atoms/logo-app-icon";
+import { LogoWordmark } from "@starter-monoropo/ui/atoms/logo-wordmark";
+import { SocialIcon } from "@starter-monoropo/ui/atoms/social-icon";
+import { NavLink } from "@starter-monoropo/ui/atoms/nav-link";
+import { OnboardingStepper } from "@starter-monoropo/ui/organisms/onboarding-stepper";
+import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
+import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
+import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
 import { AppShell } from "@starter-monoropo/ui/templates/app-shell";
 import { ProductLayout } from "@starter-monoropo/ui/templates/product-layout";
 import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
@@ -82,7 +90,8 @@ type CategoryId =
   | "empty"
   | "shells"
   | "charts"
-  | "domain";
+  | "domain"
+  | "authBrand";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -101,6 +110,7 @@ const CATEGORIES: {
   { id: "shells", label: "Shells", labelAr: "الهياكل", icon: House },
   { id: "charts", label: "Charts", labelAr: "الرسوم", icon: Settings },
   { id: "domain", label: "Domain cards", labelAr: "بطاقات المجال", icon: ImageIcon },
+  { id: "authBrand", label: "Auth & brand", labelAr: "مصادقة وعلامة", icon: User },
 ];
 
 function Panel({
@@ -316,6 +326,111 @@ function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
+  const [authOpen, setAuthOpen] = React.useState(false);
+  const [loginMode, setLoginMode] = React.useState<"signIn" | "signUp" | "otp">(
+    "signIn",
+  );
+  const [onboardingStep, setOnboardingStep] = React.useState<1 | 2 | 3>(1);
+
+  return (
+    <Panel title="Auth & brand" titleAr="المصادقة والعلامة" locale={locale}>
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            LogoWordmark / LogoAppIcon
+          </p>
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-background-paper p-4">
+            <LogoWordmark locale={locale} tone="onLight" />
+            <div className="rounded-lg bg-primary-main px-3 py-2">
+              <LogoWordmark locale={locale} tone="onDark" />
+            </div>
+            <LogoAppIcon tone="primary" size="md" />
+            <LogoAppIcon tone="onDark" size="md" className="bg-primary-main" />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            SocialIcon · NavLink
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <SocialIcon provider="google" />
+            <SocialIcon provider="apple" />
+            <SocialIcon provider="facebook" />
+            <div className="flex gap-4 rounded-lg border border-border px-3 py-2">
+              <NavLink locale={locale} active />
+              <NavLink
+                locale={locale}
+                label="Pricing"
+                labelAr="الأسعار"
+                active={false}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            OnboardingStepper / OnboardingContent
+          </p>
+          <div className="flex flex-wrap items-start gap-4">
+            <div className="space-y-2 rounded-xl border border-border p-3">
+              <OnboardingStepper
+                locale={locale}
+                activeStep={onboardingStep}
+              />
+              <div className="flex gap-1">
+                {([1, 2, 3] as const).map((s) => (
+                  <Button
+                    key={s}
+                    size="sm"
+                    variant={onboardingStep === s ? "default" : "outline"}
+                    onClick={() => setOnboardingStep(s)}
+                  >
+                    {s}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <OnboardingContent
+              locale={locale}
+              step={onboardingStep}
+              onContinue={() =>
+                setOnboardingStep((s) => (s < 3 ? ((s + 1) as 1 | 2 | 3) : s))
+              }
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            LoginContent · AuthDialog
+          </p>
+          <div className="flex flex-wrap items-start gap-4">
+            <LoginContent
+              locale={locale}
+              mode={loginMode}
+              onModeChange={setLoginMode}
+              className="max-w-[360px]"
+            />
+            <div className="space-y-2">
+              <Button onClick={() => setAuthOpen(true)}>
+                {locale === "ar" ? "فتح AuthDialog" : "Open AuthDialog"}
+              </Button>
+              <AuthDialog
+                locale={locale}
+                open={authOpen}
+                onOpenChange={setAuthOpen}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
 function DomainCardsPanel({ locale }: { locale: "en" | "ar" }) {
   const [favorited, setFavorited] = React.useState(true);
   const [masked, setMasked] = React.useState(false);
@@ -478,6 +593,8 @@ function CategoryContent({
       return <ChartsPanel locale={locale} />;
     case "domain":
       return <DomainCardsPanel locale={locale} />;
+    case "authBrand":
+      return <AuthBrandPanel locale={locale} />;
     default:
       return null;
   }

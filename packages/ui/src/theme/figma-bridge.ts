@@ -262,4 +262,13 @@ export const figmaComponentNodes = {
   PromoCard: "80:177",
   HostCard: "80:211",
   WalletCard: "80:225",
+  LogoWordmarkEN: "69:59",
+  LogoWordmarkAR: "69:78",
+  LogoAppIcon: "69:89",
+  NavLink: "47:481",
+  SocialIcon: "87:295",
+  AuthDialog: "86:68",
+  LoginContent: "86:235",
+  OnboardingContent: "47:147",
+  OnboardingStepper: "47:122",
 } as const;
