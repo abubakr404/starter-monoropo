@@ -1,42 +1,11 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
-import noResults from "./no-results.svg";
-import noData from "./no-data.svg";
-import noMessages from "./no-messages.svg";
-import emptyCart from "./empty-cart.svg";
-import errorSvg from "./error.svg";
-import successSvg from "./success.svg";
-import uploadSvg from "./upload.svg";
-import emptyFiles from "./empty-files.svg";
-import welcomeSvg from "./welcome.svg";
-import onboardingSvg from "./onboarding.svg";
+import { illustrationDataUris } from "./data-uris";
 
 export type EmptyIllustrationName =
-  | "no-results"
-  | "no-data"
-  | "no-messages"
-  | "empty-cart"
-  | "error"
-  | "success"
-  | "upload"
-  | "empty-files"
-  | "welcome"
-  | "onboarding"
+  | keyof typeof illustrationDataUris
   | "no-connection"
   | "access-denied";
-
-const ILLUSTRATION_SRC: Partial<Record<EmptyIllustrationName, string>> = {
-  "no-results": noResults,
-  "no-data": noData,
-  "no-messages": noMessages,
-  "empty-cart": emptyCart,
-  error: errorSvg,
-  success: successSvg,
-  upload: uploadSvg,
-  "empty-files": emptyFiles,
-  welcome: welcomeSvg,
-  onboarding: onboardingSvg,
-};
 
 function GeometricCloud({ className }: { className?: string }) {
   return (
@@ -85,10 +54,11 @@ function GeometricLock({ className }: { className?: string }) {
 }
 
 export interface EmptyIllustrationProps
-  extends React.ImgHTMLAttributes<HTMLImageElement> {
+  extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "src"> {
   name: EmptyIllustrationName;
 }
 
+/** In-package empty-state art via data-URI (avoids SVGR object imports). */
 export function EmptyIllustration({
   name,
   className,
@@ -101,12 +71,14 @@ export function EmptyIllustration({
   if (name === "access-denied") {
     return <GeometricLock className={cn("h-[180px] w-[240px]", className)} />;
   }
-  const src = ILLUSTRATION_SRC[name];
+  const src = illustrationDataUris[name as keyof typeof illustrationDataUris];
   if (!src) return null;
   return (
     <img
       src={src}
       alt={alt}
+      width={240}
+      height={180}
       className={cn("h-[180px] w-[240px] object-contain", className)}
       {...props}
     />

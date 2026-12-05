@@ -24,9 +24,20 @@ export interface HostSidebarItem {
 }
 
 const DEFAULT_ITEMS: HostSidebarItem[] = [
-  { id: "dashboard", label: "Dashboard", labelAr: "لوحة التحكم", icon: SquaresFour, active: true },
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    labelAr: "لوحة التحكم",
+    icon: SquaresFour,
+    active: true,
+  },
   { id: "listings", label: "Listings", labelAr: "القوائم", icon: House },
-  { id: "bookings", label: "Bookings", labelAr: "الحجوزات", icon: CalendarBlank },
+  {
+    id: "bookings",
+    label: "Bookings",
+    labelAr: "الحجوزات",
+    icon: CalendarBlank,
+  },
   { id: "wallet", label: "Wallet", labelAr: "المحفظة", icon: Wallet },
   { id: "settings", label: "Settings", labelAr: "الإعدادات", icon: GearSix },
 ];
@@ -39,6 +50,7 @@ export interface HostSidebarProps extends React.HTMLAttributes<HTMLElement> {
   onNavigate?: (id: string) => void;
 }
 
+/** Figma HostSidebar `52:9` — fixed 280px, brand + nav (EN/AR × Light/Dark). */
 export function HostSidebar({
   brand = "Starter",
   brandAr = "مبتدئ",
@@ -46,6 +58,7 @@ export function HostSidebar({
   locale,
   onNavigate,
   className,
+  style,
   ...props
 }: HostSidebarProps) {
   const dir = useDirection();
@@ -55,15 +68,21 @@ export function HostSidebar({
   return (
     <aside
       className={cn(
-        "flex w-[280px] flex-col gap-2 border border-border bg-card px-4 py-5 text-card-foreground",
+        "flex w-[280px] min-w-[280px] shrink-0 flex-col gap-2 border border-border bg-card px-4 py-5 text-card-foreground",
         className,
       )}
+      style={{ width: 280, minWidth: 280, ...style }}
       {...props}
     >
-      <div className={cn("flex h-10 items-center gap-2.5", isAr && "flex-row-reverse justify-end")}>
+      <div
+        className={cn(
+          "flex h-10 items-center gap-2.5",
+          isAr && "flex-row-reverse justify-end",
+        )}
+      >
         <LogoMark tone="primary" size="sm" className="dark:hidden" />
         <LogoMark tone="onDark" size="sm" className="hidden dark:inline-flex" />
-        <span className="text-ui-base font-semibold">{title}</span>
+        <span className="text-base font-semibold">{title}</span>
       </div>
       <nav className="flex flex-col gap-1">
         {items.map((item) => {
@@ -85,7 +104,11 @@ export function HostSidebar({
                 icon={item.icon}
                 size={20}
                 weight={item.active ? "bold" : "regular"}
-                className={cn(item.active ? "text-primary-dark dark:text-white" : "text-current")}
+                className={cn(
+                  item.active
+                    ? "text-primary-dark dark:text-white"
+                    : "text-current",
+                )}
               />
               <span>{label}</span>
             </button>

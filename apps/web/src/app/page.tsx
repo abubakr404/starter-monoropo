@@ -148,6 +148,7 @@ const colorSwatchClass: Record<(typeof themeTokenGroups.colors)[number], string>
   destructive: "bg-destructive",
   success: "bg-success",
   warning: "bg-warning",
+  info: "bg-info",
   border: "bg-background border-4 border-border",
   card: "bg-card border border-border",
 };

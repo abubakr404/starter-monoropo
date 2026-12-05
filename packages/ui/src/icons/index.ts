@@ -12,6 +12,7 @@ export {
   Check,
   Circle,
   GearSix as Settings,
+  House,
   Image as ImageIcon,
   Layout as LayoutDashboard,
   MagnifyingGlass as Search,

@@ -1,31 +1,31 @@
 "use client";
 
-import {
-  Bell,
-  MagnifyingGlass,
-  List,
-  UserCircle,
-} from "@phosphor-icons/react";
+import { Bell, CaretLeft } from "@phosphor-icons/react";
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { ButtonIcon } from "../atoms/button-icon";
-import { LogoMark } from "../atoms/logo-mark";
 import { useDirection } from "../lib/direction";
 
 export interface AppBarProps extends React.HTMLAttributes<HTMLElement> {
   title?: string;
   titleAr?: string;
   locale?: "en" | "ar";
-  showSearch?: boolean;
-  onMenuClick?: () => void;
+  /** Figma AppBar: back chevron (default true) */
+  showBack?: boolean;
+  onBack?: () => void;
+  showBell?: boolean;
 }
 
+/**
+ * Figma AppBar `52:90`: back · centered title · bell (EN/AR × Light/Dark).
+ */
 export function AppBar({
   title = "Overview",
   titleAr = "نظرة عامة",
   locale,
-  showSearch = true,
-  onMenuClick,
+  showBack = true,
+  onBack,
+  showBell = true,
   className,
   children,
   ...props
@@ -37,43 +37,36 @@ export function AppBar({
   return (
     <header
       className={cn(
-        "flex h-header w-full items-center gap-3 border-b border-border bg-card px-4 text-card-foreground",
-        isAr && "flex-row-reverse",
+        "relative flex h-14 w-full items-center border-b border-border bg-card px-3 text-card-foreground",
         className,
       )}
       {...props}
     >
-      <div className={cn("flex items-center gap-2", isAr && "flex-row-reverse")}>
-        <ButtonIcon
-          icon={List}
-          aria-label={isAr ? "القائمة" : "Menu"}
-          tone="ghost"
-          size="sm"
-          onClick={onMenuClick}
-          className="md:hidden"
-        />
-        <LogoMark size="sm" className="hidden sm:inline-flex md:hidden" />
-        <h1 className="text-ui-base font-semibold">{heading}</h1>
+      <div className="z-10 flex w-10 items-center justify-start">
+        {showBack ? (
+          <ButtonIcon
+            icon={CaretLeft}
+            aria-label={isAr ? "رجوع" : "Back"}
+            tone="ghost"
+            onClick={onBack}
+            data-rtl-flip="true"
+          />
+        ) : null}
       </div>
 
-      {showSearch ? (
-        <div
-          className={cn(
-            "mx-auto hidden max-w-md flex-1 items-center gap-2 rounded-md border border-input bg-background px-3 py-1.5 text-ui-sm text-text-secondary md:flex",
-            isAr && "flex-row-reverse",
-          )}
-        >
-          <MagnifyingGlass className="size-4 shrink-0" weight="regular" />
-          <span>{isAr ? "بحث…" : "Search…"}</span>
-        </div>
-      ) : (
-        <div className="flex-1" />
-      )}
+      <h1 className="pointer-events-none absolute inset-x-12 truncate text-center text-ui-base font-semibold">
+        {heading}
+      </h1>
 
-      <div className={cn("ms-auto flex items-center gap-1", isAr && "ms-0 me-auto flex-row-reverse")}>
+      <div className="z-10 ms-auto flex w-10 items-center justify-end gap-1">
         {children}
-        <ButtonIcon icon={Bell} aria-label={isAr ? "الإشعارات" : "Notifications"} tone="ghost" size="sm" />
-        <ButtonIcon icon={UserCircle} aria-label={isAr ? "الحساب" : "Account"} tone="ghost" size="sm" />
+        {showBell ? (
+          <ButtonIcon
+            icon={Bell}
+            aria-label={isAr ? "الإشعارات" : "Notifications"}
+            tone="ghost"
+          />
+        ) : null}
       </div>
     </header>
   );

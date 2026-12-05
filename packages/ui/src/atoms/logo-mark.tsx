@@ -28,11 +28,15 @@ export interface LogoMarkProps
   extends React.HTMLAttributes<HTMLSpanElement>,
     VariantProps<typeof logoMarkVariants> {}
 
+const sizePx = { sm: 28, md: 40, lg: 48 } as const;
+
 /** Starter brand mark — two horizontal bars on a rounded square. */
-export function LogoMark({ tone, size, className, ...props }: LogoMarkProps) {
+export function LogoMark({ tone, size = "sm", className, style, ...props }: LogoMarkProps) {
+  const px = sizePx[size ?? "sm"];
   return (
     <span
       className={cn(logoMarkVariants({ tone, size }), "relative", className)}
+      style={{ width: px, height: px, ...style }}
       aria-hidden
       {...props}
     >

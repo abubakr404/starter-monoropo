@@ -28,6 +28,7 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
       onCountryChange,
       countries = PHONE_COUNTRIES,
       defaultValue,
+      disabled,
       ...props
     },
     ref,
@@ -46,14 +47,28 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
 
     return (
       <div className={cn("space-y-2", className)}>
-        {label ? <Label htmlFor={fieldId}>{label}</Label> : null}
+        {label ? (
+          <Label
+            htmlFor={fieldId}
+            className={cn(disabled && "text-text-disabled")}
+          >
+            {label}
+          </Label>
+        ) : null}
         <div
           className={cn(
-            "flex h-control-md items-stretch overflow-hidden rounded-md border border-input bg-background focus-within:ring-2 focus-within:ring-ring",
-            error && "border-destructive",
+            "flex h-control-md items-stretch overflow-hidden rounded-md border bg-background transition-shadow",
+            "border-input focus-within:border-primary-main focus-within:ring-2 focus-within:ring-primary-main/20",
+            error && "border-destructive focus-within:ring-destructive/20",
+            disabled && "cursor-not-allowed bg-background-neutral opacity-60",
           )}
         >
-          <label className="relative inline-flex items-center gap-1.5 border-e border-input bg-background-neutral px-2.5 text-ui-sm text-foreground">
+          <label
+            className={cn(
+              "relative inline-flex min-w-[5.5rem] items-center gap-1.5 border-e border-input bg-background-neutral px-2.5 text-ui-sm text-foreground",
+              disabled && "pointer-events-none",
+            )}
+          >
             <Flag code={selected.code} />
             <span className="font-medium tabular-nums">{selected.dial}</span>
             <CaretDown className="size-3.5 text-text-secondary" weight="bold" />
@@ -61,6 +76,7 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
               aria-label="Country code"
               className="absolute inset-0 cursor-pointer opacity-0"
               value={selected.code}
+              disabled={disabled}
               onChange={(e) => {
                 const next = e.target.value as FlagCode;
                 setCountry(next);
@@ -79,9 +95,10 @@ export const PhoneField = React.forwardRef<HTMLInputElement, PhoneFieldProps>(
             id={fieldId}
             type="tel"
             inputMode="tel"
+            disabled={disabled}
             defaultValue={defaultValue}
             aria-invalid={!!error}
-            className="min-w-0 flex-1 bg-transparent px-3 text-ui-sm outline-none placeholder:text-text-disabled"
+            className="min-w-0 flex-1 bg-transparent px-3 text-ui-sm outline-none placeholder:text-text-disabled disabled:cursor-not-allowed"
             {...props}
           />
         </div>

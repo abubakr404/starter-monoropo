@@ -18,7 +18,7 @@ export interface WebShellProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Marketing / public web chrome with top nav + footer slot (EN/AR × light/dark).
+ * Figma WebShell `47:46`: public top nav with brand, links, and CTA.
  */
 export function WebShell({
   direction = "ltr",
@@ -42,16 +42,24 @@ export function WebShell({
   return (
     <DirectionProvider direction={direction}>
       <div
-        className={cn("flex min-h-svh flex-col bg-background text-foreground", className)}
+        className={cn(
+          "flex min-h-svh flex-col bg-background text-foreground",
+          className,
+        )}
         {...props}
       >
         <header
           className={cn(
-            "flex h-header items-center gap-6 border-b border-border bg-card px-6",
+            "flex h-header shrink-0 items-center gap-6 border-b border-border bg-card px-6",
             isAr && "flex-row-reverse",
           )}
         >
-          <div className={cn("flex items-center gap-2", isAr && "flex-row-reverse")}>
+          <div
+            className={cn(
+              "flex shrink-0 items-center gap-2",
+              isAr && "flex-row-reverse",
+            )}
+          >
             <LogoMark size="sm" />
             <span className="text-ui-base font-semibold">
               {isAr ? brandAr : brand}
@@ -59,28 +67,33 @@ export function WebShell({
           </div>
           <nav
             className={cn(
-              "ms-4 hidden items-center gap-4 text-ui-sm text-text-secondary md:flex",
-              isAr && "ms-0 me-4 flex-row-reverse",
+              "flex flex-1 items-center gap-5 text-ui-sm text-text-secondary",
+              isAr && "flex-row-reverse",
             )}
           >
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href ?? "#"}
-                className="hover:text-foreground"
+                className="whitespace-nowrap hover:text-foreground"
               >
                 {isAr && item.labelAr ? item.labelAr : item.label}
               </a>
             ))}
           </nav>
-          <div className={cn("ms-auto", isAr && "ms-0 me-auto")}>
+          <div className="shrink-0">
             <Button size="sm">{isAr ? ctaLabelAr : ctaLabel}</Button>
           </div>
         </header>
         <main className="flex-1">{children}</main>
         {footer ?? (
           <footer className="border-t border-border bg-card px-6 py-8 text-ui-sm text-text-secondary">
-            <div className={cn("flex items-center gap-2", isAr && "flex-row-reverse")}>
+            <div
+              className={cn(
+                "flex items-center gap-2",
+                isAr && "flex-row-reverse",
+              )}
+            >
               <LogoMark size="sm" />
               <span>{isAr ? brandAr : brand}</span>
             </div>
