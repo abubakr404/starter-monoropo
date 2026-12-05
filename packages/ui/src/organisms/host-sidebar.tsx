@@ -94,7 +94,7 @@ export function HostSidebar({
               data-active={item.active ? "true" : undefined}
               onClick={() => onNavigate?.(item.id)}
               className={cn(
-                "appearance-none border-0 flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px] transition-colors",
+                "appearance-none border-0 flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px]",
                 isAr && "flex-row-reverse justify-end text-right",
                 item.active
                   ? "ui-host-nav-active font-semibold"

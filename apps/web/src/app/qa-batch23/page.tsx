@@ -24,16 +24,27 @@ type Mode = {
   locale: "en" | "ar";
 };
 
+function readMode(): Mode {
+  if (typeof window === "undefined") return { theme: "light", locale: "en" };
+  const sp = new URLSearchParams(window.location.search);
+  return {
+    theme: sp.get("theme") === "dark" ? "dark" : "light",
+    locale: sp.get("locale") === "ar" ? "ar" : "en",
+  };
+}
+
+function applyDocumentMode(mode: Mode) {
+  document.documentElement.classList.toggle("dark", mode.theme === "dark");
+  document.documentElement.lang = mode.locale;
+  document.documentElement.dir = mode.locale === "ar" ? "rtl" : "ltr";
+}
+
 function useModeFromQuery(): Mode {
-  const [mode, setMode] = React.useState<Mode>({ theme: "light", locale: "en" });
-  React.useEffect(() => {
-    const sp = new URLSearchParams(window.location.search);
-    const theme = sp.get("theme") === "dark" ? "dark" : "light";
-    const locale = sp.get("locale") === "ar" ? "ar" : "en";
-    setMode({ theme, locale });
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  const [mode, setMode] = React.useState<Mode>(readMode);
+  React.useLayoutEffect(() => {
+    const next = readMode();
+    setMode(next);
+    applyDocumentMode(next);
   }, []);
   return mode;
 }
