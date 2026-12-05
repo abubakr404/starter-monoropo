@@ -87,20 +87,15 @@ export function HostSidebar({
       <nav className="flex flex-col gap-1">
         {items.map((item) => {
           const label = isAr && item.labelAr ? item.labelAr : item.label;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              data-active={item.active ? "true" : undefined}
-              onClick={() => onNavigate?.(item.id)}
-              className={cn(
-                "appearance-none border-0 flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px]",
-                isAr && "flex-row-reverse justify-end text-right",
-                item.active
-                  ? "ui-host-nav-active font-semibold"
-                  : "bg-transparent font-medium text-text-secondary hover:bg-background-neutral",
-              )}
-            >
+          const className = cn(
+            "appearance-none border-0 flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px] no-underline",
+            isAr && "flex-row-reverse justify-end text-right",
+            item.active
+              ? "ui-host-nav-active font-semibold"
+              : "bg-transparent font-medium text-text-secondary hover:bg-background-neutral",
+          );
+          const content = (
+            <>
               <Icon
                 icon={item.icon}
                 size={20}
@@ -108,6 +103,35 @@ export function HostSidebar({
                 className={item.active ? "ui-host-nav-active-icon" : "text-current"}
               />
               <span>{label}</span>
+            </>
+          );
+          if (item.href) {
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                data-active={item.active ? "true" : undefined}
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate(item.id);
+                  }
+                }}
+                className={className}
+              >
+                {content}
+              </a>
+            );
+          }
+          return (
+            <button
+              key={item.id}
+              type="button"
+              data-active={item.active ? "true" : undefined}
+              onClick={() => onNavigate?.(item.id)}
+              className={className}
+            >
+              {content}
             </button>
           );
         })}

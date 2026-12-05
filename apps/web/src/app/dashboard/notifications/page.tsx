@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { DashboardLayout } from "@starter-monoropo/ui/templates/dashboard-layout";
 import { Badge } from "@starter-monoropo/ui/atoms/badge";
 import { Button } from "@starter-monoropo/ui/atoms/button";
 import {
@@ -14,6 +13,7 @@ import {
 } from "@starter-monoropo/ui/molecules/card";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 interface NotificationItem {
   id: string;
@@ -67,7 +67,12 @@ export default function NotificationsPage() {
   }
 
   return (
-    <DashboardLayout user={user} onLogout={logout}>
+    <DashboardShell
+      user={user}
+      onLogout={logout}
+      title="Notifications"
+      titleAr="الإشعارات"
+    >
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Notifications</h1>
@@ -133,6 +138,6 @@ export default function NotificationsPage() {
           </ul>
         )}
       </div>
-    </DashboardLayout>
+    </DashboardShell>
   );
 }

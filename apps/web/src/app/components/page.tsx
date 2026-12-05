@@ -100,26 +100,54 @@ function Panel({
 }
 
 function TokensPanel({ locale }: { locale: "en" | "ar" }) {
-  const families = themeTokenGroups.primitiveFamilies.slice(0, 4);
-  const shades = ["100", "300", "500", "700", "900"] as const;
+  const families = themeTokenGroups.primitiveFamilies;
+  const shades = themeTokenGroups.shadeSteps;
+  const semantic = [
+    { label: "primary/main", css: "hsl(var(--ui-primary-main))" },
+    { label: "secondary/main", css: "hsl(var(--ui-secondary-main))" },
+    { label: "info/main", css: "hsl(var(--ui-info))" },
+    { label: "success/main", css: "hsl(var(--ui-success))" },
+    { label: "warning/main", css: "hsl(var(--ui-warning))" },
+    { label: "error/main", css: "hsl(var(--ui-error-main))" },
+    { label: "background/default", css: "hsl(var(--ui-background))" },
+    { label: "background/neutral", css: "hsl(var(--ui-background-neutral))" },
+  ] as const;
   return (
-    <Panel title="Color tokens" titleAr="ألوان التوكنات" locale={locale}>
-      <div className="space-y-3">
-        {families.map((family) => (
-          <div key={family} className="flex flex-wrap items-center gap-2">
-            <span className="w-20 text-xs font-medium capitalize text-text-secondary">
-              {family}
-            </span>
-            {shades.map((shade) => (
+    <Panel title="Foundations tokens" titleAr="توكنات الأسس" locale={locale}>
+      <div className="space-y-4">
+        <p className="text-xs text-text-secondary">
+          {locale === "ar"
+            ? `${families.length} عائلات × ${shades.length} ظلال + أدوار دلالية`
+            : `${families.length} families × ${shades.length} shades + semantic roles`}
+        </p>
+        <div className="space-y-3">
+          {families.map((family) => (
+            <div key={family} className="flex flex-wrap items-center gap-1.5">
+              <span className="w-20 shrink-0 text-xs font-medium capitalize text-text-secondary">
+                {family}
+              </span>
+              {shades.map((shade) => (
+                <div
+                  key={shade}
+                  className="h-7 w-7 rounded-md border border-border"
+                  style={{ background: `hsl(var(--ui-${family}-${shade}))` }}
+                  title={`${family}/${shade}`}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {semantic.map(({ label, css }) => (
+            <div key={label} className="flex items-center gap-2">
               <div
-                key={shade}
-                className="h-8 w-8 rounded-md border border-border"
-                style={{ background: `hsl(var(--ui-${family}-${shade}))` }}
-                title={`${family}-${shade}`}
+                className="h-8 w-8 shrink-0 rounded-md border border-border"
+                style={{ background: css }}
               />
-            ))}
-          </div>
-        ))}
+              <span className="font-mono text-[11px]">{label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </Panel>
   );
@@ -424,11 +452,13 @@ export default function ComponentsGalleryPage() {
         },
       }}
       webShell={{
+        layout: "dashboard",
         locale,
         direction: locale === "ar" ? "rtl" : "ltr",
         brand: "Starter",
         brandAr: "مبتدئ",
         navItems: [
+          { label: "Home", labelAr: "الرئيسية", href: "/" },
           { label: "Components", labelAr: "المكوّنات", href: "/components" },
           { label: "Dashboard", labelAr: "لوحة التحكم", href: "/dashboard" },
         ],

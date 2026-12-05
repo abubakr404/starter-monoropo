@@ -8,6 +8,11 @@ export interface DashboardLayoutProps {
   onLogout?: () => void;
 }
 
+/**
+ * Legacy starter chrome (Header + Sidebar). Product routes use
+ * `ProductLayout` / WebShell Layout=Dashboard instead — see apps/web
+ * `DashboardShell`. Kept for template demos only.
+ */
 export function DashboardLayout({ children, user, onLogout }: DashboardLayoutProps) {
   return (
     <div className="min-h-screen">

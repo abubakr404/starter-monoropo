@@ -26,7 +26,8 @@ export type ProductLayoutProps = {
 
 /**
  * Product chrome: small viewports → full-bleed AppShell (phone UX);
- * ≥md → WebShell (optional sidebar + main).
+ * ≥md → WebShell (optional sidebar + main). Pass `webShell.layout="dashboard"`
+ * to match Figma WebShell Layout=Dashboard.
  */
 export function ProductLayout({
   children,
@@ -39,6 +40,7 @@ export function ProductLayout({
   className,
 }: ProductLayoutProps) {
   const shell: ShellVariant = useShellVariant({ variant, breakpoint, width });
+  const isDashboard = (webShell?.layout ?? "public") === "dashboard";
 
   if (shell === "web") {
     return (
@@ -49,7 +51,14 @@ export function ProductLayout({
       >
         <div className="flex min-h-0 flex-1">
           {sidebar}
-          <div className="min-w-0 flex-1 overflow-auto">{children}</div>
+          <div
+            className={cn(
+              "min-w-0 flex-1 overflow-auto",
+              isDashboard && "bg-background-neutral",
+            )}
+          >
+            {children}
+          </div>
         </div>
       </WebShell>
     );

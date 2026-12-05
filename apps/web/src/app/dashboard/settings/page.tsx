@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { DashboardLayout } from "@starter-monoropo/ui/templates/dashboard-layout";
 import { Button } from "@starter-monoropo/ui/atoms/button";
 import { FormField } from "@starter-monoropo/ui/molecules/form-field";
 import { Switch } from "@starter-monoropo/ui/molecules/switch";
@@ -16,6 +15,7 @@ import {
 } from "@starter-monoropo/ui/molecules/card";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -83,7 +83,12 @@ export default function SettingsPage() {
   };
 
   return (
-    <DashboardLayout user={user} onLogout={logout}>
+    <DashboardShell
+      user={user}
+      onLogout={logout}
+      title="Settings"
+      titleAr="الإعدادات"
+    >
       <div className="mx-auto max-w-2xl space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Settings</h1>
@@ -150,6 +155,6 @@ export default function SettingsPage() {
           </Button>
         </form>
       </div>
-    </DashboardLayout>
+    </DashboardShell>
   );
 }

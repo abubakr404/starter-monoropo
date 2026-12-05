@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { DashboardLayout } from "@starter-monoropo/ui/templates/dashboard-layout";
 import { DataTable } from "@starter-monoropo/ui/organisms/data-table";
 import { Badge } from "@starter-monoropo/ui/atoms/badge";
 import { useAuth } from "@/hooks/use-auth";
 import { api } from "@/lib/api";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 interface User {
   id: string;
@@ -41,7 +41,12 @@ export default function UsersPage() {
   if (loading || !user) return null;
 
   return (
-    <DashboardLayout user={user} onLogout={logout}>
+    <DashboardShell
+      user={user}
+      onLogout={logout}
+      title="Users"
+      titleAr="المستخدمون"
+    >
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Users</h1>
@@ -67,6 +72,6 @@ export default function UsersPage() {
           ]}
         />
       </div>
-    </DashboardLayout>
+    </DashboardShell>
   );
 }

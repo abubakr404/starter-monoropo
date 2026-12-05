@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { DashboardLayout } from "@starter-monoropo/ui/templates/dashboard-layout";
 import {
   Card,
   CardContent,
@@ -11,6 +10,7 @@ import {
   CardTitle,
 } from "@starter-monoropo/ui/molecules/card";
 import { useAuth } from "@/hooks/use-auth";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -31,7 +31,12 @@ export default function DashboardPage() {
   }
 
   return (
-    <DashboardLayout user={user} onLogout={logout}>
+    <DashboardShell
+      user={user}
+      onLogout={logout}
+      title="Overview"
+      titleAr="نظرة عامة"
+    >
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
@@ -92,6 +97,6 @@ export default function DashboardPage() {
           </Card>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardShell>
   );
 }
