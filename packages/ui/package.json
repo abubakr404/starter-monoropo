@@ -18,6 +18,8 @@
     "./icons/*": "./src/icons/*.tsx",
     "./assets/flags": "./src/assets/flags/index.tsx",
     "./assets/flags/*": "./src/assets/flags/*",
+    "./assets/patterns": "./src/assets/patterns/index.ts",
+    "./assets/patterns/*": "./src/assets/patterns/*",
     "./assets/illustrations": "./src/assets/illustrations/index.tsx",
     "./assets/illustrations/*": "./src/assets/illustrations/*",
     "./assets/*": "./src/assets/*"

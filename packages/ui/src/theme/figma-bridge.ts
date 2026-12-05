@@ -268,6 +268,10 @@ export const figmaComponentNodes = {
   ChartDonut: "83:205",
   ChartSparkline: "83:211",
   CountryFlags: "130:2",
+  /** Tour Design System — AuthPattern set (Tone × Locale). */
+  AuthPattern: "340:8666",
+  /** Tour Design System — AdsSlider / announcements carousel. */
+  AdsSlider: "376:11134",
   RatingsSummary: "54:309",
   ListingCard: "80:49",
   BookingCard: "46:6",

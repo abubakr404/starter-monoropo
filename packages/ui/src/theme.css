@@ -498,6 +498,25 @@
 }
 
 /**
+ * Brand / Auth patterns (Tour AuthPattern `340:8666`)
+ * Used by PatternSurface — ~42px hairline grid + micro-dots.
+ */
+:root {
+  --ui-pattern-grid-size: 41.89px;
+  --ui-pattern-grid-tile: 402px 874px;
+  --ui-pattern-stars-tile: 400px 457px;
+  --ui-pattern-ink-on-light: 0 0% 6%;
+  --ui-pattern-ink-on-brand: 0 0% 100%;
+  --ui-pattern-surface-on-light: var(--ui-background-neutral);
+  --ui-pattern-surface-on-brand: var(--ui-primary-main);
+  --ui-pattern-mask: radial-gradient(
+    120% 90% at 50% 28%,
+    #000 18%,
+    transparent 72%
+  );
+}
+
+/**
  * RTL: directional mirroring for icons marked with data-rtl-flip
  */
 [dir="rtl"] [data-rtl-flip="true"] {

@@ -110,6 +110,14 @@ import {
   BottomSheetPanel,
   BottomSheetSlot,
 } from "@starter-monoropo/ui/organisms/bottom-sheet";
+import { AuthPatternSlot } from "@starter-monoropo/ui/organisms/auth-pattern";
+import { PatternDemo } from "@starter-monoropo/ui/organisms/pattern-grid";
+import {
+  AdsAnnouncement,
+  AdsSlider,
+  AdsSliderSlot,
+  adsAnnouncementDemo,
+} from "@starter-monoropo/ui/organisms/ads-announcement";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -139,7 +147,9 @@ type CategoryId =
   | "authBrand"
   | "p3"
   | "settings"
-  | "sheets";
+  | "sheets"
+  | "patterns"
+  | "ads";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -165,6 +175,8 @@ const CATEGORIES: {
   { id: "p3", label: "P3 utilities", labelAr: "أدوات P3", icon: Settings },
   { id: "settings", label: "Settings", labelAr: "الإعدادات", icon: Settings },
   { id: "sheets", label: "Bottom sheet", labelAr: "الورقة السفلية", icon: LayoutDashboard },
+  { id: "patterns", label: "Patterns", labelAr: "الأنماط", icon: ImageIcon },
+  { id: "ads", label: "Ads carousel", labelAr: "إعلانات", icon: LayoutDashboard },
 ];
 
 function Panel({
@@ -1061,6 +1073,82 @@ function BottomSheetGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function PatternsGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Patterns" titleAr="الأنماط" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Tour AuthPattern · 340:8666 · شبكة + نقاط + قناع"
+          : "Tour AuthPattern · 340:8666 · grid + stars + mask"}
+      </p>
+      <div className="space-y-8">
+        <AuthPatternSlot />
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            PatternDemo kinds
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(
+              [
+                ["grid", "Grid only"],
+                ["stars", "Stars only"],
+                ["gridStars", "Grid + stars"],
+                ["auth", "Auth (masked)"],
+              ] as const
+            ).map(([kind, label]) => (
+              <div key={kind} className="space-y-1">
+                <p className="text-[11px] text-text-secondary">{label}</p>
+                <PatternDemo kind={kind} tone="onLight" locale={locale} />
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="space-y-1">
+              <p className="text-[11px] text-text-secondary">OnBrand · EN</p>
+              <PatternDemo kind="auth" tone="onBrand" locale="en" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-[11px] text-text-secondary">OnBrand · AR</p>
+              <PatternDemo kind="auth" tone="onBrand" locale="ar" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function AdsCarouselGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Ads carousel" titleAr="إعلانات" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Tour AdsSlider · 376:11134 · Carousel + AdsAnnouncement"
+          : "Tour AdsSlider · 376:11134 · Carousel + AdsAnnouncement"}
+      </p>
+      <div className="space-y-8">
+        <AdsSliderSlot />
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            AdsAnnouncement · static tones
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {adsAnnouncementDemo.map((item) => (
+              <AdsAnnouncement key={item.tone} locale={locale} item={item} />
+            ))}
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            AdsSlider · live ({locale.toUpperCase()})
+          </p>
+          <AdsSlider locale={locale} />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
 function P3UtilitiesPanel({ locale }: { locale: "en" | "ar" }) {
   const [notif, setNotif] = React.useState(true);
   return (
@@ -1221,6 +1309,10 @@ function CategoryContent({
       return <SettingsGalleryPanel locale={locale} />;
     case "sheets":
       return <BottomSheetGalleryPanel locale={locale} />;
+    case "patterns":
+      return <PatternsGalleryPanel locale={locale} />;
+    case "ads":
+      return <AdsCarouselGalleryPanel locale={locale} />;
     default:
       return null;
   }

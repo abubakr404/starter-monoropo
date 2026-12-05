@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { LogoWordmark } from "../atoms/logo-wordmark";
+import { AuthPattern } from "../organisms/auth-pattern";
 
 export type AuthLayoutVariant = "centered" | "split";
 
@@ -54,18 +55,21 @@ export function AuthLayout({
       >
         <aside
           className={cn(
-            "relative hidden flex-col justify-between bg-primary-main p-10 text-primary-contrast lg:flex",
+            "relative hidden flex-col justify-between overflow-hidden bg-primary-main p-10 text-primary-contrast lg:flex",
           )}
         >
-          <LogoWordmark locale={locale} tone="onDark" size="md" />
-          <div className="space-y-4">
-            <h2 className="max-w-md text-[28px] font-semibold leading-snug tracking-tight">
-              {isAr ? brandTitleAr : brandTitle}
-            </h2>
+          <AuthPattern locale={locale} tone="onBrand" fill />
+          <div className="relative z-10 flex h-full flex-col justify-between">
+            <LogoWordmark locale={locale} tone="onDark" size="md" />
+            <div className="space-y-4">
+              <h2 className="max-w-md text-[28px] font-semibold leading-snug tracking-tight">
+                {isAr ? brandTitleAr : brandTitle}
+              </h2>
+            </div>
+            <p className="text-xs text-primary-contrast/70">
+              {isAr ? brandBodyAr : brandBody}
+            </p>
           </div>
-          <p className="text-xs text-primary-contrast/70">
-            {isAr ? brandBodyAr : brandBody}
-          </p>
         </aside>
         <main className="flex items-center justify-center px-4 py-10 sm:px-8">
           <div className="w-full max-w-md">{children}</div>
@@ -80,11 +84,12 @@ export function AuthLayout({
       data-variant="centered"
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
-        "flex min-h-svh items-center justify-center bg-background px-4 py-10 text-foreground",
+        "relative flex min-h-svh items-center justify-center overflow-hidden bg-background px-4 py-10 text-foreground",
         className,
       )}
     >
-      <div className="w-full max-w-md">{children}</div>
+      <AuthPattern locale={locale} tone="onLight" fill className="opacity-90" />
+      <div className="relative z-10 w-full max-w-md">{children}</div>
     </div>
   );
 }
