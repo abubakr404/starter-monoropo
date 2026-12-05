@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { DirectionProvider, type UiDirection } from "../lib/direction";
-import { LogoAppIcon } from "../atoms/logo-app-icon";
+import { LogoWordmark } from "../atoms/logo-wordmark";
 import {
   WebTopNav,
   type WebTopNavAuth,
@@ -77,15 +77,13 @@ export function WebShell({
     </footer>
   ) : (
     <footer className="border-t border-border bg-card px-6 py-8 text-ui-sm text-text-secondary">
-      <div
-        className={cn(
-          "flex items-center gap-2",
-          isAr && "flex-row-reverse",
-        )}
-      >
-        <LogoAppIcon size="sm" tone="primary" />
-        <span>{isAr ? brandAr : brand}</span>
-      </div>
+      <LogoWordmark
+        locale={resolvedLocale}
+        tone="onLight"
+        size="sm"
+        brand={brand}
+        brandAr={brandAr}
+      />
     </footer>
   );
 

@@ -14,7 +14,7 @@ import {
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { useDirection } from "../lib/direction";
-import { LogoAppIcon } from "../atoms/logo-app-icon";
+import { LogoWordmark } from "../atoms/logo-wordmark";
 import { Button } from "../atoms/button";
 import { ButtonIcon } from "../atoms/button-icon";
 import { Icon } from "../icons";
@@ -155,17 +155,14 @@ export function WebTopNav({
       )}
       {...props}
     >
-      <div
-        className={cn(
-          "flex shrink-0 items-center gap-2",
-          isAr && "flex-row-reverse",
-        )}
-      >
-        <LogoAppIcon size="sm" tone="primary" />
-        <span className="text-[15px] font-bold text-foreground">
-          {isAr ? brandAr : brand}
-        </span>
-      </div>
+      <LogoWordmark
+        locale={isAr ? "ar" : "en"}
+        tone="onLight"
+        size="sm"
+        brand={brand}
+        brandAr={brandAr}
+        className="shrink-0"
+      />
 
       <nav
         className={cn(
