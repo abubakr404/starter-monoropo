@@ -7,7 +7,7 @@ import { cn } from "../lib/utils";
 import { Icon } from "../icons";
 import { Switch } from "../molecules/switch";
 
-/** Figma SettingListItem `79:167` — Locale × Type. */
+/** Figma SettingListItem `79:167` / Overview slot `139:972` — Locale × Type. */
 export type SettingListItemType = "toggle" | "value" | "chevron" | "badge";
 
 export interface SettingListItemProps
@@ -26,16 +26,41 @@ export interface SettingListItemProps
   onClick?: () => void;
 }
 
+const DEFAULTS: Record<
+  SettingListItemType,
+  { title: string; titleAr: string; value?: string; valueAr?: string }
+> = {
+  toggle: {
+    title: "Push notifications",
+    titleAr: "الإشعارات الفورية",
+  },
+  value: {
+    title: "Language",
+    titleAr: "اللغة",
+    value: "English",
+    valueAr: "العربية",
+  },
+  chevron: {
+    title: "Billing & plans",
+    titleAr: "الفوترة والخطط",
+  },
+  badge: {
+    title: "Security status",
+    titleAr: "حالة الأمان",
+  },
+};
+
 /**
- * Settings row — icon + label + trailing control (toggle / value / chevron / badge).
+ * Settings row — icon chip + label + trailing control.
+ * Figma: SettingListItem `79:167` · Slot `139:972`.
  */
 export function SettingListItem({
   locale = "en",
   type = "toggle",
-  title = "Push notifications",
-  titleAr = "الإشعارات الفورية",
-  value = "English",
-  valueAr = "العربية",
+  title,
+  titleAr,
+  value,
+  valueAr,
   badgeLabel = "Verified",
   badgeLabelAr = "موثق",
   icon = GearSix,
@@ -46,8 +71,15 @@ export function SettingListItem({
   ...props
 }: SettingListItemProps) {
   const isAr = locale === "ar";
-  const label = isAr ? titleAr : title;
+  const defaults = DEFAULTS[type];
+  const label = isAr
+    ? (titleAr ?? defaults.titleAr)
+    : (title ?? defaults.title);
+  const valueText = isAr
+    ? (valueAr ?? defaults.valueAr)
+    : (value ?? defaults.value);
   const Chevron = isAr ? CaretLeft : CaretRight;
+  const interactive = type === "chevron" || type === "value";
 
   return (
     <div
@@ -55,11 +87,11 @@ export function SettingListItem({
       data-type={type}
       data-locale={locale}
       dir={isAr ? "rtl" : "ltr"}
-      role={type === "chevron" || type === "value" ? "button" : undefined}
-      tabIndex={type === "chevron" || type === "value" ? 0 : undefined}
-      onClick={type === "chevron" || type === "value" ? onClick : undefined}
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      onClick={interactive ? onClick : undefined}
       onKeyDown={
-        type === "chevron" || type === "value"
+        interactive
           ? (e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -84,17 +116,25 @@ export function SettingListItem({
         <Switch
           checked={checked}
           onCheckedChange={onCheckedChange}
-          className="h-5 w-9 shrink-0"
           aria-label={label}
+          className={cn(
+            "h-5 w-9 shrink-0 border-0 data-[state=checked]:bg-primary-main data-[state=unchecked]:bg-input",
+            "[&>span]:size-4 data-[state=checked]:[&>span]:translate-x-4 data-[state=unchecked]:[&>span]:translate-x-0.5",
+          )}
         />
       ) : null}
       {type === "value" ? (
         <span className="shrink-0 text-xs font-medium text-text-secondary">
-          {isAr ? valueAr : value}
+          {valueText}
         </span>
       ) : null}
       {type === "chevron" ? (
-        <Icon icon={Chevron} size={24} weight="regular" className="shrink-0 text-text-secondary" />
+        <Icon
+          icon={Chevron}
+          size={24}
+          weight="regular"
+          className="shrink-0 text-foreground"
+        />
       ) : null}
       {type === "badge" ? (
         <span className="shrink-0 rounded-full border border-success-border bg-success-lighter px-2 py-0.5 text-[11px] font-semibold text-success-darker">

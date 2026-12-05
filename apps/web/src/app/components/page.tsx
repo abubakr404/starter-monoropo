@@ -99,6 +99,13 @@ import { Walktour } from "@starter-monoropo/ui/molecules/walktour";
 import { ColorUtility } from "@starter-monoropo/ui/organisms/color-utility";
 import { Paper } from "@starter-monoropo/ui/organisms/paper";
 import { SettingListItem } from "@starter-monoropo/ui/organisms/setting-list-item";
+import { SettingsSlot } from "@starter-monoropo/ui/organisms/settings-slot";
+import { SettingsContent } from "@starter-monoropo/ui/templates/settings-content";
+import {
+  BottomSheet,
+  BottomSheetPanel,
+  BottomSheetSlot,
+} from "@starter-monoropo/ui/organisms/bottom-sheet";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -126,7 +133,9 @@ type CategoryId =
   | "charts"
   | "domain"
   | "authBrand"
-  | "p3";
+  | "p3"
+  | "settings"
+  | "sheets";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -150,6 +159,8 @@ const CATEGORIES: {
   { id: "domain", label: "Domain cards", labelAr: "بطاقات المجال", icon: ImageIcon },
   { id: "authBrand", label: "Auth & brand", labelAr: "مصادقة وعلامة", icon: User },
   { id: "p3", label: "P3 utilities", labelAr: "أدوات P3", icon: Settings },
+  { id: "settings", label: "Settings", labelAr: "الإعدادات", icon: Settings },
+  { id: "sheets", label: "Bottom sheet", labelAr: "الورقة السفلية", icon: LayoutDashboard },
 ];
 
 function Panel({
@@ -921,6 +932,102 @@ function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function SettingsGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  const [enChecked, setEnChecked] = React.useState(true);
+  const [arChecked, setArChecked] = React.useState(false);
+  const [push, setPush] = React.useState(true);
+
+  return (
+    <Panel title="Settings" titleAr="الإعدادات" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Slot / SettingListItem · 139:972 · SettingsContent"
+          : "Slot / SettingListItem · 139:972 · SettingsContent"}
+      </p>
+      <div className="space-y-8">
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            SettingsSlot · 139:972
+          </p>
+          <SettingsSlot
+            enChecked={enChecked}
+            onEnCheckedChange={setEnChecked}
+            arChecked={arChecked}
+            onArCheckedChange={setArChecked}
+          />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            SettingsContent
+          </p>
+          <SettingsContent
+            locale={locale}
+            pushEnabled={push}
+            onPushEnabledChange={setPush}
+          />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function BottomSheetGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  const [open, setOpen] = React.useState(false);
+  const [openIcon, setOpenIcon] = React.useState(false);
+
+  return (
+    <Panel title="Bottom sheet" titleAr="الورقة السفلية" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Slot / BottomSheet · 139:994 · set 80:299"
+          : "Slot / BottomSheet · 139:994 · set 80:299"}
+      </p>
+      <div className="space-y-8">
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            BottomSheetSlot · 139:994
+          </p>
+          <BottomSheetSlot />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            BottomSheetPanel · static
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <BottomSheetPanel locale={locale} showIcon={false} />
+            <BottomSheetPanel locale={locale} showIcon />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            BottomSheet · modal
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="secondary" onClick={() => setOpen(true)}>
+              {locale === "ar" ? "فتح بدون أيقونة" : "Open (no icon)"}
+            </Button>
+            <Button type="button" onClick={() => setOpenIcon(true)}>
+              {locale === "ar" ? "فتح مع أيقونة" : "Open (with icon)"}
+            </Button>
+          </div>
+          <BottomSheet
+            locale={locale}
+            open={open}
+            onOpenChange={setOpen}
+            showIcon={false}
+          />
+          <BottomSheet
+            locale={locale}
+            open={openIcon}
+            onOpenChange={setOpenIcon}
+            showIcon
+          />
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
 function P3UtilitiesPanel({ locale }: { locale: "en" | "ar" }) {
   const [notif, setNotif] = React.useState(true);
   return (
@@ -1077,6 +1184,10 @@ function CategoryContent({
       return <AuthBrandPanel locale={locale} />;
     case "p3":
       return <P3UtilitiesPanel locale={locale} />;
+    case "settings":
+      return <SettingsGalleryPanel locale={locale} />;
+    case "sheets":
+      return <BottomSheetGalleryPanel locale={locale} />;
     default:
       return null;
   }
