@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ThemeToggle } from "../molecules/theme-toggle";
 import { Button } from "../atoms/button";
+import { LogoWordmark } from "../atoms/logo-wordmark";
 
 export interface HeaderProps {
   user?: { name?: string | null; email: string } | null;
@@ -13,8 +14,8 @@ export function Header({ user, onLogout }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex h-header max-w-container items-center justify-between px-ui-4">
-        <Link href="/" className="text-ui-xl font-bold">
-          Starter
+        <Link href="/" className="inline-flex items-center" aria-label="Starter">
+          <LogoWordmark locale="en" tone="onLight" size="sm" />
         </Link>
 
         <nav className="flex items-center gap-4">

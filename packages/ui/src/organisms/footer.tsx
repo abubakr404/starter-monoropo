@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "../lib/utils";
 import { Separator } from "../atoms/separator";
+import { LogoWordmark } from "../atoms/logo-wordmark";
 
 export interface FooterLink {
   href: string;
@@ -29,7 +30,7 @@ export function Footer({
       <div className="mx-auto max-w-container px-ui-4 py-ui-10">
         <div className="grid gap-ui-8 md:grid-cols-2">
           <div>
-            <p className="text-ui-lg font-semibold">{brand}</p>
+            <LogoWordmark locale="en" tone="onLight" size="sm" brand={brand} />
             <p className="mt-ui-2 max-w-md text-ui-sm text-muted-foreground">{description}</p>
           </div>
           <nav className="flex flex-wrap gap-ui-4 md:justify-end">

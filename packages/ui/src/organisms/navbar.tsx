@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "../lib/utils";
 import { Button } from "../atoms/button";
+import { LogoWordmark } from "../atoms/logo-wordmark";
 
 export interface NavbarLink {
   href: string;
@@ -16,7 +17,7 @@ export interface NavbarProps {
 }
 
 export function Navbar({
-  brand = "Starter",
+  brand,
   links = [],
   actions,
   className,
@@ -30,8 +31,8 @@ export function Navbar({
     >
       <div className="mx-auto flex h-header max-w-container items-center justify-between gap-ui-4 px-ui-4">
         <div className="flex items-center gap-ui-6">
-          <Link href="/" className="text-ui-xl font-bold">
-            {brand}
+          <Link href="/" className="inline-flex items-center" aria-label="Starter">
+            {brand ?? <LogoWordmark locale="en" tone="onLight" size="sm" />}
           </Link>
           {links.length > 0 && (
             <nav className="hidden items-center gap-ui-4 md:flex">
