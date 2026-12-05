@@ -55,6 +55,13 @@ describe("app shell phone-first", () => {
     expect(figmaComponentNodes.HostSidebar).toBe("52:9");
     expect(figmaComponentNodes.AppBar).toBe("52:90");
   });
+
+  it("registers extracted shell atom figma nodes", () => {
+    expect(figmaComponentNodes.StatusBar).toBe("85:65");
+    expect(figmaComponentNodes.AppTabBar).toBe("85:91");
+    expect(figmaComponentNodes.WebTopNav).toBe("85:127");
+    expect(figmaComponentNodes.DashboardHeader).toBe("85:137");
+  });
 });
 
 describe("figma bridge path hygiene", () => {

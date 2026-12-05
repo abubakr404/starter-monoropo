@@ -28,7 +28,11 @@ import { IconTitle } from "@starter-monoropo/ui/atoms/icon-title";
 import { ButtonIcon } from "@starter-monoropo/ui/atoms/button-icon";
 import { PhoneField } from "@starter-monoropo/ui/molecules/phone-field";
 import { EmptyState } from "@starter-monoropo/ui/molecules/empty-state";
+import { StatusBar } from "@starter-monoropo/ui/atoms/status-bar";
 import { AppBar } from "@starter-monoropo/ui/organisms/app-bar";
+import { AppTabBar } from "@starter-monoropo/ui/organisms/app-tab-bar";
+import { WebTopNav } from "@starter-monoropo/ui/organisms/web-top-nav";
+import { DashboardHeader } from "@starter-monoropo/ui/organisms/dashboard-header";
 import {
   HostSidebar,
   type HostSidebarItem,
@@ -252,23 +256,43 @@ function EmptyPanel({ locale }: { locale: "en" | "ar" }) {
 
 function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
   return (
-    <Panel title="App shell (framed demo)" titleAr="هيكل التطبيق" locale={locale}>
-      <div className="mx-auto max-w-[390px] overflow-hidden rounded-2xl border border-border">
-        <AppShell
-          maxWidth={390}
-          locale={locale}
-          direction={locale === "ar" ? "rtl" : "ltr"}
-          appBarProps={{ title: "Home", titleAr: "الرئيسية", showBack: false }}
-          className="min-h-[420px] h-[420px] shadow-none"
-        >
-          <p className="text-sm text-text-secondary">
-            {locale === "ar"
-              ? "معاينة إطار الهاتف — على الشاشات الصغيرة يصبح الهيكل بعرض الشاشة كاملًا."
-              : "Framed phone preview — on small viewports the live shell is full-bleed."}
-          </p>
-        </AppShell>
-      </div>
-      <div className="mt-4">
+    <Panel title="Shell atoms" titleAr="ذرات الهيكل" locale={locale}>
+      <div className="space-y-4">
+        <div className="overflow-hidden rounded-xl border border-border">
+          <StatusBar />
+          <StatusBar tone="dark" />
+        </div>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <AppTabBar locale={locale} activeTab="home" />
+        </div>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <WebTopNav
+            locale={locale}
+            auth="guest"
+            navItems={[
+              { label: "Explore", labelAr: "استكشف", href: "/" },
+              { label: "Components", labelAr: "المكوّنات", href: "/components" },
+            ]}
+          />
+        </div>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <DashboardHeader locale={locale} title="Overview" titleAr="نظرة عامة" />
+        </div>
+        <div className="mx-auto max-w-[390px] overflow-hidden rounded-2xl border border-border">
+          <AppShell
+            maxWidth={390}
+            locale={locale}
+            direction={locale === "ar" ? "rtl" : "ltr"}
+            appBarProps={{ title: "Home", titleAr: "الرئيسية", showBack: false }}
+            className="min-h-[420px] h-[420px] shadow-none"
+          >
+            <p className="text-sm text-text-secondary">
+              {locale === "ar"
+                ? "معاينة AppShell مع StatusBar + AppTabBar."
+                : "Framed AppShell with StatusBar + AppTabBar."}
+            </p>
+          </AppShell>
+        </div>
         <AppBar locale={locale} title="Overview" titleAr="نظرة عامة" />
       </div>
     </Panel>

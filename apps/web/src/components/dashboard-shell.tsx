@@ -2,7 +2,7 @@
 
 /**
  * Dashboard product chrome — ProductLayout with AppShell (mobile) /
- * WebShell Layout=Dashboard + HostSidebar (desktop).
+ * WebShell Layout=Dashboard + HostSidebar + DashboardHeader (desktop).
  */
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -17,6 +17,7 @@ import {
   HostSidebar,
   type HostSidebarItem,
 } from "@starter-monoropo/ui/organisms/host-sidebar";
+import { DashboardHeader } from "@starter-monoropo/ui/organisms/dashboard-header";
 import { ProductLayout } from "@starter-monoropo/ui/templates/product-layout";
 import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
 import { Button } from "@starter-monoropo/ui/atoms/button";
@@ -118,6 +119,7 @@ export function DashboardShell({
     <ProductLayout
       webShell={{
         layout: "dashboard",
+        auth: user ? "signedIn" : "guest",
         brand: "Starter",
         brandAr: "مبتدئ",
         navItems: [
@@ -127,10 +129,13 @@ export function DashboardShell({
         ],
         ctaLabel: user ? "Account" : "Sign in",
         ctaLabelAr: user ? "الحساب" : "تسجيل الدخول",
+        onCtaClick: user ? onLogout : () => router.push("/login"),
       }}
       appShell={{
         tabs: mobileTabs,
-        activeTab: mobileTabs.some((t) => t.id === current) ? current : "dashboard",
+        activeTab: mobileTabs.some((t) => t.id === current)
+          ? current
+          : "dashboard",
         onTabChange: go,
         appBarProps: {
           title,
@@ -148,9 +153,17 @@ export function DashboardShell({
           className="min-h-[calc(100vh-4rem-2.75rem)] rounded-none border-y-0 border-s-0"
         />
       }
+      dashboardHeader={
+        <DashboardHeader
+          title={title}
+          titleAr={titleAr}
+          actionLabel="New item"
+          actionLabelAr="عنصر جديد"
+        />
+      }
     >
       <div className={shell === "web" ? "space-y-4 p-6" : "space-y-4"}>
-        {user && onLogout ? (
+        {user && onLogout && shell === "app" ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-text-secondary">
               {user.name ?? user.email}

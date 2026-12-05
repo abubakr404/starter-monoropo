@@ -21,6 +21,11 @@ export type ProductLayoutProps = {
   webShell?: Omit<WebShellProps, "children">;
   /** Optional desktop sidebar (e.g. HostSidebar / gallery nav). */
   sidebar?: React.ReactNode;
+  /**
+   * Optional workspace header under WebShell Layout=Dashboard
+   * (Figma DashboardHeader `85:137`).
+   */
+  dashboardHeader?: React.ReactNode;
   className?: string;
 };
 
@@ -37,6 +42,7 @@ export function ProductLayout({
   appShell,
   webShell,
   sidebar,
+  dashboardHeader,
   className,
 }: ProductLayoutProps) {
   const shell: ShellVariant = useShellVariant({ variant, breakpoint, width });
@@ -53,11 +59,12 @@ export function ProductLayout({
           {sidebar}
           <div
             className={cn(
-              "min-w-0 flex-1 overflow-auto",
+              "flex min-w-0 flex-1 flex-col overflow-auto",
               isDashboard && "bg-background-neutral",
             )}
           >
-            {children}
+            {isDashboard ? dashboardHeader : null}
+            <div className="min-h-0 flex-1">{children}</div>
           </div>
         </div>
       </WebShell>

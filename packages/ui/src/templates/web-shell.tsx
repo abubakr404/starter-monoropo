@@ -4,7 +4,11 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import { DirectionProvider, type UiDirection } from "../lib/direction";
 import { LogoMark } from "../atoms/logo-mark";
-import { Button } from "../atoms/button";
+import {
+  WebTopNav,
+  type WebTopNavAuth,
+  type WebTopNavItem,
+} from "../organisms/web-top-nav";
 
 export type WebShellLayout = "public" | "dashboard";
 
@@ -15,14 +19,19 @@ export interface WebShellProps extends React.HTMLAttributes<HTMLDivElement> {
   layout?: WebShellLayout;
   brand?: string;
   brandAr?: string;
-  navItems?: { label: string; labelAr?: string; href?: string }[];
+  navItems?: WebTopNavItem[];
   ctaLabel?: string;
   ctaLabelAr?: string;
+  auth?: WebTopNavAuth;
+  showUtilityActions?: boolean;
+  onCtaClick?: () => void;
+  /** Override the extracted WebTopNav entirely. */
+  topNav?: React.ReactNode;
   footer?: React.ReactNode;
 }
 
 /**
- * Figma WebShell `47:46`: top nav + main (+ optional footer).
+ * Figma WebShell `47:46`: WebTopNav + main (+ optional footer).
  * Layout=Dashboard is composed with a sidebar via ProductLayout.
  */
 export function WebShell({
@@ -38,6 +47,10 @@ export function WebShell({
   ],
   ctaLabel = "Get started",
   ctaLabelAr = "ابدأ الآن",
+  auth = "guest",
+  showUtilityActions = true,
+  onCtaClick,
+  topNav,
   footer,
   className,
   children,
@@ -45,6 +58,7 @@ export function WebShell({
 }: WebShellProps) {
   const isAr = (locale ?? (direction === "rtl" ? "ar" : "en")) === "ar";
   const isDashboard = layout === "dashboard";
+  const resolvedLocale = locale ?? (direction === "rtl" ? "ar" : "en");
 
   const defaultFooter = isDashboard ? (
     <footer className="flex h-11 shrink-0 items-center justify-between border-t border-border bg-card px-4 text-ui-xs text-text-secondary">
@@ -82,48 +96,19 @@ export function WebShell({
         )}
         {...props}
       >
-        <header
-          className={cn(
-            "flex h-header shrink-0 items-center gap-6 border-b border-border bg-card px-6",
-            isAr && "flex-row-reverse",
-          )}
-        >
-          <div
-            className={cn(
-              "flex shrink-0 items-center gap-2",
-              isAr && "flex-row-reverse",
-            )}
-          >
-            <LogoMark size="sm" />
-            <span className="text-ui-base font-semibold">
-              {isAr ? brandAr : brand}
-            </span>
-          </div>
-          <nav
-            className={cn(
-              "flex flex-1 items-center gap-5 text-ui-sm text-text-secondary",
-              isAr && "flex-row-reverse",
-            )}
-          >
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href ?? "#"}
-                className="whitespace-nowrap hover:text-foreground"
-              >
-                {isAr && item.labelAr ? item.labelAr : item.label}
-              </a>
-            ))}
-          </nav>
-          <div className="shrink-0">
-            <Button
-              size="sm"
-              className="bg-primary-darker text-primary-contrast hover:bg-primary-darker/90 dark:bg-white dark:text-primary-lighter dark:hover:bg-white/90"
-            >
-              {isAr ? ctaLabelAr : ctaLabel}
-            </Button>
-          </div>
-        </header>
+        {topNav ?? (
+          <WebTopNav
+            locale={resolvedLocale}
+            auth={auth}
+            brand={brand}
+            brandAr={brandAr}
+            navItems={navItems}
+            ctaLabel={ctaLabel}
+            ctaLabelAr={ctaLabelAr}
+            onCtaClick={onCtaClick}
+            showUtilityActions={showUtilityActions}
+          />
+        )}
         <main
           className={cn(
             "flex min-h-0 flex-1 flex-col",
