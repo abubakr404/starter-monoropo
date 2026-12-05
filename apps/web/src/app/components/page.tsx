@@ -1,0 +1,472 @@
+"use client";
+
+/**
+ * Components gallery — Overview-style split UI (sidebar categories + main panel).
+ * Mobile (≤md): full-bleed AppShell phone chrome. Desktop: WebShell + category nav.
+ * Route: /components (alias intent: /overview)
+ */
+import * as React from "react";
+import Link from "next/link";
+import { themeTokenGroups } from "@starter-monoropo/ui/theme/tokens";
+import {
+  Icon,
+  Calendar as CalendarIcon,
+  House,
+  LayoutDashboard,
+  Search,
+  Settings,
+  Star,
+  ImageIcon,
+  User,
+  Circle,
+} from "@starter-monoropo/ui/icons";
+import { Button } from "@starter-monoropo/ui/atoms/button";
+import { Chip } from "@starter-monoropo/ui/atoms/chip";
+import { Calendar } from "@starter-monoropo/ui/atoms/calendar";
+import { IconMark } from "@starter-monoropo/ui/atoms/icon-mark";
+import { IconTitle } from "@starter-monoropo/ui/atoms/icon-title";
+import { ButtonIcon } from "@starter-monoropo/ui/atoms/button-icon";
+import { PhoneField } from "@starter-monoropo/ui/molecules/phone-field";
+import { EmptyState } from "@starter-monoropo/ui/molecules/empty-state";
+import { AppBar } from "@starter-monoropo/ui/organisms/app-bar";
+import {
+  HostSidebar,
+  type HostSidebarItem,
+} from "@starter-monoropo/ui/organisms/host-sidebar";
+import {
+  ChartBar,
+  chartBarDemoItems,
+} from "@starter-monoropo/ui/organisms/chart-bar";
+import {
+  ChartColumn,
+  chartColumnDemoData,
+} from "@starter-monoropo/ui/organisms/chart-column";
+import {
+  ChartLine,
+  chartLineDemoData,
+} from "@starter-monoropo/ui/organisms/chart-line";
+import { AppShell } from "@starter-monoropo/ui/templates/app-shell";
+import { ProductLayout } from "@starter-monoropo/ui/templates/product-layout";
+import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
+import { useAuth } from "@/hooks/use-auth";
+
+type CategoryId =
+  | "tokens"
+  | "icons"
+  | "calendar"
+  | "phone"
+  | "chips"
+  | "empty"
+  | "shells"
+  | "charts";
+
+type DateRange = { from: Date | undefined; to?: Date };
+
+const CATEGORIES: {
+  id: CategoryId;
+  label: string;
+  labelAr: string;
+  icon: HostSidebarItem["icon"];
+}[] = [
+  { id: "tokens", label: "Tokens", labelAr: "التوكنات", icon: Star },
+  { id: "icons", label: "Icons", labelAr: "الأيقونات", icon: Circle },
+  { id: "calendar", label: "Calendar", labelAr: "التقويم", icon: CalendarIcon },
+  { id: "phone", label: "Phone", labelAr: "الهاتف", icon: User },
+  { id: "chips", label: "Chips", labelAr: "الشرائح", icon: LayoutDashboard },
+  { id: "empty", label: "Empty states", labelAr: "حالات فارغة", icon: ImageIcon },
+  { id: "shells", label: "Shells", labelAr: "الهياكل", icon: House },
+  { id: "charts", label: "Charts", labelAr: "الرسوم", icon: Settings },
+];
+
+function Panel({
+  title,
+  titleAr,
+  locale,
+  children,
+}: {
+  title: string;
+  titleAr: string;
+  locale: "en" | "ar";
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="space-y-4 rounded-xl border border-border bg-background-paper p-4 md:p-6">
+      <h2 className="text-sm font-semibold tracking-wide text-text-secondary">
+        {locale === "ar" ? titleAr : title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function TokensPanel({ locale }: { locale: "en" | "ar" }) {
+  const families = themeTokenGroups.primitiveFamilies.slice(0, 4);
+  const shades = ["100", "300", "500", "700", "900"] as const;
+  return (
+    <Panel title="Color tokens" titleAr="ألوان التوكنات" locale={locale}>
+      <div className="space-y-3">
+        {families.map((family) => (
+          <div key={family} className="flex flex-wrap items-center gap-2">
+            <span className="w-20 text-xs font-medium capitalize text-text-secondary">
+              {family}
+            </span>
+            {shades.map((shade) => (
+              <div
+                key={shade}
+                className="h-8 w-8 rounded-md border border-border"
+                style={{ background: `hsl(var(--ui-${family}-${shade}))` }}
+                title={`${family}-${shade}`}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function IconsPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Icons + atoms" titleAr="أيقونات وعناصر" locale={locale}>
+      <div className="flex flex-wrap items-center gap-4">
+        <Icon icon={House} size={28} weight="regular" />
+        <Icon icon={Search} size={28} weight="bold" />
+        <Icon icon={Star} size={28} weight="fill" />
+        <Icon icon={Settings} size={28} weight="duotone" />
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-4">
+        <IconTitle
+          icon={House}
+          title={locale === "ar" ? "الرئيسية" : "Home"}
+          description={locale === "ar" ? "عنوان مع أيقونة" : "Icon with title"}
+        />
+        <IconMark icon={Star} />
+        <ButtonIcon icon={Search} aria-label="Search" />
+      </div>
+    </Panel>
+  );
+}
+
+function CalendarPanel({ locale }: { locale: "en" | "ar" }) {
+  const [range, setRange] = React.useState<DateRange | undefined>({
+    from: new Date(2026, 10, 15),
+    to: new Date(2026, 10, 19),
+  });
+  return (
+    <Panel title="Calendar range" titleAr="نطاق التقويم" locale={locale}>
+      <Calendar
+        mode="range"
+        selected={range}
+        onSelect={setRange}
+        numberOfMonths={1}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+        className="rounded-lg border border-border p-2"
+      />
+    </Panel>
+  );
+}
+
+function PhonePanel({ locale }: { locale: "en" | "ar" }) {
+  const [value, setValue] = React.useState("55 3787 3434");
+  return (
+    <Panel title="Phone field" titleAr="حقل الهاتف" locale={locale}>
+      <PhoneField
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        country="SA"
+        label={locale === "ar" ? "الهاتف" : "Phone"}
+        className="max-w-sm"
+      />
+    </Panel>
+  );
+}
+
+function ChipsPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Chips" titleAr="الشرائح" locale={locale}>
+      <div className="flex flex-wrap gap-2">
+        <Chip tone="neutral">Neutral</Chip>
+        <Chip tone="primary" selected>
+          Primary
+        </Chip>
+        <Chip tone="info">Info</Chip>
+        <Chip tone="success">Success</Chip>
+        <Chip tone="warning">Warning</Chip>
+        <Chip tone="destructive">Error</Chip>
+      </div>
+    </Panel>
+  );
+}
+
+function EmptyPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Empty states" titleAr="حالات فارغة" locale={locale}>
+      <div className="grid gap-4 md:grid-cols-2">
+        <EmptyState
+          illustration="no-data"
+          title={locale === "ar" ? "لا توجد بيانات" : "No data"}
+          description={
+            locale === "ar" ? "ابدأ بإضافة عنصر جديد." : "Start by adding a new item."
+          }
+          actionLabel={locale === "ar" ? "إضافة" : "Add"}
+        />
+        <EmptyState
+          illustration="no-results"
+          title={locale === "ar" ? "لا نتائج" : "No results"}
+          description={
+            locale === "ar" ? "جرّب كلمات بحث أخرى." : "Try a different search."
+          }
+        />
+      </div>
+    </Panel>
+  );
+}
+
+function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="App shell (framed demo)" titleAr="هيكل التطبيق" locale={locale}>
+      <div className="mx-auto max-w-[390px] overflow-hidden rounded-2xl border border-border">
+        <AppShell
+          maxWidth={390}
+          locale={locale}
+          direction={locale === "ar" ? "rtl" : "ltr"}
+          appBarProps={{ title: "Home", titleAr: "الرئيسية", showBack: false }}
+          className="min-h-[420px] h-[420px] shadow-none"
+        >
+          <p className="text-sm text-text-secondary">
+            {locale === "ar"
+              ? "معاينة إطار الهاتف — على الشاشات الصغيرة يصبح الهيكل بعرض الشاشة كاملًا."
+              : "Framed phone preview — on small viewports the live shell is full-bleed."}
+          </p>
+        </AppShell>
+      </div>
+      <div className="mt-4">
+        <AppBar locale={locale} title="Overview" titleAr="نظرة عامة" />
+      </div>
+    </Panel>
+  );
+}
+
+function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Charts" titleAr="الرسوم البيانية" locale={locale}>
+      <div className="space-y-6">
+        <ChartBar locale={locale} items={chartBarDemoItems} title="Bar" titleAr="شريطي" />
+        <ChartColumn
+          locale={locale}
+          data={chartColumnDemoData}
+          title="Column"
+          titleAr="أعمدة"
+        />
+        <ChartLine
+          locale={locale}
+          data={chartLineDemoData}
+          title="Line"
+          titleAr="خطي"
+        />
+      </div>
+    </Panel>
+  );
+}
+
+function CategoryContent({
+  id,
+  locale,
+}: {
+  id: CategoryId;
+  locale: "en" | "ar";
+}) {
+  switch (id) {
+    case "tokens":
+      return <TokensPanel locale={locale} />;
+    case "icons":
+      return <IconsPanel locale={locale} />;
+    case "calendar":
+      return <CalendarPanel locale={locale} />;
+    case "phone":
+      return <PhonePanel locale={locale} />;
+    case "chips":
+      return <ChipsPanel locale={locale} />;
+    case "empty":
+      return <EmptyPanel locale={locale} />;
+    case "shells":
+      return <ShellsPanel locale={locale} />;
+    case "charts":
+      return <ChartsPanel locale={locale} />;
+    default:
+      return null;
+  }
+}
+
+export default function ComponentsGalleryPage() {
+  const { user, loading, logout, isDemo } = useAuth();
+  const shell = useShellVariant();
+  const [locale, setLocale] = React.useState<"en" | "ar">("en");
+  const [theme, setTheme] = React.useState<"light" | "dark">("light");
+  const [active, setActive] = React.useState<CategoryId>("tokens");
+
+  React.useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  }, [theme, locale]);
+
+  const category =
+    CATEGORIES.find((c) => c.id === active) ??
+    CATEGORIES[0] ??
+    ({
+      id: "tokens",
+      label: "Tokens",
+      labelAr: "التوكنات",
+      icon: Star,
+    } as const);
+
+  const sidebarItems = CATEGORIES.map((c) => ({
+    id: c.id,
+    label: c.label,
+    labelAr: c.labelAr,
+    icon: c.icon,
+    active: c.id === active,
+  }));
+
+  const toolbar = (
+    <div className="mb-4 flex flex-wrap items-center gap-2">
+      <Button
+        size="sm"
+        variant={theme === "light" ? "default" : "outline"}
+        onClick={() => setTheme("light")}
+      >
+        Light
+      </Button>
+      <Button
+        size="sm"
+        variant={theme === "dark" ? "default" : "outline"}
+        onClick={() => setTheme("dark")}
+      >
+        Dark
+      </Button>
+      <Button
+        size="sm"
+        variant={locale === "en" ? "default" : "outline"}
+        onClick={() => setLocale("en")}
+      >
+        EN
+      </Button>
+      <Button
+        size="sm"
+        variant={locale === "ar" ? "default" : "outline"}
+        onClick={() => setLocale("ar")}
+      >
+        AR
+      </Button>
+      <span className="ms-auto text-xs text-muted-foreground">
+        {isDemo
+          ? locale === "ar"
+            ? "وضع تجريبي"
+            : "Demo mode"
+          : user?.email}
+      </span>
+      <Button size="sm" variant="ghost" onClick={() => void logout()}>
+        {locale === "ar" ? "خروج" : "Logout"}
+      </Button>
+      <Button size="sm" variant="outline" asChild>
+        <Link href="/dashboard">{locale === "ar" ? "لوحة التحكم" : "Dashboard"}</Link>
+      </Button>
+    </div>
+  );
+
+  if (loading) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center text-muted-foreground">
+        Loading…
+      </div>
+    );
+  }
+
+  // Soft allow: middleware already gates; demo or session user may be present
+  const content = (
+    <>
+      {toolbar}
+      <header className="mb-4">
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {locale === "ar" ? "معرض المكوّنات" : "Components"}
+        </h1>
+        <p className="text-sm text-text-secondary">
+          {locale === "ar"
+            ? "تصفّح المكوّنات المنفَّذة ومقارنتها مع Figma Overview."
+            : "Browse implemented components and compare with the Figma Overview."}
+        </p>
+      </header>
+      <CategoryContent id={active} locale={locale} />
+    </>
+  );
+
+  const mobileTabs = CATEGORIES.slice(0, 4).map((c) => ({
+    id: c.id,
+    label: c.label,
+    labelAr: c.labelAr,
+    icon: c.icon,
+  }));
+
+  return (
+    <ProductLayout
+      appShell={{
+        locale,
+        direction: locale === "ar" ? "rtl" : "ltr",
+        tabs: mobileTabs,
+        activeTab: mobileTabs.some((t) => t.id === active) ? active : "tokens",
+        onTabChange: (id) => setActive(id as CategoryId),
+        appBarProps: {
+          title: category.label,
+          titleAr: category.labelAr,
+          showBack: false,
+          showBell: false,
+        },
+      }}
+      webShell={{
+        locale,
+        direction: locale === "ar" ? "rtl" : "ltr",
+        brand: "Starter",
+        brandAr: "مبتدئ",
+        navItems: [
+          { label: "Components", labelAr: "المكوّنات", href: "/components" },
+          { label: "Dashboard", labelAr: "لوحة التحكم", href: "/dashboard" },
+        ],
+        ctaLabel: "Docs",
+        ctaLabelAr: "الوثائق",
+      }}
+      sidebar={
+        <HostSidebar
+          locale={locale}
+          brand="Components"
+          brandAr="المكوّنات"
+          items={sidebarItems}
+          onNavigate={(id) => setActive(id as CategoryId)}
+          className="min-h-[calc(100vh-4rem)] rounded-none border-y-0 border-s-0"
+        />
+      }
+    >
+      {shell === "app" ? (
+        <div className="space-y-3">
+          <div className="flex gap-1 overflow-x-auto pb-1">
+            {CATEGORIES.map((c) => (
+              <Chip
+                key={c.id}
+                tone={c.id === active ? "primary" : "neutral"}
+                selected={c.id === active}
+                onClick={() => setActive(c.id)}
+                className="shrink-0 cursor-pointer"
+              >
+                {locale === "ar" ? c.labelAr : c.label}
+              </Chip>
+            ))}
+          </div>
+          {toolbar}
+          <CategoryContent id={active} locale={locale} />
+        </div>
+      ) : (
+        <div className="p-6">{content}</div>
+      )}
+    </ProductLayout>
+  );
+}

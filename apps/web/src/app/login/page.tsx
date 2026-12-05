@@ -15,6 +15,11 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const nextPath = () => {
+    const next = new URLSearchParams(window.location.search).get("next");
+    return next?.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -23,13 +28,20 @@ export default function LoginPage() {
     try {
       const { accessToken, refreshToken } = await api.login(email, password);
       api.setSession(accessToken, refreshToken);
-      const next = new URLSearchParams(window.location.search).get("next");
-      router.push(next?.startsWith("/") ? next : "/dashboard");
+      router.push(nextPath());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSkipLogin = () => {
+    api.enterDemoMode();
+    const next = new URLSearchParams(window.location.search).get("next");
+    const dest =
+      next?.startsWith("/") && !next.startsWith("//") ? next : "/components";
+    router.push(dest);
   };
 
   return (
@@ -55,6 +67,18 @@ export default function LoginPage() {
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Signing in..." : "Sign In"}
             </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              onClick={handleSkipLogin}
+              data-testid="skip-login"
+            >
+              تخطي تسجيل الدخول / Skip login
+            </Button>
+            <p className="text-center text-xs text-muted-foreground">
+              Browse the components gallery and demo shell without credentials.
+            </p>
           </form>
         </CardContent>
       </Card>

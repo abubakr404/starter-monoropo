@@ -48,6 +48,15 @@ describe("tour ds adaptation batch 1", () => {
   });
 });
 
+describe("app shell phone-first", () => {
+  it("registers shell figma nodes used by gallery", () => {
+    expect(figmaComponentNodes.AppShell).toBe("47:2");
+    expect(figmaComponentNodes.WebShell).toBe("47:46");
+    expect(figmaComponentNodes.HostSidebar).toBe("52:9");
+    expect(figmaComponentNodes.AppBar).toBe("52:90");
+  });
+});
+
 describe("tour ds adaptation batch 2", () => {
   it("exposes list item selected styles", () => {
     expect(listItemVariants({ selected: true })).toContain("bg-accent");

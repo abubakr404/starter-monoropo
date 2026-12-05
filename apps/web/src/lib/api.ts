@@ -3,6 +3,17 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 /** Cookie read by Next.js middleware to gate /dashboard routes */
 export const SESSION_COOKIE = "starter_session";
 
+/** Demo / skip-login bypass (browse without credentials) */
+export const DEMO_COOKIE = "starter_demo";
+
+export const DEMO_USER: AuthResponse["user"] = {
+  id: "demo",
+  email: "demo@local",
+  name: "Demo User",
+  role: "demo",
+  preferences: { emailAlerts: false, productUpdates: false },
+};
+
 export interface AuthResponse {
   user: {
     id: string;
@@ -23,13 +34,28 @@ export interface ApiError {
   statusCode: number;
 }
 
-function setSessionCookie(active: boolean) {
+function setCookie(name: string, active: boolean) {
   if (typeof document === "undefined") return;
   if (active) {
-    document.cookie = `${SESSION_COOKIE}=1; Path=/; SameSite=Lax; Max-Age=604800`;
+    document.cookie = `${name}=1; Path=/; SameSite=Lax; Max-Age=604800`;
   } else {
-    document.cookie = `${SESSION_COOKIE}=; Path=/; SameSite=Lax; Max-Age=0`;
+    document.cookie = `${name}=; Path=/; SameSite=Lax; Max-Age=0`;
   }
+}
+
+function setSessionCookie(active: boolean) {
+  setCookie(SESSION_COOKIE, active);
+}
+
+function setDemoCookie(active: boolean) {
+  setCookie(DEMO_COOKIE, active);
+}
+
+function readCookie(name: string): string | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+  const value = match?.[1];
+  return value != null ? decodeURIComponent(value) : null;
 }
 
 class ApiClient {
@@ -62,17 +88,45 @@ class ApiClient {
   setSession(accessToken: string, refreshToken: string) {
     this.setToken(accessToken);
     this.setRefreshToken(refreshToken);
+    setDemoCookie(false);
     setSessionCookie(true);
+  }
+
+  /** Skip-login / demo shell — no API credentials required */
+  enterDemoMode() {
+    this.setToken(null);
+    this.setRefreshToken(null);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("starter_demo", "1");
+    }
+    setDemoCookie(true);
+    setSessionCookie(true);
+  }
+
+  isDemoMode(): boolean {
+    if (typeof window !== "undefined" && localStorage.getItem("starter_demo") === "1") {
+      return true;
+    }
+    return readCookie(DEMO_COOKIE) === "1";
   }
 
   clearSession() {
     this.setToken(null);
     this.setRefreshToken(null);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("starter_demo");
+    }
+    setDemoCookie(false);
     setSessionCookie(false);
   }
 
   /** Keep middleware cookie in sync when tokens already exist in localStorage */
   syncSessionCookie() {
+    if (this.isDemoMode()) {
+      setDemoCookie(true);
+      setSessionCookie(true);
+      return;
+    }
     setSessionCookie(!!this.getToken());
   }
 

@@ -1,0 +1,67 @@
+"use client";
+
+import * as React from "react";
+import { cn } from "../lib/utils";
+import {
+  useShellVariant,
+  SHELL_WEB_MIN_PX,
+  type ShellVariant,
+  type UseShellVariantOptions,
+} from "../lib/use-shell-variant";
+import { AppShell, type AppShellProps } from "./app-shell";
+import { WebShell, type WebShellProps } from "./web-shell";
+
+export type ProductLayoutProps = {
+  children: React.ReactNode;
+  /** `auto` → AppShell below md, desktop shell at/above. */
+  variant?: UseShellVariantOptions["variant"];
+  breakpoint?: number;
+  width?: number | null;
+  appShell?: Omit<AppShellProps, "children">;
+  webShell?: Omit<WebShellProps, "children">;
+  /** Optional desktop sidebar (e.g. HostSidebar / gallery nav). */
+  sidebar?: React.ReactNode;
+  className?: string;
+};
+
+/**
+ * Product chrome: small viewports → full-bleed AppShell (phone UX);
+ * ≥md → WebShell (optional sidebar + main).
+ */
+export function ProductLayout({
+  children,
+  variant = "auto",
+  breakpoint = SHELL_WEB_MIN_PX,
+  width,
+  appShell,
+  webShell,
+  sidebar,
+  className,
+}: ProductLayoutProps) {
+  const shell: ShellVariant = useShellVariant({ variant, breakpoint, width });
+
+  if (shell === "web") {
+    return (
+      <WebShell
+        {...(webShell ?? {})}
+        data-layout="web"
+        className={cn(webShell?.className, className)}
+      >
+        <div className="flex min-h-0 flex-1">
+          {sidebar}
+          <div className="min-w-0 flex-1 overflow-auto">{children}</div>
+        </div>
+      </WebShell>
+    );
+  }
+
+  return (
+    <AppShell
+      {...(appShell ?? {})}
+      data-layout="app"
+      className={cn(appShell?.className, className)}
+    >
+      {children}
+    </AppShell>
+  );
+}

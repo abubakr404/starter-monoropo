@@ -35,11 +35,19 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   onTabChange?: (id: string) => void;
   appBarProps?: AppBarProps;
   topBar?: React.ReactNode;
+  /**
+   * Optional demo frame width (Figma sample ≈ 390).
+   * Product / small-web mode omits this so the shell is **full viewport width**
+   * (native phone chrome — no centered column / gutters).
+   */
+  maxWidth?: number;
+  /** Hide bottom tab bar (e.g. nested gallery content). */
+  hideTabs?: boolean;
 }
 
 /**
- * Figma AppShell `47:2`: mobile frame with AppBar + content + bottom tab bar
- * (Home / Bookings / Messages / Profile), EN/AR × Light/Dark.
+ * Figma AppShell `47:2`: AppBar + content + bottom tab bar.
+ * Full-bleed by default (phone-first); pass `maxWidth` only for framed demos.
  */
 export function AppShell({
   direction = "ltr",
@@ -49,7 +57,10 @@ export function AppShell({
   onTabChange,
   appBarProps,
   topBar,
+  maxWidth,
+  hideTabs = false,
   className,
+  style,
   children,
   ...props
 }: AppShellProps) {
@@ -60,13 +71,23 @@ export function AppShell({
     if (activeTabProp) setActive(activeTabProp);
   }, [activeTabProp]);
 
+  const framed = typeof maxWidth === "number";
+
   return (
     <DirectionProvider direction={direction}>
       <div
+        data-shell="app"
         className={cn(
-          "mx-auto flex h-full min-h-[640px] w-full max-w-[390px] flex-col bg-background text-foreground shadow-ui-md",
+          "flex h-dvh min-h-0 w-full flex-col bg-background text-foreground",
+          "pt-[env(safe-area-inset-top)]",
+          framed && "mx-auto min-h-[640px] shadow-ui-md",
           className,
         )}
+        style={
+          framed
+            ? { maxWidth, width: "100%", ...(style as React.CSSProperties) }
+            : style
+        }
         {...props}
       >
         {topBar ?? (
@@ -77,42 +98,47 @@ export function AppShell({
             {...appBarProps}
           />
         )}
-        <main className="min-h-0 flex-1 overflow-auto p-4">{children}</main>
-        <nav
-          className={cn(
-            "grid grid-cols-4 border-t border-border bg-card px-1 pb-3 pt-1",
-            isAr && "direction-rtl",
-          )}
-          aria-label={isAr ? "التنقل" : "Primary"}
-        >
-          {tabs.map((tab) => {
-            const selected = tab.id === active;
-            const label = isAr && tab.labelAr ? tab.labelAr : tab.label;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setActive(tab.id);
-                  onTabChange?.(tab.id);
-                }}
-                className={cn(
-                  "flex flex-col items-center gap-0.5 rounded-md px-1 py-1.5 text-[10px] font-medium",
-                  selected
-                    ? "text-primary-main"
-                    : "text-text-secondary hover:text-foreground",
-                )}
-              >
-                <Icon
-                  icon={tab.icon}
-                  size={22}
-                  weight={selected ? "fill" : "regular"}
-                />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </nav>
+        <main className="min-h-0 flex-1 overflow-auto overscroll-contain px-4 py-3">
+          {children}
+        </main>
+        {!hideTabs ? (
+          <nav
+            className={cn(
+              "grid shrink-0 grid-cols-4 border-t border-border bg-card px-1 pt-1",
+              "pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+              isAr && "direction-rtl",
+            )}
+            aria-label={isAr ? "التنقل" : "Primary"}
+          >
+            {tabs.map((tab) => {
+              const selected = tab.id === active;
+              const label = isAr && tab.labelAr ? tab.labelAr : tab.label;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setActive(tab.id);
+                    onTabChange?.(tab.id);
+                  }}
+                  className={cn(
+                    "flex flex-col items-center gap-0.5 rounded-md px-1 py-1.5 text-[10px] font-medium",
+                    selected
+                      ? "text-primary-main"
+                      : "text-text-secondary hover:text-foreground",
+                  )}
+                >
+                  <Icon
+                    icon={tab.icon}
+                    size={22}
+                    weight={selected ? "fill" : "regular"}
+                  />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        ) : null}
       </div>
     </DirectionProvider>
   );
