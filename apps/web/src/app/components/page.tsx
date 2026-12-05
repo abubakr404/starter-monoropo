@@ -84,7 +84,12 @@ import {
   stepperDemoSteps,
   stepperVerticalDemoSteps,
 } from "@starter-monoropo/ui/molecules/stepper";
-import { Skeleton } from "@starter-monoropo/ui/atoms/skeleton";
+import {
+  Skeleton,
+  SkeletonCard,
+  SkeletonListItem,
+  SkeletonShell,
+} from "@starter-monoropo/ui/atoms/skeleton";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -105,6 +110,7 @@ type CategoryId =
   | "phone"
   | "chips"
   | "empty"
+  | "skeletons"
   | "tables"
   | "stepper"
   | "shells"
@@ -126,6 +132,7 @@ const CATEGORIES: {
   { id: "phone", label: "Phone", labelAr: "الهاتف", icon: User },
   { id: "chips", label: "Chips", labelAr: "الشرائح", icon: LayoutDashboard },
   { id: "empty", label: "Empty states", labelAr: "حالات فارغة", icon: ImageIcon },
+  { id: "skeletons", label: "Skeletons", labelAr: "هياكل التحميل", icon: Circle },
   { id: "tables", label: "Tables", labelAr: "الجداول", icon: LayoutDashboard },
   { id: "stepper", label: "Stepper", labelAr: "الخطوات", icon: Settings },
   { id: "shells", label: "Shells", labelAr: "الهياكل", icon: House },
@@ -425,6 +432,47 @@ function EmptyPanel({ locale }: { locale: "en" | "ar" }) {
             onAction={item.actionLabel ? () => undefined : undefined}
           />
         ))}
+      </div>
+    </Panel>
+  );
+}
+
+function SkeletonsPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Skeletons" titleAr="هياكل التحميل" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Figma Skeleton 74:406 · Overview 88:1590 — Line / Circle / Block / Card + List / Shell"
+          : "Figma Skeleton 74:406 · Overview 88:1590 — Line / Circle / Block / Card + List / Shell"}
+      </p>
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "ذرات Figma" : "Figma kinds"}
+          </p>
+          <div className="flex flex-wrap items-end gap-4">
+            <Skeleton kind="line" />
+            <Skeleton kind="line" className="w-[160px]" />
+            <Skeleton kind="circle" />
+            <Skeleton kind="block" />
+            <SkeletonCard />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "صف قائمة" : "List item"}
+          </p>
+          <div className="space-y-2">
+            <SkeletonListItem />
+            <SkeletonListItem />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "هيكل صفحة / شريط" : "Shell chrome"}
+          </p>
+          <SkeletonShell />
+        </div>
       </div>
     </Panel>
   );
@@ -775,6 +823,8 @@ function CategoryContent({
       return <ChipsPanel locale={locale} />;
     case "empty":
       return <EmptyPanel locale={locale} />;
+    case "skeletons":
+      return <SkeletonsPanel locale={locale} />;
     case "shells":
       return (
         <ShellsPanel
