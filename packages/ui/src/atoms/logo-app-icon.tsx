@@ -33,7 +33,7 @@ export interface LogoAppIconProps
 const sizePx = { sm: 28, md: 40, lg: 48 } as const;
 
 /**
- * Figma LogoAppIcon `69:89` — 2×2 square mark on rounded tile.
+ * Figma LogoAppIcon `69:89` — rounded tile with nested plate + 2 horizontal bars.
  */
 export function LogoAppIcon({
   tone,
@@ -43,6 +43,13 @@ export function LogoAppIcon({
   ...props
 }: LogoAppIconProps) {
   const px = sizePx[size ?? "sm"];
+  const plate =
+    tone === "onDark" || tone === "mono"
+      ? "bg-transparent"
+      : "bg-primary-contrast";
+  const bar =
+    tone === "onDark" || tone === "mono" ? "bg-current" : "bg-primary-main";
+
   return (
     <span
       data-slot="logo-app-icon"
@@ -51,11 +58,14 @@ export function LogoAppIcon({
       aria-hidden
       {...props}
     >
-      <span className="absolute inset-[22%] grid grid-cols-2 grid-rows-2 gap-[12%]">
-        <span className="rounded-[2px] bg-current" />
-        <span className="rounded-[2px] bg-current" />
-        <span className="rounded-[2px] bg-current" />
-        <span className="rounded-[2px] bg-current" />
+      <span
+        className={cn(
+          "absolute inset-[18%] flex flex-col items-start justify-center gap-[14%] rounded-[22%]",
+          plate,
+        )}
+      >
+        <span className={cn("h-[22%] w-[58%] rounded-[1.5px]", bar)} />
+        <span className={cn("h-[22%] w-full rounded-[1.5px]", bar)} />
       </span>
     </span>
   );

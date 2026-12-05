@@ -7,79 +7,103 @@ import { FormField } from "../molecules/form-field";
 import { InputOTP } from "../atoms/input-otp";
 import { LogoWordmark } from "../atoms/logo-wordmark";
 import { AuthIconBadge } from "../atoms/auth-icon-badge";
-import { SocialIcon } from "../atoms/social-icon";
+import { CaretDown, Icon } from "../icons";
 
-export type LoginContentMode = "signIn" | "signUp" | "otp";
-/** Figma Login page uses badge; dialogs/gallery may use wordmark. */
+/** Figma LoginContent steps: phone · OTP · email (+ error badge state). */
+export type LoginContentMode = "phone" | "otp" | "email" | "error";
+/** Legacy aliases kept for route wiring during migration. */
+export type LoginContentModeLegacy = "signIn" | "signUp";
 export type LoginContentHeader = "wordmark" | "badge" | "none";
 
 export interface LoginContentProps extends React.HTMLAttributes<HTMLDivElement> {
   locale?: "en" | "ar";
-  mode?: LoginContentMode;
+  mode?: LoginContentMode | LoginContentModeLegacy;
   header?: LoginContentHeader;
   email?: string;
-  password?: string;
-  name?: string;
+  phone?: string;
   otp?: string;
   error?: string;
   loading?: boolean;
   onEmailChange?: (value: string) => void;
-  onPasswordChange?: (value: string) => void;
-  onNameChange?: (value: string) => void;
+  onPhoneChange?: (value: string) => void;
   onOtpChange?: (value: string) => void;
   onSubmit?: (e: React.FormEvent) => void;
   onModeChange?: (mode: LoginContentMode) => void;
-  onSocial?: (provider: "google" | "apple" | "facebook") => void;
   onSkip?: () => void;
   showSkip?: boolean;
+  /** @deprecated Password retained for /login route email demo login. */
+  password?: string;
+  onPasswordChange?: (value: string) => void;
+  name?: string;
+  onNameChange?: (value: string) => void;
+  onSocial?: (provider: "google" | "apple" | "facebook") => void;
+}
+
+function normalizeMode(
+  mode: LoginContentMode | LoginContentModeLegacy,
+): LoginContentMode {
+  if (mode === "signIn") return "email";
+  if (mode === "signUp") return "phone";
+  return mode;
 }
 
 /**
- * Figma LoginContent `86:235` — Sign in / Sign up / OTP × EN/AR.
+ * Figma LoginContent `86:235` — Phone / OTP / Email × EN/AR.
  */
 export function LoginContent({
   locale = "en",
-  mode = "signIn",
+  mode: modeProp = "phone",
   header = "wordmark",
   email = "",
-  password = "",
-  name = "",
-  otp = "",
+  phone = "50 123 4567",
+  otp = "48",
   error,
   loading = false,
   onEmailChange,
-  onPasswordChange,
-  onNameChange,
+  onPhoneChange,
   onOtpChange,
   onSubmit,
   onModeChange,
-  onSocial,
   onSkip,
   showSkip = false,
+  password = "",
+  onPasswordChange,
   className,
   ...props
 }: LoginContentProps) {
   const isAr = locale === "ar";
+  const mode = normalizeMode(modeProp);
 
-  const titles: Record<LoginContentMode, { en: string; ar: string }> = {
-    signIn: { en: "Welcome back", ar: "مرحبًا بعودتك" },
-    signUp: { en: "Create account", ar: "إنشاء حساب" },
-    otp: { en: "Check your email", ar: "تحقق من بريدك" },
-  };
-  const subtitles: Record<LoginContentMode, { en: string; ar: string }> = {
-    signIn: {
-      en: "Sign in to continue to Starter.",
-      ar: "سجّل الدخول للمتابعة إلى ستارتر.",
-    },
-    signUp: {
-      en: "Start booking and hosting in minutes.",
-      ar: "ابدأ الحجز والاستضافة خلال دقائق.",
+  const copy = {
+    phone: {
+      title: isAr ? "تسجيل الدخول برقم الجوال" : "Sign in with phone",
+      body: isAr
+        ? "أدخل رقم جوالك لاستلام رمز التحقق لمرة واحدة."
+        : "Enter your mobile number to receive a one-time code.",
+      cta: isAr ? "متابعة" : "Continue",
     },
     otp: {
-      en: "Enter the 6-digit code we sent you.",
-      ar: "أدخل الرمز المكوّن من ٦ أرقام الذي أرسلناه.",
+      title: isAr ? "أدخل رمز التحقق" : "Enter verification code",
+      body: isAr
+        ? "تم إرسال رمز مكون من ٦ أرقام إلى رقمك."
+        : "We sent a 6-digit code to +966 50 123 4567.",
+      cta: isAr ? "تحقق" : "Verify",
     },
-  };
+    email: {
+      title: isAr ? "تسجيل الدخول بالبريد" : "Sign in with email",
+      body: isAr
+        ? "استخدم بريدك الإلكتروني وكلمة المرور."
+        : "Use your workspace email and password.",
+      cta: isAr ? "متابعة" : "Continue",
+    },
+    error: {
+      title: isAr ? "تعذر التحقق من الرمز" : "Verification failed",
+      body: isAr
+        ? "الرمز غير صالح أو منتهي الصلاحية. حاول مرة أخرى."
+        : "The code entered is invalid or expired. Please try again.",
+      cta: isAr ? "إعادة المحاولة" : "Try again",
+    },
+  }[mode];
 
   return (
     <div
@@ -96,146 +120,148 @@ export function LoginContent({
       <div
         className={cn(
           "space-y-3",
-          header === "badge" ? "text-center" : isAr ? "text-right" : "text-left",
+          header === "badge" || mode === "error"
+            ? "text-center"
+            : "text-start",
         )}
       >
-        {header === "wordmark" ? <LogoWordmark locale={locale} /> : null}
-        {header === "badge" ? (
+        {header === "wordmark" && mode !== "error" ? (
+          <LogoWordmark locale={locale} />
+        ) : null}
+        {header === "badge" || mode === "error" ? (
           <div className="flex justify-center">
-            <AuthIconBadge />
+            <AuthIconBadge kind={mode === "error" ? "error" : "mail"} />
           </div>
         ) : null}
         <div>
           <h1 className="text-xl font-semibold text-foreground">
-            {isAr ? titles[mode].ar : titles[mode].en}
+            {copy.title}
           </h1>
-          <p className="mt-1 text-sm text-text-secondary">
-            {isAr ? subtitles[mode].ar : subtitles[mode].en}
-          </p>
+          <p className="mt-1 text-sm text-text-secondary">{copy.body}</p>
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-3">
-        {mode === "signUp" ? (
-          <FormField
-            label={isAr ? "الاسم" : "Full name"}
-            value={name}
-            onChange={(e) => onNameChange?.(e.target.value)}
-            required
-          />
-        ) : null}
-        {mode !== "otp" ? (
-          <>
-            <FormField
-              label={isAr ? "البريد" : "Email"}
-              type="email"
-              value={email}
-              onChange={(e) => onEmailChange?.(e.target.value)}
-              required
-            />
-            <FormField
-              label={isAr ? "كلمة المرور" : "Password"}
-              type="password"
-              value={password}
-              onChange={(e) => onPasswordChange?.(e.target.value)}
-              required
-            />
-          </>
-        ) : (
-          <InputOTP value={otp} onValueChange={onOtpChange} length={6} />
-        )}
-        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {mode === "error" ? (
         <Button
-          type="submit"
+          type="button"
           className="w-full bg-primary-main text-primary-contrast hover:bg-primary-darker"
-          disabled={loading}
+          onClick={() => onModeChange?.("otp")}
         >
-          {loading
-            ? isAr
-              ? "جارٍ…"
-              : "Working…"
-            : mode === "otp"
-              ? isAr
-                ? "تأكيد"
-                : "Verify"
-              : mode === "signUp"
-                ? isAr
-                  ? "إنشاء حساب"
-                  : "Create account"
-                : isAr
-                  ? "تسجيل الدخول"
-                  : "Sign in"}
+          {copy.cta}
         </Button>
-      </form>
+      ) : (
+        <form onSubmit={onSubmit} className="space-y-3">
+          {mode === "phone" ? (
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-foreground">
+                {isAr ? "رقم الجوال" : "Phone number"}
+              </label>
+              <div className="flex h-11 items-center gap-2 rounded-lg border border-input bg-background px-2.5">
+                <button
+                  type="button"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-sm text-foreground"
+                  aria-label="Country code"
+                >
+                  <span aria-hidden>🇸🇦</span>
+                  <span dir="ltr">+966</span>
+                  <Icon icon={CaretDown} size={12} />
+                </button>
+                <input
+                  dir="ltr"
+                  inputMode="tel"
+                  value={phone}
+                  onChange={(e) => onPhoneChange?.(e.target.value)}
+                  placeholder="50 123 4567"
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-text-secondary"
+                />
+              </div>
+            </div>
+          ) : null}
 
-      {mode !== "otp" ? (
-        <>
-          <div
-            className={cn(
-              "flex items-center gap-3 text-[11px] text-text-secondary",
-              isAr && "flex-row-reverse",
-            )}
-          >
-            <span className="h-px flex-1 bg-border" />
-            <span>{isAr ? "أو المتابعة عبر" : "Or continue with"}</span>
-            <span className="h-px flex-1 bg-border" />
-          </div>
-          <div
-            className={cn(
-              "flex items-center justify-center gap-3",
-              isAr && "flex-row-reverse",
-            )}
-          >
-            <SocialIcon provider="google" onClick={() => onSocial?.("google")} />
-            <SocialIcon provider="apple" onClick={() => onSocial?.("apple")} />
-            <SocialIcon
-              provider="facebook"
-              onClick={() => onSocial?.("facebook")}
+          {mode === "otp" ? (
+            <InputOTP
+              value={otp}
+              onValueChange={onOtpChange}
+              length={6}
+              className="w-full justify-between"
             />
-          </div>
-        </>
+          ) : null}
+
+          {mode === "email" ? (
+            <>
+              <FormField
+                label={isAr ? "البريد الإلكتروني" : "Email address"}
+                type="email"
+                value={email}
+                placeholder="name@company.com"
+                onChange={(e) => onEmailChange?.(e.target.value)}
+                required
+              />
+              <FormField
+                label={isAr ? "كلمة المرور" : "Password"}
+                type="password"
+                value={password}
+                onChange={(e) => onPasswordChange?.(e.target.value)}
+                required
+              />
+            </>
+          ) : null}
+
+          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+
+          <Button
+            type="submit"
+            className="w-full bg-primary-main text-primary-contrast hover:bg-primary-darker"
+            disabled={loading}
+          >
+            {loading ? (isAr ? "جارٍ…" : "Working…") : copy.cta}
+          </Button>
+        </form>
+      )}
+
+      {mode !== "error" && mode !== "otp" ? (
+        <div className="flex flex-wrap justify-center gap-3 text-sm text-text-secondary">
+          {mode === "phone" ? (
+            <button
+              type="button"
+              className="underline-offset-2 hover:underline"
+              onClick={() => onModeChange?.("email")}
+            >
+              {isAr ? "استخدم البريد بدلاً من ذلك" : "Use email instead"}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="underline-offset-2 hover:underline"
+              onClick={() => onModeChange?.("phone")}
+            >
+              {isAr ? "استخدم الجوال بدلاً من ذلك" : "Use phone instead"}
+            </button>
+          )}
+        </div>
       ) : null}
 
-      <div className={cn("space-y-2 text-center text-sm", isAr && "text-right")}>
-        {mode === "signIn" ? (
-          <button
-            type="button"
-            className="text-text-secondary underline-offset-2 hover:underline"
-            onClick={() => onModeChange?.("signUp")}
-          >
-            {isAr ? "ليس لديك حساب؟ أنشئ حسابًا" : "Need an account? Sign up"}
-          </button>
-        ) : mode === "signUp" ? (
-          <button
-            type="button"
-            className="text-text-secondary underline-offset-2 hover:underline"
-            onClick={() => onModeChange?.("signIn")}
-          >
-            {isAr ? "لديك حساب؟ سجّل الدخول" : "Have an account? Sign in"}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="text-text-secondary underline-offset-2 hover:underline"
-            onClick={() => onModeChange?.("signIn")}
-          >
-            {isAr ? "العودة لتسجيل الدخول" : "Back to sign in"}
-          </button>
-        )}
-        {showSkip && onSkip ? (
-          <div>
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={onSkip}
-              data-testid="skip-login"
-            >
-              {isAr ? "تخطّي تسجيل الدخول" : "Skip login"}
-            </Button>
-          </div>
-        ) : null}
-      </div>
+      {mode === "otp" ? (
+        <button
+          type="button"
+          className="block w-full text-center text-sm text-text-secondary underline-offset-2 hover:underline"
+          onClick={() => onModeChange?.("phone")}
+        >
+          {isAr ? "تغيير الرقم" : "Change number"}
+        </button>
+      ) : null}
+
+      {showSkip && onSkip ? (
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          onClick={onSkip}
+          data-testid="skip-login"
+        >
+          {isAr ? "تخطّي تسجيل الدخول" : "Skip login"}
+        </Button>
+      ) : null}
     </div>
   );
 }

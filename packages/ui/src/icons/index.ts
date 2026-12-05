@@ -10,6 +10,7 @@ export {
   CaretLeft,
   CaretRight,
   Check,
+  EnvelopeSimple,
   Circle,
   GearSix as Settings,
   House,

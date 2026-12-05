@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "../lib/utils";
+import { StatusBar } from "../atoms/status-bar";
 import {
   OnboardingContent,
   type OnboardingContentProps,
@@ -13,7 +14,7 @@ export type OnboardingPageProps = OnboardingContentProps & {
 };
 
 /**
- * Figma Onboarding page `47:244` — phone frame wrapping OnboardingContent steps.
+ * Figma Onboarding page `47:244` — phone frame + StatusBar wrapping OnboardingContent.
  */
 export function OnboardingPage({
   locale = "en",
@@ -49,7 +50,8 @@ export function OnboardingPage({
       className="mx-auto flex min-h-svh items-center justify-center bg-background p-6"
     >
       <div className="w-[390px] overflow-hidden rounded-[28px] border border-border bg-card shadow-sm">
-        <div className="px-4 pb-6 pt-8">{content}</div>
+        <StatusBar tone="light" />
+        <div className="px-4 pb-6 pt-2">{content}</div>
       </div>
     </div>
   );

@@ -1,18 +1,17 @@
 "use client";
 
-import { ShieldCheck } from "@phosphor-icons/react";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { cn } from "../lib/utils";
-import { Icon } from "../icons";
+import { EnvelopeSimple, Icon } from "../icons";
 
 const authIconBadgeVariants = cva(
-  "inline-flex items-center justify-center rounded-full",
+  "inline-flex items-center justify-center rounded-full border",
   {
     variants: {
-      tone: {
-        soft: "bg-primary-lighter text-primary-main",
-        solid: "bg-primary-main text-primary-contrast",
+      kind: {
+        mail: "border-primary-border bg-primary-lighter text-primary-main",
+        error: "border-error-border bg-error-lighter text-error-main",
       },
       size: {
         sm: "size-12",
@@ -21,34 +20,50 @@ const authIconBadgeVariants = cva(
       },
     },
     defaultVariants: {
-      tone: "soft",
+      kind: "mail",
       size: "md",
     },
   },
 );
 
+export type AuthIconBadgeKind = "mail" | "error";
+
 export interface AuthIconBadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof authIconBadgeVariants> {}
+    VariantProps<typeof authIconBadgeVariants> {
+  /** Figma AuthIconBadge `86:30` — mail envelope or error exclamation. */
+  kind?: AuthIconBadgeKind;
+}
 
 /**
- * Figma AuthIconBadge `86:30` — soft circular shield mark for auth headers.
+ * Figma AuthIconBadge `86:30` — soft circular mail / error marks.
  */
 export function AuthIconBadge({
-  tone = "soft",
+  kind = "mail",
   size = "md",
   className,
   ...props
 }: AuthIconBadgeProps) {
   const iconPx = size === "lg" ? 28 : size === "sm" ? 22 : 26;
+
   return (
     <span
       data-slot="auth-icon-badge"
-      className={cn(authIconBadgeVariants({ tone, size }), className)}
+      data-kind={kind}
+      className={cn(authIconBadgeVariants({ kind, size }), className)}
       aria-hidden
       {...props}
     >
-      <Icon icon={ShieldCheck} size={iconPx} weight="duotone" />
+      {kind === "error" ? (
+        <span
+          className="font-bold leading-none"
+          style={{ fontSize: Math.round(iconPx * 0.95) }}
+        >
+          !
+        </span>
+      ) : (
+        <Icon icon={EnvelopeSimple} size={iconPx} weight="regular" />
+      )}
     </span>
   );
 }

@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "../lib/utils";
 import { Button } from "../atoms/button";
 import { OnboardingStepper } from "../organisms/onboarding-stepper";
-import { LogoWordmark } from "../atoms/logo-wordmark";
+import { Check, Icon, Plus } from "../icons";
 
 export type OnboardingStepId = 1 | 2 | 3;
 
@@ -21,24 +21,75 @@ const COPY: Record<
   { title: string; titleAr: string; body: string; bodyAr: string }
 > = {
   1: {
-    title: "Find spaces that fit",
-    titleAr: "اعثر على المساحات المناسبة",
-    body: "Browse studios and meeting rooms with live availability near you.",
-    bodyAr: "تصفّح الاستوديوهات وقاعات الاجتماعات بتوفر لحظي قربك.",
+    title: "Discover modular UI",
+    titleAr: "اكتشف واجهات معيارية",
+    body: "Token-first components ready for light, dark, and multi-brand themes.",
+    bodyAr: "مكونات مبنية على المتغيرات وجاهزة للوضع الفاتح والداكن وتعدد العلامات.",
   },
   2: {
-    title: "Book in a few taps",
-    titleAr: "احجز بخطوات بسيطة",
-    body: "Pick a time, invite guests, and confirm with secure checkout.",
-    bodyAr: "اختر الوقت، ادعُ الضيوف، وأكّد عبر دفع آمن.",
+    title: "Built for EN & RTL",
+    titleAr: "مصممة للعربية والإنجليزية",
+    body: "First-class bidirectional layout parity with Noto Sans Arabic & Inter.",
+    bodyAr:
+      "دعم كامل للاتجاهين مع خطوط Noto Sans Arabic و Inter.",
   },
   3: {
-    title: "Host with confidence",
-    titleAr: "استضف بثقة",
-    body: "Track bookings, earnings, and reviews from one dashboard.",
-    bodyAr: "تابع الحجوزات والأرباح والتقييمات من لوحة واحدة.",
+    title: "Ship with confidence",
+    titleAr: "أطلق بثقة وسرعة",
+    body: "Consistent states, accessible contrast, and production-ready layouts.",
+    bodyAr: "حالات تفاعلية موحدة وتباين لوني مدروس وجاهز للإنتاج.",
   },
 };
+
+function OnboardingIllustration({ step }: { step: OnboardingStepId }) {
+  if (step === 2) {
+    return (
+      <div className="relative flex size-40 items-center justify-center rounded-full bg-primary-lighter">
+        <div className="relative flex size-24 items-center justify-center rounded-[28px] bg-primary-main text-primary-contrast shadow-sm">
+          <span className="absolute -top-3 left-1/2 size-2 -translate-x-1/2 rounded-full bg-primary-main" />
+          <span className="absolute -start-3 top-1/2 size-5 -translate-y-1/2 rounded-full bg-primary-lighter ring-4 ring-primary-main/20" />
+          <span className="absolute -end-3 top-1/2 size-5 -translate-y-1/2 rounded-full bg-primary-lighter ring-4 ring-primary-main/20" />
+          <div className="flex flex-col items-center gap-1.5">
+            <div className="flex gap-3">
+              <span className="size-2 rounded-full bg-primary-contrast" />
+              <span className="size-2 rounded-full bg-primary-contrast" />
+            </div>
+            <span className="h-1.5 w-8 rounded-full bg-primary-contrast/80" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const success = step === 3;
+  return (
+    <div
+      className={cn(
+        "relative flex size-40 items-center justify-center rounded-full",
+        success ? "bg-success-main/15" : "bg-primary-lighter",
+      )}
+    >
+      <div
+        className={cn(
+          "flex size-20 flex-col justify-center gap-1.5 rounded-2xl border bg-card p-3 shadow-sm",
+          success ? "border-success-main/30" : "border-primary-border",
+        )}
+      >
+        <span className="h-1.5 w-full rounded-full bg-foreground/20" />
+        <span className="h-1.5 w-[80%] rounded-full bg-foreground/15" />
+        <span className="h-1.5 w-[65%] rounded-full bg-foreground/10" />
+      </div>
+      <span
+        className={cn(
+          "absolute bottom-6 end-6 flex size-12 items-center justify-center rounded-full text-primary-contrast shadow-md",
+          success ? "bg-success-main" : "bg-primary-main",
+        )}
+      >
+        <Icon icon={success ? Check : Plus} size={22} weight="bold" />
+      </span>
+    </div>
+  );
+}
 
 /**
  * Figma OnboardingContent `47:147` — illustration · copy · stepper · CTA × Step × Locale.
@@ -59,7 +110,7 @@ export function OnboardingContent({
         ? "ابدأ الآن"
         : "Get started"
       : isAr
-        ? "متابعة"
+        ? "التالي"
         : "Continue";
 
   return (
@@ -68,15 +119,15 @@ export function OnboardingContent({
       data-step={step}
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
-        "flex w-full max-w-[360px] flex-col items-center gap-6 rounded-2xl border border-border bg-card p-6 text-center",
+        "flex w-full max-w-[360px] flex-col items-center gap-6 rounded-2xl bg-card p-6 text-center",
         className,
       )}
       {...props}
     >
-      <LogoWordmark locale={locale} />
-      <div className="flex h-36 w-full items-center justify-center rounded-xl bg-background-neutral">
-        <div className="size-16 rounded-2xl bg-primary-main/15 ring-1 ring-primary-border" />
+      <div className="flex h-48 w-full items-center justify-center rounded-xl bg-background-neutral">
+        <OnboardingIllustration step={step} />
       </div>
+      <OnboardingStepper steps={3} activeStep={step} locale={locale} />
       <div className="space-y-2">
         <h2 className="text-xl font-semibold text-foreground">
           {isAr ? copy.titleAr : copy.title}
@@ -85,7 +136,6 @@ export function OnboardingContent({
           {isAr ? copy.bodyAr : copy.body}
         </p>
       </div>
-      <OnboardingStepper steps={3} activeStep={step} locale={locale} />
       <div className="flex w-full flex-col gap-2">
         <Button
           type="button"

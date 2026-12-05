@@ -33,10 +33,10 @@ export function AuthLayout({
   children,
   locale = "en",
   variant = "centered",
-  brandTitle = "Spaces that work",
-  brandTitleAr = "مساحات تعمل لأجلك",
-  brandBody = "Book studios and meeting rooms with live availability.",
-  brandBodyAr = "احجز الاستوديوهات وقاعات الاجتماعات بتوفر لحظي.",
+  brandTitle = "Build, ship, and scale multi-brand products with one unified token foundation.",
+  brandTitleAr = "ابن وأطلق وطوّر منتجات متعددة العلامات التجارية من أساس واحد للرموز.",
+  brandBody = "Starter Design System — Accessible EN & RTL components",
+  brandBodyAr = "نظام تصميم ستارتر — مكونات متاحة بالعربية والإنجليزية",
   className,
 }: AuthLayoutProps) {
   const isAr = locale === "ar";
@@ -48,28 +48,23 @@ export function AuthLayout({
         data-variant="split"
         dir={isAr ? "rtl" : "ltr"}
         className={cn(
-          "grid min-h-svh bg-background text-foreground lg:grid-cols-2",
+          "grid min-h-svh bg-background-neutral text-foreground lg:grid-cols-2",
           className,
         )}
       >
         <aside
           className={cn(
             "relative hidden flex-col justify-between bg-primary-main p-10 text-primary-contrast lg:flex",
-            isAr && "text-right",
           )}
         >
           <LogoWordmark locale={locale} tone="onDark" size="md" />
           <div className="space-y-4">
-            <div className="h-40 w-full max-w-sm rounded-2xl bg-white/10 ring-1 ring-white/15" />
-            <h2 className="max-w-sm text-3xl font-semibold tracking-tight">
+            <h2 className="max-w-md text-[28px] font-semibold leading-snug tracking-tight">
               {isAr ? brandTitleAr : brandTitle}
             </h2>
-            <p className="max-w-sm text-sm text-primary-contrast/80">
-              {isAr ? brandBodyAr : brandBody}
-            </p>
           </div>
-          <p className="text-xs text-primary-contrast/60">
-            {isAr ? "© ستارتر" : "© Starter"}
+          <p className="text-xs text-primary-contrast/70">
+            {isAr ? brandBodyAr : brandBody}
           </p>
         </aside>
         <main className="flex items-center justify-center px-4 py-10 sm:px-8">

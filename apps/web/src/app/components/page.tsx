@@ -333,8 +333,8 @@ function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
 
 function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
   const [authOpen, setAuthOpen] = React.useState(false);
-  const [loginMode, setLoginMode] = React.useState<"signIn" | "signUp" | "otp">(
-    "signIn",
+  const [loginMode, setLoginMode] = React.useState<"phone" | "otp" | "email" | "error">(
+    "phone",
   );
   const [onboardingStep, setOnboardingStep] = React.useState<1 | 2 | 3>(1);
 
@@ -413,11 +413,12 @@ function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
             AuthIconBadge · LoginContent · AuthDialog
           </p>
           <div className="flex flex-wrap items-start gap-4">
-            <AuthIconBadge />
+            <AuthIconBadge kind="mail" />
+            <AuthIconBadge kind="error" />
             <LoginContent
               locale={locale}
               mode={loginMode}
-              header="badge"
+              header="wordmark"
               onModeChange={setLoginMode}
               className="max-w-[360px]"
             />
@@ -439,14 +440,14 @@ function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
             Page frames · Login / LoginWeb / Onboarding
           </p>
           <div className="flex flex-wrap items-start gap-4">
-            <LoginPage locale={locale} mode="signIn" framed />
+            <LoginPage locale={locale} mode="phone" framed />
             <div className="w-full max-w-[640px] overflow-hidden rounded-xl border border-border">
               <div className="origin-top-left scale-[0.55]">
-                <LoginWebPage locale={locale} mode="signIn" />
+                <LoginWebPage locale={locale} mode="phone" />
               </div>
             </div>
             <OnboardingPage locale={locale} step={onboardingStep} framed />
-            <LoginWebContent locale={locale} mode="signIn" className="max-w-[320px] rounded-xl border border-border p-4" />
+            <LoginWebContent locale={locale} mode="phone" className="max-w-[320px] rounded-xl border border-border p-4" />
           </div>
         </div>
       </div>

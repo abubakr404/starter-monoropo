@@ -12,10 +12,10 @@ export default function LoginRoutePage() {
   const router = useRouter();
   const shell = useShellVariant();
   const [locale] = useState<"en" | "ar">("en");
-  const [mode, setMode] = useState<LoginContentMode>("signIn");
+  const [mode, setMode] = useState<LoginContentMode>("phone");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("50 123 4567");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -31,11 +31,19 @@ export default function LoginRoutePage() {
     setLoading(true);
 
     try {
-      if (mode === "otp") {
-        setMode("signIn");
+      if (mode === "phone") {
+        setMode("otp");
         return;
       }
-      if (mode === "signUp") {
+      if (mode === "otp") {
+        if (otp.replace(/\D/g, "").length < 6) {
+          setMode("error");
+          return;
+        }
+        setMode("email");
+        return;
+      }
+      if (mode === "error") {
         setMode("otp");
         return;
       }
@@ -62,13 +70,13 @@ export default function LoginRoutePage() {
     mode,
     email,
     password,
-    name,
+    phone,
     otp,
     error,
     loading,
     onEmailChange: setEmail,
     onPasswordChange: setPassword,
-    onNameChange: setName,
+    onPhoneChange: setPhone,
     onOtpChange: setOtp,
     onSubmit: handleSubmit,
     onModeChange: setMode,

@@ -10,32 +10,29 @@ import {
   DialogTitle,
 } from "../molecules/dialog";
 import { Button } from "../atoms/button";
-import { FormField } from "../molecules/form-field";
-import { LogoWordmark } from "../atoms/logo-wordmark";
-import { SocialIcon } from "../atoms/social-icon";
+import { AuthIconBadge } from "../atoms/auth-icon-badge";
+
+export type AuthDialogVariant = "verificationFailed";
 
 export interface AuthDialogProps {
   locale?: "en" | "ar";
+  /** Figma AuthDialog `86:68` / EN `86:54` / AR `86:61` — verification failed. */
+  variant?: AuthDialogVariant;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  email?: string;
-  onEmailChange?: (value: string) => void;
-  onContinue?: (e: React.FormEvent) => void;
-  onSocial?: (provider: "google" | "apple" | "facebook") => void;
+  onTryAgain?: () => void;
   className?: string;
 }
 
 /**
- * Figma AuthDialog `86:68` — compact email + social continue dialog × EN/AR.
+ * Figma AuthDialog `86:68` — Verification failed × EN/AR.
  */
 export function AuthDialog({
   locale = "en",
+  variant = "verificationFailed",
   open,
   onOpenChange,
-  email = "",
-  onEmailChange,
-  onContinue,
-  onSocial,
+  onTryAgain,
   className,
 }: AuthDialogProps) {
   const isAr = locale === "ar";
@@ -44,65 +41,35 @@ export function AuthDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         data-slot="auth-dialog"
+        data-variant={variant}
         dir={isAr ? "rtl" : "ltr"}
         className={cn(
-          "max-w-[400px] gap-4 p-5 sm:rounded-2xl",
-          isAr && "sm:text-right",
+          "max-w-[360px] gap-4 p-6 text-center sm:rounded-2xl",
           className,
         )}
       >
-        <DialogHeader className={cn(isAr && "sm:text-right")}>
-          <LogoWordmark locale={locale} className="mb-2" />
-          <DialogTitle>
-            {isAr ? "تابع إلى ستارتر" : "Continue to Starter"}
+        <DialogHeader className="items-center space-y-3 text-center sm:text-center">
+          <AuthIconBadge kind="error" size="lg" className="mx-auto" />
+          <DialogTitle className="text-center text-lg font-semibold">
+            {isAr ? "تعذر التحقق من الرمز" : "Verification failed"}
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-center text-sm text-text-secondary">
             {isAr
-              ? "أدخل بريدك للمتابعة أو استخدم حسابًا اجتماعيًا."
-              : "Enter your email to continue, or use a social account."}
+              ? "الرمز غير صالح أو منتهي الصلاحية. حاول مرة أخرى."
+              : "The code entered is invalid or expired. Please try again."}
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={onContinue} className="space-y-3">
-          <FormField
-            label={isAr ? "البريد" : "Email"}
-            type="email"
-            value={email}
-            onChange={(e) => onEmailChange?.(e.target.value)}
-            required
-          />
-          <Button
-            type="submit"
-            className="w-full bg-primary-main text-primary-contrast hover:bg-primary-darker"
-          >
-            {isAr ? "متابعة" : "Continue"}
-          </Button>
-        </form>
-
-        <div
-          className={cn(
-            "flex items-center gap-3 text-[11px] text-text-secondary",
-            isAr && "flex-row-reverse",
-          )}
+        <Button
+          type="button"
+          className="w-full bg-primary-main text-primary-contrast hover:bg-primary-darker"
+          onClick={() => {
+            onTryAgain?.();
+            onOpenChange?.(false);
+          }}
         >
-          <span className="h-px flex-1 bg-border" />
-          <span>{isAr ? "أو" : "or"}</span>
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
-        <div
-          className={cn(
-            "flex items-center justify-center gap-3",
-            isAr && "flex-row-reverse",
-          )}
-        >
-          <SocialIcon provider="google" onClick={() => onSocial?.("google")} />
-          <SocialIcon provider="apple" onClick={() => onSocial?.("apple")} />
-          <SocialIcon
-            provider="facebook"
-            onClick={() => onSocial?.("facebook")}
-          />
-        </div>
+          {isAr ? "إعادة المحاولة" : "Try again"}
+        </Button>
       </DialogContent>
     </Dialog>
   );
