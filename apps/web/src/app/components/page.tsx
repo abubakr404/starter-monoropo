@@ -90,6 +90,15 @@ import {
   SkeletonListItem,
   SkeletonShell,
 } from "@starter-monoropo/ui/atoms/skeleton";
+import { Shape } from "@starter-monoropo/ui/atoms/shape";
+import { BadgeDot } from "@starter-monoropo/ui/atoms/badge-dot";
+import { AvatarLegacy } from "@starter-monoropo/ui/atoms/avatar-legacy";
+import { PriceButton } from "@starter-monoropo/ui/atoms/price-button";
+import { RatingButton } from "@starter-monoropo/ui/atoms/rating-button";
+import { Walktour } from "@starter-monoropo/ui/molecules/walktour";
+import { ColorUtility } from "@starter-monoropo/ui/organisms/color-utility";
+import { Paper } from "@starter-monoropo/ui/organisms/paper";
+import { SettingListItem } from "@starter-monoropo/ui/organisms/setting-list-item";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -116,7 +125,8 @@ type CategoryId =
   | "shells"
   | "charts"
   | "domain"
-  | "authBrand";
+  | "authBrand"
+  | "p3";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -139,6 +149,7 @@ const CATEGORIES: {
   { id: "charts", label: "Charts", labelAr: "الرسوم", icon: Settings },
   { id: "domain", label: "Domain cards", labelAr: "بطاقات المجال", icon: ImageIcon },
   { id: "authBrand", label: "Auth & brand", labelAr: "مصادقة وعلامة", icon: User },
+  { id: "p3", label: "P3 utilities", labelAr: "أدوات P3", icon: Settings },
 ];
 
 function Panel({
@@ -910,6 +921,113 @@ function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function P3UtilitiesPanel({ locale }: { locale: "en" | "ar" }) {
+  const [notif, setNotif] = React.useState(true);
+  return (
+    <Panel title="P3 utilities" titleAr="أدوات الأولوية المنخفضة" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Shape · BadgeDot · AvatarLegacy · Price/Rating · Walktour · ColorUtility · Paper · SettingListItem"
+          : "Shape · BadgeDot · AvatarLegacy · Price/Rating · Walktour · ColorUtility · Paper · SettingListItem"}
+      </p>
+      <div className="space-y-8">
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">Shape</p>
+          <div className="flex flex-wrap items-end gap-4">
+            <Shape kind="header" className="w-40" />
+            <Shape kind="bg" className="size-24" />
+            <Shape kind="blob" className="size-24" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">BadgeDot</p>
+          <div className="flex flex-wrap items-center gap-3">
+            {(
+              ["primary", "error", "success", "neutral"] as const
+            ).map((tone) => (
+              <React.Fragment key={tone}>
+                <BadgeDot tone={tone} size="sm" />
+                <BadgeDot tone={tone} size="md" />
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">AvatarLegacy</p>
+          <div className="flex flex-wrap items-end gap-3">
+            <AvatarLegacy size={24} initials="AB" />
+            <AvatarLegacy size={32} initials="AB" />
+            <AvatarLegacy size={40} initials="AB" />
+            <AvatarLegacy size={56} initials="AB" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            PriceButton / RatingButton
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <PriceButton locale={locale} />
+            <RatingButton locale={locale} />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">Walktour</p>
+          <div className="flex flex-wrap gap-4">
+            <Walktour locale={locale} step={1} />
+            <Walktour locale={locale} step={3} />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">ColorUtility</p>
+          <div className="flex flex-wrap gap-4">
+            <ColorUtility mode="light" />
+            <div className="dark rounded-xl">
+              <ColorUtility mode="dark" />
+            </div>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">Paper</p>
+          <div className="flex flex-wrap gap-3">
+            <Paper elevation={0} variant="outlined" className="min-h-24 w-40">
+              <p className="text-[13px] font-semibold">Elevation 0</p>
+              <p className="text-xs text-text-secondary">Outlined</p>
+            </Paper>
+            <Paper elevation={1} variant="filled" className="min-h-24 w-40">
+              <p className="text-[13px] font-semibold">Elevation 1</p>
+              <p className="text-xs text-text-secondary">Filled</p>
+            </Paper>
+            <Paper elevation={2} variant="outlined" className="min-h-24 w-40">
+              <p className="text-[13px] font-semibold">Elevation 2</p>
+              <p className="text-xs text-text-secondary">Outlined</p>
+            </Paper>
+            <Paper elevation={3} variant="filled" className="min-h-24 w-40">
+              <p className="text-[13px] font-semibold">Elevation 3</p>
+              <p className="text-xs text-text-secondary">Filled</p>
+            </Paper>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            SettingListItem
+          </p>
+          <div className="space-y-2">
+            <SettingListItem
+              locale={locale}
+              type="toggle"
+              checked={notif}
+              onCheckedChange={setNotif}
+            />
+            <SettingListItem locale={locale} type="value" />
+            <SettingListItem locale={locale} type="chevron" />
+            <SettingListItem locale={locale} type="badge" />
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
 function CategoryContent({
   id,
   locale,
@@ -957,6 +1075,8 @@ function CategoryContent({
       return <DomainCardsPanel locale={locale} />;
     case "authBrand":
       return <AuthBrandPanel locale={locale} />;
+    case "p3":
+      return <P3UtilitiesPanel locale={locale} />;
     default:
       return null;
   }
