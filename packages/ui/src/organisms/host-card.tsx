@@ -5,8 +5,6 @@ import { cn } from "../lib/utils";
 import { useDirection } from "../lib/direction";
 import { toEasternDigits } from "../lib/locale-digits";
 import { Avatar, AvatarFallback } from "../atoms/avatar";
-import { Chip } from "../atoms/chip";
-import { Button } from "../atoms/button";
 
 export interface HostCardProps extends React.HTMLAttributes<HTMLDivElement> {
   locale?: "en" | "ar";
@@ -14,26 +12,27 @@ export interface HostCardProps extends React.HTMLAttributes<HTMLDivElement> {
   nameAr?: string;
   initials?: string;
   verified?: boolean;
-  rating?: number;
+  memberSince?: string;
+  memberSinceAr?: string;
   reviewCount?: number;
-  responseTime?: string;
-  responseTimeAr?: string;
-  onMessage?: () => void;
+  rating?: number;
+  years?: number;
 }
 
 /** Demo aligned with Figma HostCard `80:211`. */
 export const hostCardDemo = {
-  name: "Lina Alharbi",
-  nameAr: "لينا الحربي",
-  initials: "LA",
+  name: "Omar Khalid",
+  nameAr: "عمر خالد",
+  initials: "AK",
+  reviewCount: 142,
   rating: 4.9,
-  reviewCount: 128,
-  responseTime: "Usually responds in 1 hour",
-  responseTimeAr: "عادةً ترد خلال ساعة",
+  years: 3,
+  memberSince: "Member since 2023",
+  memberSinceAr: "انضم ٢٠٢٣",
 } as const;
 
 /**
- * Figma HostCard `80:211` — avatar · verified · rating · response · message CTA.
+ * Figma HostCard `80:211` — avatar · identity · 3-stat row (no Message CTA).
  */
 export function HostCard({
   locale,
@@ -41,65 +40,74 @@ export function HostCard({
   nameAr = hostCardDemo.nameAr,
   initials = hostCardDemo.initials,
   verified = true,
-  rating = hostCardDemo.rating,
+  memberSince = hostCardDemo.memberSince,
+  memberSinceAr = hostCardDemo.memberSinceAr,
   reviewCount = hostCardDemo.reviewCount,
-  responseTime = hostCardDemo.responseTime,
-  responseTimeAr = hostCardDemo.responseTimeAr,
-  onMessage,
+  rating = hostCardDemo.rating,
+  years = hostCardDemo.years,
   className,
   ...props
 }: HostCardProps) {
   const dir = useDirection();
   const isAr = (locale ?? (dir === "rtl" ? "ar" : "en")) === "ar";
-  const ratingLine = isAr
-    ? `★ ${toEasternDigits(rating.toFixed(1))} · ${toEasternDigits(reviewCount)} تقييم`
-    : `★ ${rating.toFixed(1)} · ${reviewCount} reviews`;
+  const title = isAr
+    ? verified
+      ? `${nameAr} • مضيف موثق`
+      : nameAr
+    : verified
+      ? `${name} · Verified`
+      : name;
+
+  const stats = [
+    {
+      value: isAr ? toEasternDigits(reviewCount) : String(reviewCount),
+      label: isAr ? "تقييم" : "Reviews",
+    },
+    {
+      value: isAr ? toEasternDigits(rating.toFixed(1)) : rating.toFixed(1),
+      label: isAr ? "التقييم" : "Rating",
+    },
+    {
+      value: isAr ? toEasternDigits(years) : String(years),
+      label: isAr ? "سنوات" : "Years",
+    },
+  ];
 
   return (
     <div
       data-slot="host-card"
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
-        "flex w-[320px] items-center gap-3 rounded-xl border border-border bg-card p-4",
-        isAr && "flex-row-reverse",
+        "flex w-[300px] flex-col gap-3 rounded-xl border border-border bg-card p-4",
         className,
       )}
       {...props}
     >
-      <Avatar className="size-12 shrink-0">
-        <AvatarFallback className="bg-primary-main text-sm font-semibold text-primary-contrast">
-          {initials}
-        </AvatarFallback>
-      </Avatar>
-      <div className={cn("min-w-0 flex-1", isAr && "text-right")}>
-        <div
-          className={cn(
-            "flex flex-wrap items-center gap-2",
-            isAr && "flex-row-reverse justify-end",
-          )}
-        >
+      <div className="flex w-full items-center gap-2.5">
+        <Avatar className="size-11 shrink-0">
+          <AvatarFallback className="bg-primary-main text-sm font-semibold text-primary-contrast">
+            {initials}
+          </AvatarFallback>
+        </Avatar>
+        <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-foreground">
-            {isAr ? nameAr : name}
+            {title}
           </p>
-          {verified ? (
-            <Chip tone="success" size="sm" dot={false} className="h-auto py-0.5">
-              {isAr ? "موثّق" : "Verified"}
-            </Chip>
-          ) : null}
+          <p className="text-[11px] text-text-secondary">
+            {isAr ? memberSinceAr : memberSince}
+          </p>
         </div>
-        <p className="mt-0.5 text-xs text-text-secondary">{ratingLine}</p>
-        <p className="mt-0.5 text-[11px] text-text-secondary">
-          {isAr ? responseTimeAr : responseTime}
-        </p>
       </div>
-      <Button
-        type="button"
-        size="sm"
-        onClick={onMessage}
-        className="shrink-0 bg-primary-main text-primary-contrast hover:bg-primary-darker"
-      >
-        {isAr ? "راسل" : "Message"}
-      </Button>
+      <div className="flex w-full items-start justify-between rounded-lg bg-background-neutral px-3 py-2">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col items-center">
+            <p className="text-[13px] font-semibold text-foreground">
+              {stat.value}
+            </p>
+            <p className="text-[11px] text-text-secondary">{stat.label}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

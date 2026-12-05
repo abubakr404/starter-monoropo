@@ -1,11 +1,9 @@
 "use client";
 
-import { Heart } from "@phosphor-icons/react";
 import * as React from "react";
 import { cn } from "../lib/utils";
 import { useDirection } from "../lib/direction";
 import { toEasternDigits } from "../lib/locale-digits";
-import { Icon } from "../icons";
 
 export type ListingCardLayout = "vertical" | "horizontal" | "compact";
 
@@ -19,8 +17,6 @@ export interface ListingCardProps extends React.HTMLAttributes<HTMLDivElement> {
   price?: string;
   priceAr?: string;
   rating?: number;
-  favorited?: boolean;
-  onFavoriteToggle?: () => void;
   imageSrc?: string;
   imageAlt?: string;
 }
@@ -38,6 +34,7 @@ export const listingCardDemo = {
 
 /**
  * Figma ListingCard `80:49` — Vertical / Horizontal / Compact × EN/AR.
+ * Rating badge: top-right in LTR, top-left in RTL (physical corners per Figma).
  */
 export function ListingCard({
   locale,
@@ -49,8 +46,6 @@ export function ListingCard({
   price = listingCardDemo.price,
   priceAr = listingCardDemo.priceAr,
   rating = listingCardDemo.rating,
-  favorited = false,
-  onFavoriteToggle,
   imageSrc,
   imageAlt,
   className,
@@ -88,38 +83,19 @@ export function ListingCard({
       <span
         className={cn(
           "absolute top-2 rounded-full bg-background px-[7px] py-[3px] text-[11px] font-semibold text-foreground",
-          isAr ? "start-2" : "end-2",
+          /* Physical corners: AR Figma puts badge top-left; EN top-right. */
+          isAr ? "left-2" : "right-2",
         )}
       >
         {ratingLabel}
       </span>
-      {onFavoriteToggle || favorited ? (
-        <button
-          type="button"
-          aria-label={isAr ? "المفضلة" : "Favorite"}
-          aria-pressed={favorited}
-          className={cn(
-            "absolute top-2 flex size-7 items-center justify-center rounded-md bg-background/90 text-foreground",
-            isAr ? "end-2" : "start-2",
-            favorited && "text-error-main",
-          )}
-          onClick={onFavoriteToggle}
-        >
-          <Icon
-            icon={Heart}
-            size={16}
-            weight={favorited ? "fill" : "regular"}
-          />
-        </button>
-      ) : null}
     </div>
   );
 
   const body = (
     <div
       className={cn(
-        "flex min-w-0 flex-col gap-1",
-        isAr ? "items-end text-right" : "items-start text-left",
+        "flex min-w-0 flex-col items-start gap-1",
         isHorizontal && "flex-1",
       )}
     >
@@ -143,7 +119,7 @@ export function ListingCard({
       className={cn(
         "rounded-xl border border-border bg-card p-3",
         isHorizontal
-          ? cn("flex w-[340px] items-start gap-3", isAr && "flex-row-reverse")
+          ? "flex w-[340px] items-start gap-3"
           : isCompact
             ? "flex w-[220px] flex-col gap-3"
             : "flex w-[280px] flex-col gap-3",

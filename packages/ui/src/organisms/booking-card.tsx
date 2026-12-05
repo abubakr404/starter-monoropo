@@ -45,6 +45,7 @@ export const bookingCardDemo = {
 
 /**
  * Figma BookingCard `46:6` — Confirmed / Pending / Cancelled × EN/AR.
+ * Uses `dir` alone (no flex-row-reverse) to avoid double-flip chrome.
  */
 export function BookingCard({
   locale,
@@ -77,29 +78,29 @@ export function BookingCard({
       )}
       {...props}
     >
-      <div
-        className={cn(
-          "flex items-center justify-between gap-2",
-          isAr && "flex-row-reverse",
-        )}
-      >
-        <p className="text-xs font-medium text-text-secondary">{bookingId}</p>
-        <Chip tone={statusCopy.tone} size="sm" dot={false} className="h-auto py-0.5">
+      <div className="flex items-center justify-between gap-2">
+        <p
+          dir="ltr"
+          className="text-xs font-medium text-text-secondary"
+        >
+          {bookingId}
+        </p>
+        <Chip
+          tone={statusCopy.tone}
+          size="sm"
+          dot={false}
+          className="h-auto py-0.5"
+        >
           {isAr ? statusCopy.ar : statusCopy.en}
         </Chip>
       </div>
-      <div className={cn("flex flex-col gap-1", isAr && "items-end text-right")}>
+      <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-foreground">
           {isAr ? titleAr : title}
         </p>
         <p className="text-xs text-text-secondary">{isAr ? metaAr : meta}</p>
       </div>
-      <div
-        className={cn(
-          "flex items-center justify-between gap-2",
-          isAr && "flex-row-reverse",
-        )}
-      >
+      <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-foreground">
           {isAr ? priceAr : price}
         </p>

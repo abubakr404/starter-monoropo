@@ -23,13 +23,14 @@ export const promoCardDemo = {
   discount: "20% OFF",
   discountAr: "خصم ٢٠٪",
   title: "Year-end workspace discount",
-  titleAr: "خصم مساحات العمل لنهاية العام",
+  titleAr: "عرض نهاية العام على الباقات",
   validity: "Valid through Dec 31",
   validityAr: "ساري حتى ٣١ ديسمبر",
 } as const;
 
 /**
- * Figma PromoCard `80:177` — code badge · discount · title · validity × Selected × EN/AR.
+ * Figma PromoCard `80:177` — code · discount · title · validity × Selected × EN/AR.
+ * Selected uses primary-lighter tinted fill. RTL via `dir` only.
  */
 export function PromoCard({
   locale,
@@ -53,20 +54,15 @@ export function PromoCard({
       data-selected={selected ? "true" : "false"}
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
-        "flex w-[280px] flex-col gap-2 rounded-xl border bg-card p-3.5",
+        "flex w-[280px] flex-col gap-2 rounded-xl border p-3.5",
         selected
-          ? "border-primary-main ring-2 ring-primary-main/20"
-          : "border-border",
+          ? "border-[1.5px] border-primary-main bg-primary-lighter"
+          : "border-border bg-card",
         className,
       )}
       {...props}
     >
-      <div
-        className={cn(
-          "flex items-center justify-between gap-2",
-          isAr && "flex-row-reverse",
-        )}
-      >
+      <div className="flex w-full items-center justify-between gap-2">
         <Chip tone="primary" size="sm" dot={false} className="h-auto py-0.5">
           {code}
         </Chip>
@@ -74,20 +70,10 @@ export function PromoCard({
           {isAr ? discountAr : discount}
         </p>
       </div>
-      <p
-        className={cn(
-          "text-[13px] font-medium text-foreground",
-          isAr && "text-right",
-        )}
-      >
+      <p className="w-full text-[13px] font-medium text-foreground">
         {isAr ? titleAr : title}
       </p>
-      <p
-        className={cn(
-          "text-[11px] text-text-secondary",
-          isAr && "text-right",
-        )}
-      >
+      <p className="w-full text-[11px] text-text-secondary">
         {isAr ? validityAr : validity}
       </p>
     </div>

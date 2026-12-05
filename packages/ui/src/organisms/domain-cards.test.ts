@@ -23,11 +23,14 @@ describe("domain cards batch", () => {
   it("ships demo data for all seven domain cards", () => {
     expect(ratingsSummaryDemoDistribution).toHaveLength(5);
     expect(listingCardDemo.title).toBeTruthy();
-    expect(bookingCardDemo.bookingId).toMatch(/^#BK-/);
-    expect(reviewCardDemo.rating).toBe(5);
-    expect(promoCardDemo.code).toBe("SAVE20");
-    expect(hostCardDemo.initials).toBe("LA");
-    expect(walletCardDemo.balance).toContain("$");
+    expect(bookingCardDemo.bookingId).toBe("#BK-2048");
+    expect(reviewCardDemo.author).toBe("Layla Mansoor");
+    expect(reviewCardDemo.initials).toBe("LM");
+    expect(promoCardDemo.titleAr).toBe("عرض نهاية العام على الباقات");
+    expect(hostCardDemo.initials).toBe("AK");
+    expect(hostCardDemo.name).toBe("Omar Khalid");
+    expect(walletCardDemo.balance).toBe("$2,450.00");
+    expect(walletCardDemo.mask).toBe("•••• 4821");
   });
 
   it("maps western digits to eastern arabic", () => {

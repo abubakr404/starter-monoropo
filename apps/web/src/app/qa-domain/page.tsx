@@ -92,7 +92,8 @@ export default function QaDomainPage() {
         <Panel id="listing-card" title="ListingCard (80:49)">
           <div className="flex flex-wrap gap-3">
             <ListingCard locale={locale} layout="vertical" />
-            <ListingCard locale={locale} layout="compact" favorited />
+            <ListingCard locale={locale} layout="horizontal" />
+            <ListingCard locale={locale} layout="compact" />
           </div>
         </Panel>
         <Panel id="booking-card" title="BookingCard (46:6)">

@@ -455,9 +455,6 @@ function AuthBrandPanel({ locale }: { locale: "en" | "ar" }) {
 }
 
 function DomainCardsPanel({ locale }: { locale: "en" | "ar" }) {
-  const [favorited, setFavorited] = React.useState(true);
-  const [masked, setMasked] = React.useState(false);
-
   return (
     <Panel title="Domain cards" titleAr="بطاقات المجال" locale={locale}>
       <div className="space-y-6">
@@ -473,12 +470,7 @@ function DomainCardsPanel({ locale }: { locale: "en" | "ar" }) {
           </p>
           <div className="flex flex-wrap gap-3">
             <ListingCard locale={locale} layout="vertical" />
-            <ListingCard
-              locale={locale}
-              layout="horizontal"
-              favorited={favorited}
-              onFavoriteToggle={() => setFavorited((v) => !v)}
-            />
+            <ListingCard locale={locale} layout="horizontal" />
             <ListingCard locale={locale} layout="compact" />
           </div>
         </div>
@@ -517,11 +509,7 @@ function DomainCardsPanel({ locale }: { locale: "en" | "ar" }) {
           <p className="text-xs font-medium text-text-secondary">
             WalletCard · 80:225
           </p>
-          <WalletCard
-            locale={locale}
-            masked={masked}
-            onToggleMask={() => setMasked((v) => !v)}
-          />
+          <WalletCard locale={locale} />
         </div>
       </div>
     </Panel>
