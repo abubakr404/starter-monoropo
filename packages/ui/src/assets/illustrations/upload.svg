@@ -1,0 +1,145 @@
+<!--
+  Illustration: ActionUpload
+  Author: nick
+  Source: https://github.com/nickfrostech
+-->
+<svg viewBox="575 192 2050 2340" fill="none" xmlns="http://www.w3.org/2000/svg" class="esvigy-animated" data-animated="true" data-author="nick" data-source="https://github.com/nickfrostech" style="overflow: visible;">
+  <style>
+    @keyframes esvigy-upload-badge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    @keyframes esvigy-cards-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes esvigy-stream-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+      50% { transform: translateY(-18px) rotate(8deg); opacity: 1; }
+    }
+    @keyframes esvigy-sparkle-twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.5; }
+      50% { transform: scale(1.15) rotate(90deg); opacity: 1; }
+    }
+
+    svg.esvigy-animated .esvigy-hero-badge,
+    svg[data-animated="true"] .esvigy-hero-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: esvigy-upload-badge 4s ease-in-out infinite;
+    }
+
+    svg.esvigy-animated .esvigy-cards-assembly,
+    svg[data-animated="true"] .esvigy-cards-assembly {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: esvigy-cards-float 4.4s ease-in-out infinite;
+    }
+
+    svg.esvigy-animated .esvigy-stream-1,
+    svg[data-animated="true"] .esvigy-stream-1 {
+      animation: esvigy-stream-float 2.8s ease-in-out infinite;
+    }
+
+    svg.esvigy-animated .esvigy-stream-2,
+    svg[data-animated="true"] .esvigy-stream-2 {
+      animation: esvigy-stream-float 3.2s ease-in-out infinite 0.6s;
+    }
+
+    svg.esvigy-animated .esvigy-sparkle,
+    svg[data-animated="true"] .esvigy-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: esvigy-sparkle-twinkle 2.8s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      svg.esvigy-animated *,
+      svg[data-animated="true"] * {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- 1. Layer 1: Generous Ambient Backdrop Circle & Subtle Orbit Ring -->
+  <circle cx="1600" cy="1360" r="1140" fill="currentColor" opacity="0.08" />
+  <ellipse cx="1600" cy="1360" rx="1080" ry="880" stroke="currentColor" stroke-width="10" stroke-dasharray="24 24" opacity="0.18" transform="rotate(-15 1600 1360)" fill="none" />
+
+  <!-- 2. Layer 2: Clean Flat 2D Document Canvas (Secondary Surface with Crisp Interior UI) -->
+  <g class="esvigy-cards-assembly">
+    <!-- Document File Sheet (Secondary Color in Two-Tone, Tint of Primary in Mono) -->
+    <rect x="1080" y="520" width="1040" height="1420" rx="140" fill="currentColor" data-esvigy-secondary="true" opacity="0.45" />
+    <rect x="1080" y="520" width="1040" height="1420" rx="140" stroke="currentColor" stroke-width="8" opacity="0.15" />
+
+    <!-- Card Top Header Pill -->
+    <g>
+      <rect x="1240" y="640" width="340" height="44" rx="22" fill="#FFFFFF" opacity="0.85" />
+      <circle cx="1270" cy="662" r="10" fill="currentColor" />
+      <rect x="1296" y="654" width="240" height="16" rx="8" fill="currentColor" opacity="0.5" />
+    </g>
+
+    <!-- Document Upload Item 1 -->
+    <g>
+      <circle cx="1260" cy="800" r="32" fill="#FFFFFF" />
+      <path d="M1252 802 L1260 794 L1268 802" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <line x1="1260" y1="810" x2="1260" y2="795" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+      <rect x="1320" y="788" width="460" height="24" rx="12" fill="#FFFFFF" opacity="0.85" />
+      <rect x="1820" y="784" width="120" height="32" rx="16" fill="#FFFFFF" opacity="0.65" />
+    </g>
+
+    <!-- Document Upload Item 2 -->
+    <g>
+      <circle cx="1260" cy="940" r="32" fill="#FFFFFF" />
+      <path d="M1252 942 L1260 934 L1268 942" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <line x1="1260" y1="950" x2="1260" y2="935" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+      <rect x="1320" y="928" width="420" height="24" rx="12" fill="#FFFFFF" opacity="0.85" />
+      <rect x="1820" y="924" width="100" height="32" rx="16" fill="#FFFFFF" opacity="0.65" />
+    </g>
+
+    <!-- Document Upload Item 3 -->
+    <g>
+      <circle cx="1260" cy="1080" r="32" fill="#FFFFFF" />
+      <path d="M1252 1082 L1260 1074 L1268 1082" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <line x1="1260" y1="1090" x2="1260" y2="1075" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+      <rect x="1320" y="1068" width="380" height="24" rx="12" fill="#FFFFFF" opacity="0.85" />
+    </g>
+  </g>
+
+  <!-- 3. Layer 3: Hero Planar 2D Upload Badge -->
+  <g class="esvigy-hero-badge">
+    <!-- Outer Accent Dashed Orbit Ring -->
+    <circle cx="1600" cy="1540" r="430" stroke="currentColor" stroke-width="16" stroke-dasharray="28 16" opacity="0.25" fill="none" />
+
+    <!-- Solid Primary Badge Disc (Flat 2D) -->
+    <circle cx="1600" cy="1540" r="370" fill="currentColor" />
+
+    <!-- Pure Crisp White Upload Arrow & Platform -->
+    <g stroke="#FFFFFF" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M1440 1510 L1600 1350 L1760 1510" />
+      <line x1="1600" y1="1640" x2="1600" y2="1370" />
+      <line x1="1450" y1="1720" x2="1750" y2="1720" />
+    </g>
+  </g>
+
+  <!-- 4. Layer 4: Clean Floating Transfer Badges & Minimalist Sparkles -->
+  <!-- Floating Upload Arrow Chip (Top Left) -->
+  <g class="esvigy-stream-1" transform="translate(820, 780)">
+    <circle cx="50" cy="50" r="46" fill="currentColor" />
+    <path d="M38 52 L50 40 L62 52" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <line x1="50" y1="62" x2="50" y2="42" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <!-- Floating Cloud Chip (Top Right) -->
+  <g class="esvigy-stream-2" transform="translate(2300, 760)">
+    <circle cx="50" cy="50" r="46" fill="currentColor" />
+    <path d="M36 54 C34 54 32 52 32 49 C32 46 34 44 37 44 C38 41 41 39 45 39 C49 39 52 42 53 45 C55 45 57 47 57 49 C57 52 55 54 52 54 Z" fill="#FFFFFF" />
+  </g>
+
+  <!-- Accent Creative Arrows -->
+  <path class="esvigy-stream-1" d="M885 1280 L885 1240 M873 1252 L885 1240 L897 1252" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.65" />
+  <path class="esvigy-stream-2" d="M2365 1280 L2365 1240 M2353 1252 L2365 1240 L2377 1252" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.65" />
+
+  <!-- Four-Point Star Sparkles -->
+  <path class="esvigy-sparkle" d="M1240 420 C1240 438 1258 450 1276 450 C1258 450 1240 462 1240 480 C1240 462 1222 450 1204 450 C1222 450 1240 438 1240 420 Z" fill="currentColor" opacity="0.75" />
+  <path class="esvigy-sparkle" d="M2140 1000 C2140 1016 2156 1026 2172 1026 C2156 1026 2140 1036 2140 1052 C2140 1036 2124 1026 2108 1026 C2124 1026 2140 1016 2140 1000 Z" fill="currentColor" opacity="0.75" />
+</svg>

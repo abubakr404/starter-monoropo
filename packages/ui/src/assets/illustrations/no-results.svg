@@ -1,0 +1,98 @@
+<!--
+  Illustration: SearchNotFound
+  Author: nick
+  Source: https://github.com/nickfrostech
+-->
+<svg viewBox="185 -25 3255 3390" fill="none" xmlns="http://www.w3.org/2000/svg" class="esvigy-animated" data-animated="true" data-author="nick" data-source="https://github.com/nickfrostech" style="overflow: visible;">
+  <style>
+    @keyframes esvigy-search-scan {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-36px, -28px) rotate(-2.2deg); }
+      50% { transform: translate(24px, -44px) rotate(1.8deg); }
+      75% { transform: translate(32px, 18px) rotate(2.8deg); }
+    }
+    @keyframes esvigy-cards-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes esvigy-fail-shake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4.5deg); }
+      75% { transform: rotate(4.5deg); }
+    }
+
+    svg.esvigy-animated .esvigy-search-glass,
+    svg[data-animated="true"] .esvigy-search-glass {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: esvigy-search-scan 5.2s ease-in-out infinite;
+    }
+
+    svg.esvigy-animated .esvigy-cards-group,
+    svg[data-animated="true"] .esvigy-cards-group {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: esvigy-cards-float 4.4s ease-in-out infinite;
+    }
+
+    svg.esvigy-animated .esvigy-sign-fail,
+    svg[data-animated="true"] .esvigy-sign-fail {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: esvigy-fail-shake 2.8s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      svg.esvigy-animated *,
+      svg[data-animated="true"] * {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- 1. Layer 1: Generous Ambient Backdrop Circle (Spacious Framing) -->
+  <circle cx="1810" cy="1600" r="1650" fill="currentColor" opacity="0.08" />
+
+  <!-- 2. Layer 2: Clean Flat 2D Document Canvas (Secondary Surface with Dashed Empty Rows) -->
+  <g class="esvigy-cards-group">
+    <!-- Document File Layer (Secondary Color in Two-Tone, Tint of Primary in Mono) -->
+    <rect id="tops_stack" x="960" y="580" width="1700" height="1980" rx="200" fill="currentColor" data-esvigy-secondary="true" opacity="0.45" />
+    <rect x="960" y="580" width="1700" height="1980" rx="200" stroke="currentColor" stroke-width="10" opacity="0.15" />
+
+    <!-- Dashed Empty Search Placeholder Rows (Crisp White with Opacity) -->
+    <g>
+      <rect x="1220" y="860" width="1180" height="40" rx="20" fill="#FFFFFF" opacity="0.75" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="16 12" />
+      <rect x="1220" y="960" width="800" height="30" rx="15" fill="#FFFFFF" opacity="0.5" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="16 12" />
+      <rect x="1220" y="1040" width="1020" height="30" rx="15" fill="#FFFFFF" opacity="0.5" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="16 12" />
+
+      <rect x="1220" y="1200" width="1120" height="40" rx="20" fill="#FFFFFF" opacity="0.75" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="16 12" />
+      <rect x="1220" y="1300" width="860" height="30" rx="15" fill="#FFFFFF" opacity="0.5" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="16 12" />
+    </g>
+  </g>
+
+  <!-- 3. Layer 3: Scanning Magnifying Glass (Flat 2D Hero Component) -->
+  <g id="magnifying_glass_assembly" class="esvigy-search-glass">
+    <!-- Clean Glass Lens Tint -->
+    <circle cx="1840" cy="1630" r="645" fill="currentColor" opacity="0.08" />
+
+    <!-- Glass Outer Rim Frame -->
+    <path id="glass_rim" fill-rule="evenodd" clip-rule="evenodd" d="M2316.85 2309.98c8.24 -33.63 -10.65 -4.11 45.98 -52.54 18.47 -15.78 33.63 -24.05 45.29 -44.81l19.91 5.56c-3.74 -12.76 -2.06 -5.75 -0.07 -13.51 3.7 -14.43 52.57 -65.73 76.11 -96.97 16.31 -21.64 22.77 -36.54 38.07 -58.75 130.88 -189.93 146.32 -500.75 56.62 -724.63 -39.44 -98.43 -93.31 -170.71 -153.14 -241.58 -106.41 -126.04 -307.38 -245.36 -523.58 -264.34 -256 -22.47 -458.51 64.8 -605.84 185.66 -304.46 249.77 -412.23 762.79 -122.11 1123.33 126.96 157.78 278.21 263.28 485.62 304.17 198.12 39.05 397.65 2.14 569.32 -93.96 21.61 -12.09 42.36 -34.99 67.82 -27.63zm-559.95 -1319.64c-181.66 40.24 -286.43 81.54 -413.74 228.43 -92.73 106.95 -171.07 303.39 -141.41 497.95 13.34 87.49 43.63 179.4 83.86 241.4 400.05 616.27 1273.17 260.17 1194.64 -411.79 -13.72 -117.45 -74.04 -251.36 -149.79 -335.48 -12.77 -14.18 -26.98 -28.9 -37.59 -40.11 -62.02 -65.64 -160.53 -123.11 -254.26 -153.21 -69.18 -22.2 -197.88 -45.77 -281.71 -27.19z" fill="currentColor" />
+
+    <!-- Specular Highlighting Inner Lip Ring -->
+    <circle cx="1840" cy="1630" r="645" stroke="#FFFFFF" stroke-width="8" opacity="0.3" fill="none" />
+
+    <!-- Handle & Collar (Tonal Secondary Accents) -->
+    <path id="glass_handle" d="M2532.45 2340.28l-83.28 74.68c-8.51 6.9 -6.79 5.55 -14.56 12.17l-11.69 10.05c-40.51 32.09 -66.74 51.53 -21.78 106.7l421.65 503.31c21.86 26.76 60.24 78.88 99.45 89.03 70.59 18.26 138.63 -44.48 183.18 -90.91 76.13 -79.32 -6.81 -159.47 -31.71 -190.66 -55.45 -69.47 -108.36 -131.1 -170.49 -204.57l-254.68 -301.82c-65.57 -77.73 -74.95 -22.05 -116.09 -7.98z" fill="currentColor" opacity="0.82" data-esvigy-secondary="true" />
+    <path id="handle_collar" d="M2350.77 2350.17c24.64 21.41 60.26 58.38 72.15 87.01l11.69 -10.05c7.77 -6.62 6.05 -5.27 14.56 -12.17l83.28 -74.68c-30.29 -15.49 -51.42 -56.44 -72.42 -80.63 -8.42 30.53 -25.18 38.01 -46.63 55.11 -22.47 17.9 -29.6 30.38 -62.63 35.41z" fill="currentColor" opacity="0.65" data-esvigy-secondary="true" />
+    <path id="handle_ferrule" d="M2316.86 2309.98c9.18 4.8 29.63 26.13 33.61 40.24 33.03 -5.03 40.76 -17.79 63.22 -35.69 21.46 -17.1 37.93 -24.35 46.35 -54.89 -11.66 -6.06 -10.22 -9.76 -18.58 -19.19 -12.04 -13.57 -10.79 -8.51 -13.83 -23.64l-21.61 -6.82c-11.66 20.77 -26.82 29.04 -45.29 44.83 -56.63 48.42 -35.64 21.53 -43.87 55.16z" fill="currentColor" />
+
+    <!-- Pure Crisp White Handle Grip Detail Stripe -->
+    <path id="handle_grip_stripe" d="M2578.42 2409.22c-21.14 22.45 42.74 76.62 83.46 126.25 36.14 44.04 73.38 82.15 109.17 123.79l161.52 187.6c12.06 13.29 39.19 64.32 64.58 38.84 21.03 -21.09 -17.13 -49.68 -30.68 -66.08l-325.02 -373.62c-10.98 -12.81 -24.16 -39.99 -41.24 -43.4 -28.79 -5.74 -17.15 1.7 -21.79 6.62z" fill="#FFFFFF" opacity="0.5" />
+
+    <!-- 4. Bold / Thick 'X' Not-Found Mark on the Lens (Pure Flat 2D Crisp White) -->
+    <g class="esvigy-sign-fail" fill="#FFFFFF">
+      <rect x="1520" y="1550" width="640" height="160" rx="80" transform="rotate(45 1840 1630)" />
+      <rect x="1520" y="1550" width="640" height="160" rx="80" transform="rotate(-45 1840 1630)" />
+    </g>
+  </g>
+</svg>
