@@ -14,7 +14,7 @@ export type OnboardingPageProps = OnboardingContentProps & {
 };
 
 /**
- * Figma Onboarding page `47:244` — phone frame + StatusBar wrapping OnboardingContent.
+ * Figma Onboarding page `47:244` — phone frame + StatusBar spacer wrapping OnboardingContent.
  */
 export function OnboardingPage({
   locale = "en",

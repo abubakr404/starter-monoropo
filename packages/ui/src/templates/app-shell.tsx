@@ -32,15 +32,16 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Hide bottom tab bar (e.g. nested gallery content). */
   hideTabs?: boolean;
   /**
-   * Phone system StatusBar. Defaults to on when framed (`maxWidth` set),
-   * off for full-bleed product shells (real devices already show OS chrome).
+   * Phone StatusBar **spacer** (safe-area band). Defaults to on when framed
+   * (`maxWidth` set), off for full-bleed product shells (real OS chrome +
+   * `env(safe-area-inset-top)` when spacer is hidden).
    */
   showStatusBar?: boolean;
   statusBarTone?: StatusBarTone;
 }
 
 /**
- * Figma AppShell `47:2`: optional StatusBar + AppBar + content + AppTabBar.
+ * Figma AppShell `47:2`: optional StatusBar spacer + AppBar + content + AppTabBar.
  * Full-bleed by default (phone-first); pass `maxWidth` only for framed demos.
  */
 export function AppShell({

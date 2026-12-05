@@ -598,9 +598,16 @@ function ShellsPanel({
   return (
     <Panel title="Shell atoms" titleAr="ذرات الهيكل" locale={locale}>
       <div className="space-y-4">
-        <div className="overflow-hidden rounded-xl border border-border">
-          <StatusBar />
-          <StatusBar tone="dark" />
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar"
+              ? "StatusBar — مساحة تخطيط فقط (بدون ساعة/إشارات)"
+              : "StatusBar — layout spacer only (no clock/signal)"}
+          </p>
+          <div className="overflow-hidden rounded-xl border border-border">
+            <StatusBar />
+            <StatusBar tone="dark" />
+          </div>
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
           <AppTabBar locale={locale} activeTab="home" />
@@ -644,8 +651,8 @@ function ShellsPanel({
           >
             <p className="text-sm text-text-secondary">
               {locale === "ar"
-                ? "معاينة AppShell مع StatusBar + AppTabBar."
-                : "Framed AppShell with StatusBar + AppTabBar."}
+                ? "معاينة AppShell مع مساحة StatusBar + AppTabBar."
+                : "Framed AppShell with StatusBar spacer + AppTabBar."}
             </p>
           </AppShell>
         </div>
