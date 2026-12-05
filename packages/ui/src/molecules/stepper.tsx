@@ -1,93 +1,174 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "../lib/utils";
+import { useDirection } from "../lib/direction";
 
 export interface StepperStep {
   id: string;
   label: string;
+  labelAr?: string;
   description?: string;
+  descriptionAr?: string;
 }
 
 export interface StepperProps extends React.HTMLAttributes<HTMLElement> {
   steps: StepperStep[];
   activeStep?: number;
   orientation?: "horizontal" | "vertical";
+  locale?: "en" | "ar";
+}
+
+/** Horizontal demo copy — Figma Stepper `76:480` / `76:525`. */
+export const stepperDemoSteps: StepperStep[] = [
+  { id: "1", label: "Details", labelAr: "التفاصيل" },
+  { id: "2", label: "Schedule", labelAr: "الموعد" },
+  { id: "3", label: "Confirm", labelAr: "التأكيد" },
+];
+
+/** Vertical demo copy — Figma StepperVertical `45:40` / `76:961`. */
+export const stepperVerticalDemoSteps: StepperStep[] = [
+  { id: "1", label: "Account setup", labelAr: "إعداد الحساب" },
+  { id: "2", label: "Workspace details", labelAr: "تفاصيل المساحة" },
+  { id: "3", label: "Team members", labelAr: "أعضاء الفريق" },
+  { id: "4", label: "Review & launch", labelAr: "المراجعة والإطلاق" },
+];
+
+function StepDot({
+  n,
+  complete,
+  current,
+  size,
+}: {
+  n: number;
+  complete: boolean;
+  current: boolean;
+  size: "sm" | "md";
+}) {
+  const dim = size === "sm" ? "size-6 text-[11px]" : "size-[26px] text-[12px]";
+  return (
+    <span
+      aria-current={current ? "step" : undefined}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold",
+        dim,
+        complete || current
+          ? "bg-primary-main text-primary-contrast"
+          : "border border-border bg-background-neutral text-muted-foreground",
+      )}
+    >
+      {n}
+    </span>
+  );
 }
 
 /**
- * Generic multi-step indicator (Tour Stepper / StepperVertical).
- * Brand-neutral; locale/copy stay with the consumer.
+ * Figma Stepper / StepperVertical — Overview `88:2105` · `88:2140`.
+ * Horizontal: numbered pills + labels inline with hairline connectors.
+ * Vertical: stacked pills + labels with short vertical connectors.
  */
 export function Stepper({
   className,
   steps,
   activeStep = 1,
   orientation = "horizontal",
+  locale,
   ...props
 }: StepperProps) {
+  const dir = useDirection();
+  const isAr = (locale ?? (dir === "rtl" ? "ar" : "en")) === "ar";
   const vertical = orientation === "vertical";
 
   return (
     <nav
-      aria-label="Progress"
-      className={cn(vertical ? "flex flex-col gap-4" : "flex items-start gap-2", className)}
+      data-slot="stepper"
+      data-orientation={orientation}
+      dir={isAr ? "rtl" : "ltr"}
+      aria-label={isAr ? "التقدّم" : "Progress"}
+      className={cn(
+        vertical
+          ? "flex w-[240px] flex-col gap-1"
+          : "flex w-full max-w-[380px] items-center gap-2.5",
+        className,
+      )}
       {...props}
     >
       {steps.map((step, index) => {
         const stepNumber = index + 1;
         const complete = stepNumber < activeStep;
         const current = stepNumber === activeStep;
-        return (
-          <div
-            key={step.id}
-            className={cn(
-              "flex gap-3",
-              vertical ? "items-start" : "min-w-0 flex-1 flex-col items-center text-center",
-            )}
-          >
-            <div className={cn("flex items-center gap-2", vertical && "pt-0.5")}>
-              <span
-                className={cn(
-                  "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-ui-sm font-medium",
-                  complete && "border-primary bg-primary text-primary-foreground",
-                  current && "border-primary text-primary",
-                  !complete && !current && "border-border text-muted-foreground",
-                )}
-                aria-current={current ? "step" : undefined}
-              >
-                {stepNumber}
-              </span>
-              {vertical ? (
-                <div className="min-w-0">
+        const label = isAr && step.labelAr ? step.labelAr : step.label;
+        const description =
+          isAr && step.descriptionAr ? step.descriptionAr : step.description;
+        const last = index === steps.length - 1;
+
+        if (vertical) {
+          return (
+            <React.Fragment key={step.id}>
+              <div className="flex w-full items-center gap-2.5">
+                <StepDot
+                  n={stepNumber}
+                  complete={complete}
+                  current={current}
+                  size="sm"
+                />
+                <div className="min-w-0 flex-1">
                   <p
                     className={cn(
-                      "text-ui-sm font-medium",
-                      current || complete ? "text-foreground" : "text-muted-foreground",
+                      "text-[13px]",
+                      current || complete
+                        ? "font-semibold text-foreground"
+                        : "font-medium text-muted-foreground",
                     )}
                   >
-                    {step.label}
+                    {label}
                   </p>
-                  {step.description ? (
-                    <p className="text-ui-xs text-muted-foreground">{step.description}</p>
+                  {description ? (
+                    <p className="text-ui-xs text-muted-foreground">
+                      {description}
+                    </p>
                   ) : null}
                 </div>
-              ) : null}
-            </div>
-            {!vertical ? (
-              <div className="min-w-0">
-                <p
-                  className={cn(
-                    "truncate text-ui-sm font-medium",
-                    current || complete ? "text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  {step.label}
-                </p>
-                {step.description ? (
-                  <p className="truncate text-ui-xs text-muted-foreground">{step.description}</p>
-                ) : null}
               </div>
+              {!last ? (
+                <div
+                  className={cn(
+                    "flex h-3.5 w-full items-start px-[11px]",
+                    isAr && "justify-end",
+                  )}
+                  aria-hidden
+                >
+                  <span className="h-full w-[2px] bg-border" />
+                </div>
+              ) : null}
+            </React.Fragment>
+          );
+        }
+
+        return (
+          <React.Fragment key={step.id}>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <StepDot
+                n={stepNumber}
+                complete={complete}
+                current={current}
+                size="md"
+              />
+              <p
+                className={cn(
+                  "whitespace-nowrap text-[12px]",
+                  current || complete
+                    ? "font-semibold text-foreground"
+                    : "font-medium text-muted-foreground",
+                )}
+              >
+                {label}
+              </p>
+            </div>
+            {!last ? (
+              <span className="h-[2px] min-w-px flex-1 bg-border" aria-hidden />
             ) : null}
-          </div>
+          </React.Fragment>
         );
       })}
     </nav>

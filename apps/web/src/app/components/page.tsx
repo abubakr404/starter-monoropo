@@ -437,6 +437,112 @@ function EmptyPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function TablesPanel({ locale }: { locale: "en" | "ar" }) {
+  const [page, setPage] = React.useState(1);
+  return (
+    <Panel title="Tables & pagination" titleAr="الجداول والترقيم" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        DataTable · Pagination — Figma Overview 88:2417 / 88:2317
+      </p>
+      <div className="space-y-6">
+        <DataTable
+          locale={locale}
+          columns={dataTableDemoColumns}
+          data={[...dataTableDemoRows]}
+        />
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "هيكل تحميل" : "Loading skeleton"}
+          </p>
+          <DataTable
+            locale={locale}
+            columns={dataTableDemoColumns}
+            data={[]}
+            loading
+          />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">Pagination</p>
+          <Pagination
+            locale={locale}
+            page={page}
+            totalPages={12}
+            onPageChange={setPage}
+          />
+        </div>
+        <div className="space-y-2">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "ذرّات الجدول" : "Table primitives"}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Skeleton className="h-11 w-40" />
+            <Skeleton className="h-[52px] w-40" />
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function StepperPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Stepper" titleAr="مكونات الخطوات" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        Stepper · StepperVertical · OnboardingStepper — 88:2105 / 88:2140 /
+        88:3656
+      </p>
+      <div className="space-y-8">
+        <div className="space-y-3">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "أفقي" : "Horizontal"}
+          </p>
+          <Stepper
+            locale={locale}
+            orientation="horizontal"
+            activeStep={1}
+            steps={stepperDemoSteps}
+          />
+          <Stepper
+            locale={locale}
+            orientation="horizontal"
+            activeStep={2}
+            steps={stepperDemoSteps}
+          />
+        </div>
+        <div className="space-y-3">
+          <p className="text-xs font-medium text-text-secondary">
+            {locale === "ar" ? "عمودي" : "Vertical"}
+          </p>
+          <div className="flex flex-wrap gap-6">
+            <Stepper
+              locale={locale}
+              orientation="vertical"
+              activeStep={1}
+              steps={stepperVerticalDemoSteps}
+            />
+            <Stepper
+              locale={locale}
+              orientation="vertical"
+              activeStep={3}
+              steps={stepperVerticalDemoSteps}
+            />
+          </div>
+        </div>
+        <div className="space-y-3">
+          <p className="text-xs font-medium text-text-secondary">
+            OnboardingStepper
+          </p>
+          <div className="flex flex-wrap gap-6">
+            <OnboardingStepper locale={locale} activeStep={1} />
+            <OnboardingStepper locale={locale} activeStep={2} />
+            <OnboardingStepper locale={locale} activeStep={3} />
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
 function SkeletonsPanel({ locale }: { locale: "en" | "ar" }) {
   return (
     <Panel title="Skeletons" titleAr="هياكل التحميل" locale={locale}>
@@ -825,6 +931,10 @@ function CategoryContent({
       return <EmptyPanel locale={locale} />;
     case "skeletons":
       return <SkeletonsPanel locale={locale} />;
+    case "tables":
+      return <TablesPanel locale={locale} />;
+    case "stepper":
+      return <StepperPanel locale={locale} />;
     case "shells":
       return (
         <ShellsPanel
