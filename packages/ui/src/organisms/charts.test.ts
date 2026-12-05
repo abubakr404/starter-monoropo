@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { chartBarDemoItems } from "./chart-bar";
 import { chartColumnDemoData } from "./chart-column";
+import { chartPieDemoSlices } from "./chart-pie";
+import { chartDonutDemoSlices } from "./chart-donut";
+import { chartSparklineDemoValues } from "./chart-sparkline";
 import { figmaComponentNodes } from "../theme/figma-bridge";
 import { themeTokenGroups } from "../theme/tokens";
 
@@ -25,10 +28,33 @@ describe("charts batch", () => {
     expect(chartBarDemoItems.every((row) => row.value > 0)).toBe(true);
   });
 
+  it("ships ChartPie demo slices summing to 100", () => {
+    expect(chartPieDemoSlices).toHaveLength(3);
+    expect(chartPieDemoSlices.reduce((s, x) => s + x.value, 0)).toBe(100);
+  });
+
+  it("ships ChartDonut demo slices with three statuses", () => {
+    expect(chartDonutDemoSlices.map((s) => s.key)).toEqual([
+      "completed",
+      "active",
+      "remaining",
+    ]);
+  });
+
+  it("ships ChartSparkline demos for primary positive negative", () => {
+    expect(chartSparklineDemoValues.primary.length).toBeGreaterThan(4);
+    expect(chartSparklineDemoValues.positive.length).toBeGreaterThan(4);
+    expect(chartSparklineDemoValues.negative.length).toBeGreaterThan(4);
+  });
+
   it("registers chart nodes on the Figma bridge", () => {
     expect(figmaComponentNodes.ChartColumn).toBe("40:152");
     expect(figmaComponentNodes.ChartBar).toBe("40:187");
     expect(figmaComponentNodes.ChartsSection).toBe("41:318");
+    expect(figmaComponentNodes.ChartPie).toBe("83:169");
+    expect(figmaComponentNodes.ChartDonut).toBe("83:205");
+    expect(figmaComponentNodes.ChartSparkline).toBe("83:211");
+    expect(figmaComponentNodes.ChartLegend).toBe("83:231");
   });
 
   it("exposes chart series in theme token groups", () => {

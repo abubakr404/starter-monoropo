@@ -17,6 +17,18 @@ import {
   ChartLine,
   chartLineDemoData,
 } from "@starter-monoropo/ui/organisms/chart-line";
+import {
+  ChartPie,
+  chartPieDemoSlices,
+} from "@starter-monoropo/ui/organisms/chart-pie";
+import {
+  ChartDonut,
+  chartDonutDemoSlices,
+} from "@starter-monoropo/ui/organisms/chart-donut";
+import {
+  ChartSparkline,
+  chartSparklineDemoValues,
+} from "@starter-monoropo/ui/organisms/chart-sparkline";
 
 type Mode = {
   theme: "light" | "dark";
@@ -121,6 +133,49 @@ export default function QaChartsPage() {
               locale={locale}
               data={chartLineDemoData}
               interactive={false}
+            />
+          </div>
+        </Panel>
+
+        <Panel id="chart-pie" title="ChartPie (83:169) · Chart.js pie">
+          <div data-qa="chart-pie-inner" className="inline-block w-full">
+            <ChartPie
+              locale={locale}
+              slices={chartPieDemoSlices}
+              interactive={false}
+            />
+          </div>
+        </Panel>
+
+        <Panel id="chart-donut" title="ChartDonut (83:205) · Chart.js doughnut">
+          <div data-qa="chart-donut-inner" className="inline-block w-full">
+            <ChartDonut
+              locale={locale}
+              slices={chartDonutDemoSlices}
+              interactive={false}
+            />
+          </div>
+        </Panel>
+
+        <Panel
+          id="chart-sparkline"
+          title="ChartSparkline (83:211) · primary / positive / negative"
+        >
+          <div
+            data-qa="chart-sparkline-inner"
+            className="flex flex-wrap items-end gap-4"
+          >
+            <ChartSparkline
+              tone="primary"
+              values={chartSparklineDemoValues.primary}
+            />
+            <ChartSparkline
+              tone="positive"
+              values={chartSparklineDemoValues.positive}
+            />
+            <ChartSparkline
+              tone="negative"
+              values={chartSparklineDemoValues.negative}
             />
           </div>
         </Panel>

@@ -25,17 +25,22 @@ Honest note: the first charts commit targeted “chart3d.js”; the user clarifi
 | Component | Chart.js type | Figma |
 |-----------|---------------|-------|
 | `ChartShell` | Card chrome | Charts card |
+| `ChartLegend` | Side/key swatches | `83:231` |
 | `ChartColumn` | `bar` — **six alternating singles** (A/B colors), labels under each bar | `40:152` |
 | `ChartBar` | HTML label above track + Chart.js horizontal stacked pill (`indexAxis: "y"`) | `40:187` |
 | `ChartLine` | `line` | Optional (not on `41:318`) |
+| `ChartPie` | `pie` + side legend (pct labels) | `83:169` |
+| `ChartDonut` | `doughnut` + center label + side legend | `83:205` |
+| `ChartSparkline` | compact `line` (primary / positive / negative) | `83:211` |
 
-Code Connect helpers: `figma/ChartColumn.figma.ts`, `figma/ChartBar.figma.ts`.
+Code Connect helpers: `figma/ChartColumn.figma.ts`, `figma/ChartBar.figma.ts`, `figma/ChartPie.figma.ts`, `figma/ChartDonut.figma.ts`, `figma/ChartSparkline.figma.ts`.
 
 ## RTL
 
 - Shell title/legend follow `dir`
 - Column/Line: `scales.x.reverse` when Arabic
 - Bar: HTML labels above tracks; fills grow from inline-start via `scales.x.reverse`
+- Pie/Donut: `flex-row-reverse` + Eastern digits for % in Arabic tooltips/legend
 
 ## Dark mode
 
@@ -43,6 +48,7 @@ Canvas colors re-resolve when `html` class/dir changes (`useDocumentThemeKey`) s
 
 ## Demo / QA
 
-- `/qa-charts?theme=light|dark&locale=en|ar`
-- Capture: `scripts/capture-qa-charts.mjs`
-- Screenshots: store `media/implement-ds/charts/` (+ `charts-fix/` after G10 remediation)
+- `/qa-charts?theme=light|dark&locale=en|ar` (includes pie / donut / sparkline)
+- `/components` → Charts panel
+- Capture: `scripts/capture-qa-charts.mjs` · more: `scripts/capture-qa-charts-more.mjs`
+- Screenshots: store `media/implement-ds/charts/` (+ `charts-fix/`) · pie/donut/sparkline → `media/implement-ds/charts-more/`

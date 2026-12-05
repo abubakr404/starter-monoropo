@@ -252,4 +252,7 @@ export const figmaComponentNodes = {
   ChartColumn: "40:152",
   ChartBar: "40:187",
   ChartLegend: "83:231",
+  ChartPie: "83:169",
+  ChartDonut: "83:205",
+  ChartSparkline: "83:211",
 } as const;

@@ -49,6 +49,18 @@ import {
   ChartLine,
   chartLineDemoData,
 } from "@starter-monoropo/ui/organisms/chart-line";
+import {
+  ChartPie,
+  chartPieDemoSlices,
+} from "@starter-monoropo/ui/organisms/chart-pie";
+import {
+  ChartDonut,
+  chartDonutDemoSlices,
+} from "@starter-monoropo/ui/organisms/chart-donut";
+import {
+  ChartSparkline,
+  chartSparklineDemoValues,
+} from "@starter-monoropo/ui/organisms/chart-sparkline";
 import { AppShell } from "@starter-monoropo/ui/templates/app-shell";
 import { ProductLayout } from "@starter-monoropo/ui/templates/product-layout";
 import { useShellVariant } from "@starter-monoropo/ui/lib/use-shell-variant";
@@ -266,14 +278,10 @@ function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
           <AppTabBar locale={locale} activeTab="home" />
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
-          <WebTopNav
-            locale={locale}
-            auth="guest"
-            navItems={[
-              { label: "Explore", labelAr: "استكشف", href: "/" },
-              { label: "Components", labelAr: "المكوّنات", href: "/components" },
-            ]}
-          />
+          <WebTopNav locale={locale} auth="guest" />
+        </div>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <WebTopNav locale={locale} auth="signedIn" />
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
           <DashboardHeader locale={locale} title="Overview" titleAr="نظرة عامة" />
@@ -316,6 +324,46 @@ function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
           title="Line"
           titleAr="خطي"
         />
+        <ChartPie
+          locale={locale}
+          slices={chartPieDemoSlices}
+          title="Category share"
+          titleAr="توزيع الفئات"
+        />
+        <ChartDonut
+          locale={locale}
+          slices={chartDonutDemoSlices}
+          title="Total volume"
+          titleAr="إجمالي الحجوزات"
+        />
+        <div className="space-y-2 rounded-xl border border-border bg-background-paper p-4">
+          <p className="text-sm font-semibold">
+            {locale === "ar" ? "شرارة الاتجاه" : "Sparklines"}
+          </p>
+          <div className="flex flex-wrap items-end gap-4">
+            <div className="space-y-1">
+              <p className="text-[11px] text-text-secondary">Primary</p>
+              <ChartSparkline
+                tone="primary"
+                values={chartSparklineDemoValues.primary}
+              />
+            </div>
+            <div className="space-y-1">
+              <p className="text-[11px] text-text-secondary">Positive</p>
+              <ChartSparkline
+                tone="positive"
+                values={chartSparklineDemoValues.positive}
+              />
+            </div>
+            <div className="space-y-1">
+              <p className="text-[11px] text-text-secondary">Negative</p>
+              <ChartSparkline
+                tone="negative"
+                values={chartSparklineDemoValues.negative}
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </Panel>
   );
@@ -480,14 +528,8 @@ export default function ComponentsGalleryPage() {
         locale,
         direction: locale === "ar" ? "rtl" : "ltr",
         brand: "Starter",
-        brandAr: "مبتدئ",
-        navItems: [
-          { label: "Home", labelAr: "الرئيسية", href: "/" },
-          { label: "Components", labelAr: "المكوّنات", href: "/components" },
-          { label: "Dashboard", labelAr: "لوحة التحكم", href: "/dashboard" },
-        ],
-        ctaLabel: "Docs",
-        ctaLabelAr: "الوثائق",
+        brandAr: "ستارتر",
+        auth: "signedIn",
       }}
       sidebar={
         <HostSidebar
