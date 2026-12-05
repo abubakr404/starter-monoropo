@@ -177,6 +177,23 @@
   --ui-input: var(--ui-divider);
   --ui-ring: var(--ui-primary-main);
 
+  /* ---------- Chart series (chart3dcn / shadcn chart tokens) ---------- */
+  --ui-chart-1: var(--ui-primary-main);
+  --ui-chart-2: var(--ui-info-main);
+  --ui-chart-3: var(--ui-success-main);
+  --ui-chart-4: var(--ui-warning-main);
+  --ui-chart-5: var(--ui-secondary-main);
+  --chart-1: hsl(var(--ui-chart-1));
+  --chart-2: hsl(var(--ui-chart-2));
+  --chart-3: hsl(var(--ui-chart-3));
+  --chart-4: hsl(var(--ui-chart-4));
+  --chart-5: hsl(var(--ui-chart-5));
+  --background: hsl(var(--ui-background));
+  --foreground: hsl(var(--ui-foreground));
+  --muted: hsl(var(--ui-muted));
+  --muted-foreground: hsl(var(--ui-muted-foreground));
+  --border: hsl(var(--ui-border));
+
   /* ---------- Alpha channels (Figma 8%–48%) ---------- */
   --ui-alpha-8: 0.08;
   --ui-alpha-12: 0.12;
@@ -382,6 +399,23 @@
   --ui-input: var(--ui-divider);
   --ui-ring: var(--ui-primary-main);
 
+  /* ---------- Chart series (chart3dcn / shadcn chart tokens) ---------- */
+  --ui-chart-1: var(--ui-primary-main);
+  --ui-chart-2: var(--ui-info-main);
+  --ui-chart-3: var(--ui-success-main);
+  --ui-chart-4: var(--ui-warning-main);
+  --ui-chart-5: var(--ui-secondary-main);
+  --chart-1: hsl(var(--ui-chart-1));
+  --chart-2: hsl(var(--ui-chart-2));
+  --chart-3: hsl(var(--ui-chart-3));
+  --chart-4: hsl(var(--ui-chart-4));
+  --chart-5: hsl(var(--ui-chart-5));
+  --background: hsl(var(--ui-background));
+  --foreground: hsl(var(--ui-foreground));
+  --muted: hsl(var(--ui-muted));
+  --muted-foreground: hsl(var(--ui-muted-foreground));
+  --border: hsl(var(--ui-border));
+
   /* ---------- Alpha channels (Figma 8%–48%) ---------- */
   --ui-alpha-8: 0.08;
   --ui-alpha-12: 0.12;
@@ -543,6 +577,11 @@
   --color-border: hsl(var(--ui-border));
   --color-input: hsl(var(--ui-input));
   --color-ring: hsl(var(--ui-ring));
+  --color-chart-1: hsl(var(--ui-chart-1));
+  --color-chart-2: hsl(var(--ui-chart-2));
+  --color-chart-3: hsl(var(--ui-chart-3));
+  --color-chart-4: hsl(var(--ui-chart-4));
+  --color-chart-5: hsl(var(--ui-chart-5));
 
   --color-grey-50: hsl(var(--ui-grey-50));
   --color-grey-100: hsl(var(--ui-grey-100));

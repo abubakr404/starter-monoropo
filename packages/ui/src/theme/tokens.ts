@@ -80,6 +80,7 @@ export const themeTokenGroups = {
   radii: ["sm", "md", "lg", "xl", "full"],
   spacing: ["ui-1", "ui-2", "ui-3", "ui-4", "ui-5", "ui-6", "ui-8"],
   controlHeights: ["control-sm", "control-md", "control-lg"],
+  chartSeries: ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"],
 } as const;
 
 export type ThemeColor = (typeof themeTokenGroups.colors)[number];

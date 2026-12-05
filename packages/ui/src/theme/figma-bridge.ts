@@ -185,4 +185,7 @@ export const figmaComponentNodes = {
   AppBar: "52:90",
   ColorPalette: "124:2",
   IconsBoard: "111:3",
+  ChartsSection: "41:318",
+  ChartColumn: "40:152",
+  ChartBar: "40:187",
 } as const;
