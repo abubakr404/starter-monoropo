@@ -82,7 +82,12 @@ export function WebShell({
             ))}
           </nav>
           <div className="shrink-0">
-            <Button size="sm">{isAr ? ctaLabelAr : ctaLabel}</Button>
+            <Button
+              size="sm"
+              className="bg-primary-darker text-primary-contrast hover:bg-primary-darker/90 dark:bg-white dark:text-primary-lighter dark:hover:bg-white/90"
+            >
+              {isAr ? ctaLabelAr : ctaLabel}
+            </Button>
           </div>
         </header>
         <main className="flex-1">{children}</main>

@@ -96,7 +96,7 @@ export function HostSidebar({
                 "flex h-10 w-full items-center gap-2.5 rounded-lg px-3 text-[13px] transition-colors",
                 isAr && "flex-row-reverse justify-end text-right",
                 item.active
-                  ? "bg-primary-lighter font-semibold text-primary-dark dark:bg-[#2663eb] dark:text-white"
+                  ? "bg-primary-lighter font-semibold text-primary-dark dark:bg-primary-500 dark:text-white"
                   : "font-medium text-text-secondary hover:bg-background-neutral",
               )}
             >
@@ -105,9 +105,7 @@ export function HostSidebar({
                 size={20}
                 weight={item.active ? "bold" : "regular"}
                 className={cn(
-                  item.active
-                    ? "text-primary-dark dark:text-white"
-                    : "text-current",
+                  item.active ? "text-primary-dark dark:text-white" : "text-current",
                 )}
               />
               <span>{label}</span>
