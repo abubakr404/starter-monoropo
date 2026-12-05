@@ -267,6 +267,7 @@ export const figmaComponentNodes = {
   ChartPie: "83:169",
   ChartDonut: "83:205",
   ChartSparkline: "83:211",
+  CountryFlags: "130:2",
   RatingsSummary: "54:309",
   ListingCard: "80:49",
   BookingCard: "46:6",

@@ -1,0 +1,49 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="24" fill="#F5F5F5"/>
+<g id="Starter Icon Library">
+<rect x="-662" y="-4445" width="2321" height="6405" rx="24" fill="white"/>
+<g id="12 &#194;&#183; Country Flags">
+<rect x="-613.5" y="-159.5" width="2224" height="300" rx="15.5" fill="white"/>
+<rect x="-613.5" y="-159.5" width="2224" height="300" rx="15.5" stroke="#E2E8F0"/>
+<g id="Grid">
+<g id="Card / PS">
+<rect x="-14.5" y="-15.5" width="173" height="55" rx="9.5" fill="#F8FAFC"/>
+<rect x="-14.5" y="-15.5" width="173" height="55" rx="9.5" stroke="#E2E8F0"/>
+<g id="Flag / PS">
+<g clip-path="url(#clip0_111_2)">
+<rect width="32" height="24" rx="4" fill="white"/>
+<g id="Vector" clip-path="url(#clip1_111_2)">
+<g id="Clip path group">
+<mask id="mask0_111_2" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-1" y="0" width="34" height="24">
+<g id="ps-a">
+<path id="Vector_2" d="M-0.0012207 0H32.0003V24H-0.0012207V0Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_111_2)">
+<g id="Group">
+<g id="Group_2">
+<path id="Vector_3" d="M-6.00122 0H41.9988V8.00156H-6.00122V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#000001"/>
+<path id="Vector_4" d="M-6.00122 8.00146H41.9988V15.9983H-6.00122V8.00146Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path id="Vector_5" d="M-6.00122 15.9985H41.9988V24.0001H-6.00122V15.9985Z" fill-rule="evenodd" clip-rule="evenodd" fill="#009900"/>
+<path id="Vector_6" d="M-6.00122 24L17.9988 12L-6.00122 0V24Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF0000"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<rect x="0.375" y="0.375" width="31.25" height="23.25" rx="3.625" stroke="#0F172A" stroke-width="0.75"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_111_2">
+<rect width="32" height="24" rx="4" fill="white"/>
+</clipPath>
+<clipPath id="clip1_111_2">
+<rect width="32" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

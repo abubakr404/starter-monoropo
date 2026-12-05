@@ -1,0 +1,34 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="24" fill="#F5F5F5"/>
+<g id="Starter Icon Library">
+<rect x="-1612" y="-4373" width="2321" height="6405" rx="24" fill="white"/>
+<g id="12 &#194;&#183; Country Flags">
+<rect x="-1563.5" y="-87.5" width="2224" height="300" rx="15.5" fill="white"/>
+<rect x="-1563.5" y="-87.5" width="2224" height="300" rx="15.5" stroke="#E2E8F0"/>
+<g id="Grid">
+<g id="Card / MA">
+<rect x="-14.5" y="-15.5" width="173" height="55" rx="9.5" fill="#F8FAFC"/>
+<rect x="-14.5" y="-15.5" width="173" height="55" rx="9.5" stroke="#E2E8F0"/>
+<g id="Flag / MA">
+<g clip-path="url(#clip0_111_2)">
+<rect width="32" height="24" rx="4" fill="white"/>
+<g id="Vector" clip-path="url(#clip1_111_2)">
+<path id="Vector_2" d="M32 0H0V24H32V0Z" fill="#C1272D"/>
+<path id="Vector_3" d="M16 8.97021L14.22 14.4502L18.88 11.0702H13.12L17.78 14.4502L16 8.97021Z" stroke-width="11.7" stroke="#006233"/>
+</g>
+</g>
+<rect x="0.375" y="0.375" width="31.25" height="23.25" rx="3.625" stroke="#0F172A" stroke-width="0.75"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_111_2">
+<rect width="32" height="24" rx="4" fill="white"/>
+</clipPath>
+<clipPath id="clip1_111_2">
+<rect width="32" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

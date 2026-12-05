@@ -16,6 +16,10 @@
     "./templates/*": "./src/templates/*.tsx",
     "./icons": "./src/icons/index.ts",
     "./icons/*": "./src/icons/*.tsx",
+    "./assets/flags": "./src/assets/flags/index.tsx",
+    "./assets/flags/*": "./src/assets/flags/*",
+    "./assets/illustrations": "./src/assets/illustrations/index.tsx",
+    "./assets/illustrations/*": "./src/assets/illustrations/*",
     "./assets/*": "./src/assets/*"
   },
   "scripts": {

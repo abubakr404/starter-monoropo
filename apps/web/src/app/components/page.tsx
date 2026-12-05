@@ -27,6 +27,10 @@ import { IconMark } from "@starter-monoropo/ui/atoms/icon-mark";
 import { IconTitle } from "@starter-monoropo/ui/atoms/icon-title";
 import { ButtonIcon } from "@starter-monoropo/ui/atoms/button-icon";
 import { PhoneField } from "@starter-monoropo/ui/molecules/phone-field";
+import {
+  Flag,
+  PHONE_COUNTRIES,
+} from "@starter-monoropo/ui/assets/flags";
 import { EmptyState } from "@starter-monoropo/ui/molecules/empty-state";
 import { StatusBar } from "@starter-monoropo/ui/atoms/status-bar";
 import { AppBar } from "@starter-monoropo/ui/organisms/app-bar";
@@ -283,13 +287,42 @@ function PhonePanel({ locale }: { locale: "en" | "ar" }) {
   const [value, setValue] = React.useState("55 3787 3434");
   return (
     <Panel title="Phone field" titleAr="حقل الهاتف" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "أعلام فيجما · 130:2 · 24 علماً"
+          : "Figma flags · 130:2 · 24 flags"}
+      </p>
       <PhoneField
         value={value}
         onChange={(e) => setValue(e.target.value)}
         country="SA"
+        countries={PHONE_COUNTRIES}
         label={locale === "ar" ? "الهاتف" : "Phone"}
         className="max-w-sm"
       />
+      <div className="mt-6 space-y-2">
+        <p className="text-xs font-medium text-text-secondary">
+          Country Flags · 130:2
+        </p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          {PHONE_COUNTRIES.map((c) => (
+            <div
+              key={c.code}
+              className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2.5"
+            >
+              <Flag code={c.code} title={c.name} />
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-semibold text-foreground">
+                  {c.name}
+                </p>
+                <p className="text-[11px] text-text-secondary">
+                  {c.code} · {c.dial}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </Panel>
   );
 }

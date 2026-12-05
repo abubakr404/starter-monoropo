@@ -1,0 +1,38 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="24" fill="#F5F5F5"/>
+<g id="Starter Icon Library">
+<rect x="-1612" y="-4445" width="2321" height="6405" rx="24" fill="white"/>
+<g id="12 &#194;&#183; Country Flags">
+<rect x="-1563.5" y="-159.5" width="2224" height="300" rx="15.5" fill="white"/>
+<rect x="-1563.5" y="-159.5" width="2224" height="300" rx="15.5" stroke="#E2E8F0"/>
+<g id="Grid">
+<g id="Card / TR">
+<rect x="-14.5" y="-15.5" width="173" height="55" rx="9.5" fill="#F8FAFC"/>
+<rect x="-14.5" y="-15.5" width="173" height="55" rx="9.5" stroke="#E2E8F0"/>
+<g id="Flag / TR">
+<g clip-path="url(#clip0_111_2)">
+<rect width="32" height="24" rx="4" fill="white"/>
+<g id="Vector" clip-path="url(#clip1_111_2)">
+<g id="Group">
+<path id="Vector_2" d="M0 0H32V24H0V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E30A17"/>
+<path id="Vector_3" d="M20.35 12.3749C20.35 15.6849 17.62 18.3699 14.25 18.3699C10.88 18.3699 8.15002 15.6849 8.15002 12.3699C8.15002 9.05488 10.88 6.37988 14.25 6.37988C17.62 6.37988 20.35 9.06488 20.35 12.3749Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+<path id="Vector_4" d="M20.65 12.3751C20.65 15.0251 18.47 17.1701 15.775 17.1701C13.08 17.1701 10.895 15.0201 10.895 12.3701C10.895 9.72008 13.08 7.58008 15.775 7.58008C18.47 7.58008 20.655 9.72508 20.655 12.3751H20.65Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E30A17"/>
+<path id="Vector_5" d="M21.535 9.57482L21.485 11.7898L19.42 12.3498L21.46 13.0748L21.41 15.1098L22.735 13.5198L24.745 14.2198L23.585 12.5148L25 10.8198L22.825 11.4198L21.535 9.56982V9.57482Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+</g>
+</g>
+<rect x="0.375" y="0.375" width="31.25" height="23.25" rx="3.625" stroke="#0F172A" stroke-width="0.75"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_111_2">
+<rect width="32" height="24" rx="4" fill="white"/>
+</clipPath>
+<clipPath id="clip1_111_2">
+<rect width="32" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
