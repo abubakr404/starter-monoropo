@@ -57,6 +57,22 @@ describe("app shell phone-first", () => {
   });
 });
 
+describe("figma bridge path hygiene", () => {
+  it("uses Foundations variable names without double prefixes", async () => {
+    const { primitiveShadeBridge, colorTokenBridge } = await import(
+      "../theme/figma-bridge"
+    );
+    expect(primitiveShadeBridge["--ui-primary-50"]).toBe("primary/50");
+    expect(primitiveShadeBridge["--ui-primary-500"]).toBe("primary/500");
+    expect(colorTokenBridge["--ui-background"]).toBe("background/default");
+    expect(colorTokenBridge["--ui-primary-main"]).toBe("primary/main");
+    expect(Object.values(primitiveShadeBridge).some((v) => v.startsWith("primitive/"))).toBe(
+      false,
+    );
+    expect(Object.values(colorTokenBridge).some((v) => v.startsWith("color/"))).toBe(false);
+  });
+});
+
 describe("tour ds adaptation batch 2", () => {
   it("exposes list item selected styles", () => {
     expect(listItemVariants({ selected: true })).toContain("bg-accent");

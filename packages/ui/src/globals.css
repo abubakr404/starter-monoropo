@@ -43,7 +43,7 @@
 }
 html.dark .ui-host-nav-active {
   background-color: hsl(var(--ui-primary-500));
-  color: #fff;
+  color: hsl(var(--ui-common-white));
 }
 .ui-host-nav-active-icon {
   color: inherit;

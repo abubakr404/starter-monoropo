@@ -90,6 +90,7 @@ export type SemanticRole = (typeof themeTokenGroups.semanticRoles)[number];
 export {
   FIGMA_FILE_KEY,
   FIGMA_FILE_URL,
+  primitiveShadeBridge,
   colorTokenBridge,
   alphaTokenBridge,
   spacingTokenBridge,
