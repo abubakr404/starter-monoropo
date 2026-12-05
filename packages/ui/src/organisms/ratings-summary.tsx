@@ -29,7 +29,8 @@ export const ratingsSummaryDemoDistribution: RatingsSummaryDistribution[] = [
 ];
 
 /**
- * Figma RatingsSummary `54:309` — score + star row + distribution bars (EN/AR · light/dark).
+ * Figma RatingsSummary `54:309` — score + stars + distribution bars.
+ * Frame: **268×100**, **p-4** (16), **gap-4** (16) between score and bars.
  */
 export function RatingsSummary({
   locale,
@@ -48,46 +49,32 @@ export function RatingsSummary({
       data-slot="ratings-summary"
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
-        "flex h-[100px] w-[268px] items-center gap-4 rounded-xl border border-border bg-card p-4",
-        isAr && "flex-row-reverse",
+        // Figma frame: h-100 w-268 gap-16 (gap-4) p-16 (p-4)
+        "box-border flex h-[100px] w-[268px] shrink-0 items-center gap-4 rounded-xl border border-border bg-card p-4",
         className,
       )}
       {...props}
     >
-      <div
-        className={cn(
-          "flex shrink-0 flex-col items-center gap-1",
-          isAr && "order-2",
-        )}
-      >
+      <div className="flex shrink-0 flex-col items-center gap-1">
         <p className="text-[28px] font-bold leading-none text-foreground">
           {scoreLabel}
         </p>
-        <Rating value={5} readOnly size="sm" className="text-warning-dark" />
+        <Rating
+          value={5}
+          readOnly
+          size="sm"
+          className="gap-0.5 text-warning-dark [&_svg]:fill-current"
+        />
       </div>
-      <div
-        className={cn(
-          "flex min-w-0 flex-1 flex-col gap-1.5",
-          isAr && "order-1",
-        )}
-      >
+      <div className="flex min-w-0 flex-1 flex-col gap-[6px]">
         {rows.map((row) => (
-          <div
-            key={row.stars}
-            className={cn(
-              "flex w-full items-center gap-2",
-              isAr && "flex-row-reverse",
-            )}
-          >
+          <div key={row.stars} className="flex w-full items-center gap-2">
             <span className="w-2.5 shrink-0 text-[10px] font-medium text-text-secondary">
               {isAr ? toEasternDigits(row.stars) : row.stars}
             </span>
-            <div className="h-1.5 flex-1 overflow-hidden rounded-[3px] bg-border">
+            <div className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-border">
               <div
-                className={cn(
-                  "h-full rounded-[3px] bg-text-disabled",
-                  isAr && "ms-auto",
-                )}
+                className="h-full rounded-[3px] bg-text-disabled"
                 style={{ width: `${Math.round(row.share * 100)}%` }}
               />
             </div>
