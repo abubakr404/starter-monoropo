@@ -8,6 +8,7 @@ import {
   MagnifyingGlass,
   Moon,
   SquaresFour,
+  Sun,
   Tag,
 } from "@phosphor-icons/react";
 import * as React from "react";
@@ -45,7 +46,7 @@ export const DEFAULT_WEB_TOP_NAV_ITEMS: WebTopNavItem[] = [
     labelAr: "الأسعار",
     icon: Tag,
   },
-];
+};
 
 export interface WebTopNavProps extends React.HTMLAttributes<HTMLElement> {
   locale?: "en" | "ar";
@@ -63,6 +64,36 @@ export interface WebTopNavProps extends React.HTMLAttributes<HTMLElement> {
   onUserMenuClick?: () => void;
   onNotificationsClick?: () => void;
   showUtilityActions?: boolean;
+  /**
+   * Theme toggle (moon/sun). When omitted, toggles `dark` on
+   * `document.documentElement` (same pattern as gallery / ProductLayout hosts).
+   */
+  onThemeClick?: () => void;
+  /**
+   * Language toggle (globe). When omitted, flips `lang`/`dir` on
+   * `document.documentElement` between `en` and `ar`.
+   */
+  onLocaleClick?: () => void;
+  /** Optional controlled theme for sun/moon icon. */
+  theme?: "light" | "dark";
+  onSearchClick?: () => void;
+}
+
+function readDocumentTheme(): "light" | "dark" {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function defaultToggleTheme() {
+  if (typeof document === "undefined") return;
+  document.documentElement.classList.toggle("dark");
+}
+
+function defaultToggleLocale() {
+  if (typeof document === "undefined") return;
+  const next = document.documentElement.lang === "ar" ? "en" : "ar";
+  document.documentElement.lang = next;
+  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
 }
 
 /**
@@ -82,11 +113,36 @@ export function WebTopNav({
   onUserMenuClick,
   onNotificationsClick,
   showUtilityActions = true,
+  onThemeClick,
+  onLocaleClick,
+  theme: themeProp,
+  onSearchClick,
   className,
   ...props
 }: WebTopNavProps) {
   const dir = useDirection();
   const isAr = (locale ?? (dir === "rtl" ? "ar" : "en")) === "ar";
+  const [themeTick, setThemeTick] = React.useState(0);
+  const theme =
+    themeProp ??
+    (themeTick >= 0 ? readDocumentTheme() : "light");
+
+  const handleTheme = () => {
+    if (onThemeClick) {
+      onThemeClick();
+    } else {
+      defaultToggleTheme();
+    }
+    setThemeTick((n) => n + 1);
+  };
+
+  const handleLocale = () => {
+    if (onLocaleClick) {
+      onLocaleClick();
+    } else {
+      defaultToggleLocale();
+    }
+  };
 
   return (
     <header
@@ -150,18 +206,21 @@ export function WebTopNav({
               aria-label={isAr ? "بحث" : "Search"}
               tone="soft"
               className="size-8 bg-background-neutral"
+              onClick={onSearchClick}
             />
             <ButtonIcon
               icon={Globe}
               aria-label={isAr ? "اللغة" : "Language"}
               tone="soft"
               className="size-8 bg-background-neutral"
+              onClick={handleLocale}
             />
             <ButtonIcon
-              icon={Moon}
+              icon={theme === "dark" ? Sun : Moon}
               aria-label={isAr ? "المظهر" : "Theme"}
               tone="soft"
               className="size-8 bg-background-neutral"
+              onClick={handleTheme}
             />
           </>
         ) : null}

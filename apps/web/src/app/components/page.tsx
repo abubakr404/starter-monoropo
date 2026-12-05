@@ -73,6 +73,18 @@ import { LogoWordmark } from "@starter-monoropo/ui/atoms/logo-wordmark";
 import { SocialIcon } from "@starter-monoropo/ui/atoms/social-icon";
 import { NavLink } from "@starter-monoropo/ui/atoms/nav-link";
 import { OnboardingStepper } from "@starter-monoropo/ui/organisms/onboarding-stepper";
+import {
+  DataTable,
+  dataTableDemoColumns,
+  dataTableDemoRows,
+} from "@starter-monoropo/ui/organisms/data-table";
+import { Pagination } from "@starter-monoropo/ui/organisms/pagination";
+import {
+  Stepper,
+  stepperDemoSteps,
+  stepperVerticalDemoSteps,
+} from "@starter-monoropo/ui/molecules/stepper";
+import { Skeleton } from "@starter-monoropo/ui/atoms/skeleton";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -93,6 +105,8 @@ type CategoryId =
   | "phone"
   | "chips"
   | "empty"
+  | "tables"
+  | "stepper"
   | "shells"
   | "charts"
   | "domain"
@@ -112,6 +126,8 @@ const CATEGORIES: {
   { id: "phone", label: "Phone", labelAr: "الهاتف", icon: User },
   { id: "chips", label: "Chips", labelAr: "الشرائح", icon: LayoutDashboard },
   { id: "empty", label: "Empty states", labelAr: "حالات فارغة", icon: ImageIcon },
+  { id: "tables", label: "Tables", labelAr: "الجداول", icon: LayoutDashboard },
+  { id: "stepper", label: "Stepper", labelAr: "الخطوات", icon: Settings },
   { id: "shells", label: "Shells", labelAr: "الهياكل", icon: House },
   { id: "charts", label: "Charts", labelAr: "الرسوم", icon: Settings },
   { id: "domain", label: "Domain cards", labelAr: "بطاقات المجال", icon: ImageIcon },
@@ -266,31 +282,165 @@ function ChipsPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+const EMPTY_GALLERY_VARIANTS: {
+  illustration:
+    | "no-data"
+    | "no-results"
+    | "no-messages"
+    | "empty-cart"
+    | "empty-files"
+    | "error"
+    | "success"
+    | "upload"
+    | "welcome"
+    | "onboarding"
+    | "no-connection"
+    | "access-denied";
+  title: string;
+  titleAr: string;
+  description: string;
+  descriptionAr: string;
+  actionLabel?: string;
+  actionLabelAr?: string;
+}[] = [
+  {
+    illustration: "no-data",
+    title: "No data",
+    titleAr: "لا توجد بيانات",
+    description: "Start by adding a new item.",
+    descriptionAr: "ابدأ بإضافة عنصر جديد.",
+    actionLabel: "Add",
+    actionLabelAr: "إضافة",
+  },
+  {
+    illustration: "no-results",
+    title: "No results",
+    titleAr: "لا نتائج",
+    description: "Try a different search.",
+    descriptionAr: "جرّب كلمات بحث أخرى.",
+  },
+  {
+    illustration: "no-messages",
+    title: "No messages",
+    titleAr: "لا رسائل",
+    description: "Your inbox is empty.",
+    descriptionAr: "صندوق الوارد فارغ.",
+  },
+  {
+    illustration: "empty-cart",
+    title: "Empty cart",
+    titleAr: "سلة فارغة",
+    description: "Add products to continue.",
+    descriptionAr: "أضف منتجات للمتابعة.",
+    actionLabel: "Browse",
+    actionLabelAr: "تصفح",
+  },
+  {
+    illustration: "empty-files",
+    title: "No files",
+    titleAr: "لا ملفات",
+    description: "Upload your first file.",
+    descriptionAr: "ارفع أول ملف.",
+    actionLabel: "Upload",
+    actionLabelAr: "رفع",
+  },
+  {
+    illustration: "error",
+    title: "Something went wrong",
+    titleAr: "حدث خطأ",
+    description: "Please try again later.",
+    descriptionAr: "حاول مرة أخرى لاحقاً.",
+    actionLabel: "Retry",
+    actionLabelAr: "إعادة",
+  },
+  {
+    illustration: "success",
+    title: "All set",
+    titleAr: "تم بنجاح",
+    description: "Your action completed.",
+    descriptionAr: "اكتمل الإجراء بنجاح.",
+  },
+  {
+    illustration: "upload",
+    title: "Ready to upload",
+    titleAr: "جاهز للرفع",
+    description: "Drop files here or browse.",
+    descriptionAr: "أسقط الملفات هنا أو تصفح.",
+    actionLabel: "Choose files",
+    actionLabelAr: "اختر ملفات",
+  },
+  {
+    illustration: "welcome",
+    title: "Welcome",
+    titleAr: "مرحباً",
+    description: "Let’s get you started.",
+    descriptionAr: "لنبدأ معاً.",
+    actionLabel: "Continue",
+    actionLabelAr: "متابعة",
+  },
+  {
+    illustration: "onboarding",
+    title: "Onboarding",
+    titleAr: "التهيئة",
+    description: "A short tour of key features.",
+    descriptionAr: "جولة قصيرة على المزايا الأساسية.",
+  },
+  {
+    illustration: "no-connection",
+    title: "No connection",
+    titleAr: "لا اتصال",
+    description: "Check your network and retry.",
+    descriptionAr: "تحقق من الشبكة ثم أعد المحاولة.",
+    actionLabel: "Retry",
+    actionLabelAr: "إعادة",
+  },
+  {
+    illustration: "access-denied",
+    title: "Access denied",
+    titleAr: "الوصول مرفوض",
+    description: "You don’t have permission.",
+    descriptionAr: "ليست لديك صلاحية لهذا المحتوى.",
+  },
+];
+
 function EmptyPanel({ locale }: { locale: "en" | "ar" }) {
   return (
     <Panel title="Empty states" titleAr="حالات فارغة" locale={locale}>
-      <div className="grid gap-4 md:grid-cols-2">
-        <EmptyState
-          illustration="no-data"
-          title={locale === "ar" ? "لا توجد بيانات" : "No data"}
-          description={
-            locale === "ar" ? "ابدأ بإضافة عنصر جديد." : "Start by adding a new item."
-          }
-          actionLabel={locale === "ar" ? "إضافة" : "Add"}
-        />
-        <EmptyState
-          illustration="no-results"
-          title={locale === "ar" ? "لا نتائج" : "No results"}
-          description={
-            locale === "ar" ? "جرّب كلمات بحث أخرى." : "Try a different search."
-          }
-        />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {EMPTY_GALLERY_VARIANTS.map((item) => (
+          <EmptyState
+            key={item.illustration}
+            illustration={item.illustration}
+            title={locale === "ar" ? item.titleAr : item.title}
+            description={
+              locale === "ar" ? item.descriptionAr : item.description
+            }
+            actionLabel={
+              item.actionLabel
+                ? locale === "ar"
+                  ? item.actionLabelAr
+                  : item.actionLabel
+                : undefined
+            }
+            onAction={item.actionLabel ? () => undefined : undefined}
+          />
+        ))}
       </div>
     </Panel>
   );
 }
 
-function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
+function ShellsPanel({
+  locale,
+  theme,
+  onLocaleChange,
+  onThemeChange,
+}: {
+  locale: "en" | "ar";
+  theme: "light" | "dark";
+  onLocaleChange: (next: "en" | "ar") => void;
+  onThemeChange: (next: "light" | "dark") => void;
+}) {
   return (
     <Panel title="Shell atoms" titleAr="ذرات الهيكل" locale={locale}>
       <div className="space-y-4">
@@ -302,10 +452,30 @@ function ShellsPanel({ locale }: { locale: "en" | "ar" }) {
           <AppTabBar locale={locale} activeTab="home" />
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
-          <WebTopNav locale={locale} auth="guest" />
+          <WebTopNav
+            locale={locale}
+            auth="guest"
+            theme={theme}
+            onLocaleClick={() =>
+              onLocaleChange(locale === "en" ? "ar" : "en")
+            }
+            onThemeClick={() =>
+              onThemeChange(theme === "light" ? "dark" : "light")
+            }
+          />
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
-          <WebTopNav locale={locale} auth="signedIn" />
+          <WebTopNav
+            locale={locale}
+            auth="signedIn"
+            theme={theme}
+            onLocaleClick={() =>
+              onLocaleChange(locale === "en" ? "ar" : "en")
+            }
+            onThemeClick={() =>
+              onThemeChange(theme === "light" ? "dark" : "light")
+            }
+          />
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
           <DashboardHeader locale={locale} title="Overview" titleAr="نظرة عامة" />
@@ -582,9 +752,15 @@ function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
 function CategoryContent({
   id,
   locale,
+  theme,
+  onLocaleChange,
+  onThemeChange,
 }: {
   id: CategoryId;
   locale: "en" | "ar";
+  theme: "light" | "dark";
+  onLocaleChange: (next: "en" | "ar") => void;
+  onThemeChange: (next: "light" | "dark") => void;
 }) {
   switch (id) {
     case "tokens":
@@ -600,7 +776,14 @@ function CategoryContent({
     case "empty":
       return <EmptyPanel locale={locale} />;
     case "shells":
-      return <ShellsPanel locale={locale} />;
+      return (
+        <ShellsPanel
+          locale={locale}
+          theme={theme}
+          onLocaleChange={onLocaleChange}
+          onThemeChange={onThemeChange}
+        />
+      );
     case "charts":
       return <ChartsPanel locale={locale} />;
     case "domain":
@@ -648,6 +831,9 @@ export default function ComponentsGalleryPage() {
       <Button
         size="sm"
         variant={theme === "light" ? "default" : "outline"}
+        className={
+          theme === "light" ? "text-primary-contrast hover:text-primary-contrast" : undefined
+        }
         onClick={() => setTheme("light")}
       >
         Light
@@ -655,6 +841,9 @@ export default function ComponentsGalleryPage() {
       <Button
         size="sm"
         variant={theme === "dark" ? "default" : "outline"}
+        className={
+          theme === "dark" ? "text-primary-contrast hover:text-primary-contrast" : undefined
+        }
         onClick={() => setTheme("dark")}
       >
         Dark
@@ -662,6 +851,9 @@ export default function ComponentsGalleryPage() {
       <Button
         size="sm"
         variant={locale === "en" ? "default" : "outline"}
+        className={
+          locale === "en" ? "text-primary-contrast hover:text-primary-contrast" : undefined
+        }
         onClick={() => setLocale("en")}
       >
         EN
@@ -669,6 +861,9 @@ export default function ComponentsGalleryPage() {
       <Button
         size="sm"
         variant={locale === "ar" ? "default" : "outline"}
+        className={
+          locale === "ar" ? "text-primary-contrast hover:text-primary-contrast" : undefined
+        }
         onClick={() => setLocale("ar")}
       >
         AR
@@ -711,7 +906,13 @@ export default function ComponentsGalleryPage() {
             : "Browse implemented components and compare with the Figma Overview."}
         </p>
       </header>
-      <CategoryContent id={active} locale={locale} />
+      <CategoryContent
+        id={active}
+        locale={locale}
+        theme={theme}
+        onLocaleChange={setLocale}
+        onThemeChange={setTheme}
+      />
     </>
   );
 
@@ -744,6 +945,9 @@ export default function ComponentsGalleryPage() {
         brand: "Starter",
         brandAr: "ستارتر",
         auth: "signedIn",
+        theme,
+        onThemeClick: () => setTheme((t) => (t === "light" ? "dark" : "light")),
+        onLocaleClick: () => setLocale((l) => (l === "en" ? "ar" : "en")),
       }}
       sidebar={
         <HostSidebar
@@ -772,7 +976,13 @@ export default function ComponentsGalleryPage() {
             ))}
           </div>
           {toolbar}
-          <CategoryContent id={active} locale={locale} />
+          <CategoryContent
+            id={active}
+            locale={locale}
+            theme={theme}
+            onLocaleChange={setLocale}
+            onThemeChange={setTheme}
+          />
         </div>
       ) : (
         <div className="p-6">{content}</div>

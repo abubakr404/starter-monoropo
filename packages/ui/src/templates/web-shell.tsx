@@ -25,6 +25,10 @@ export interface WebShellProps extends React.HTMLAttributes<HTMLDivElement> {
   auth?: WebTopNavAuth;
   showUtilityActions?: boolean;
   onCtaClick?: () => void;
+  onThemeClick?: () => void;
+  onLocaleClick?: () => void;
+  theme?: "light" | "dark";
+  onSearchClick?: () => void;
   /** Override the extracted WebTopNav entirely. */
   topNav?: React.ReactNode;
   footer?: React.ReactNode;
@@ -46,6 +50,10 @@ export function WebShell({
   auth = "guest",
   showUtilityActions = true,
   onCtaClick,
+  onThemeClick,
+  onLocaleClick,
+  theme,
+  onSearchClick,
   topNav,
   footer,
   className,
@@ -102,6 +110,10 @@ export function WebShell({
             ctaLabel={ctaLabel}
             ctaLabelAr={ctaLabelAr}
             onCtaClick={onCtaClick}
+            onThemeClick={onThemeClick}
+            onLocaleClick={onLocaleClick}
+            theme={theme}
+            onSearchClick={onSearchClick}
             showUtilityActions={showUtilityActions}
           />
         )}

@@ -9,16 +9,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary-main text-primary-contrast hover:bg-primary-dark dark:hover:bg-primary-dark",
+          "bg-primary-main text-primary-contrast hover:bg-primary-dark hover:text-primary-contrast dark:hover:bg-primary-dark dark:hover:text-primary-contrast",
         destructive:
-          "bg-error-main text-error-contrast hover:bg-error-dark",
+          "bg-error-main text-error-contrast hover:bg-error-dark hover:text-error-contrast",
         outline:
-          "border border-input bg-background hover:bg-background-neutral hover:text-foreground",
+          "border border-input bg-background text-foreground hover:bg-background-neutral hover:text-foreground",
         secondary:
-          "bg-secondary-main text-secondary-contrast hover:bg-secondary-dark",
-        ghost: "hover:bg-background-neutral hover:text-foreground",
+          "bg-secondary-main text-secondary-contrast hover:bg-secondary-dark hover:text-secondary-contrast",
+        ghost: "text-foreground hover:bg-background-neutral hover:text-foreground",
         link: "text-primary-main underline-offset-4 hover:underline",
-        success: "bg-success-main text-success-contrast hover:bg-success-dark",
+        success:
+          "bg-success-main text-success-contrast hover:bg-success-dark hover:text-success-contrast",
       },
       size: {
         default: "h-control-md px-px-md",
