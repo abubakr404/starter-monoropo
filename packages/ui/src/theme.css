@@ -1,6 +1,6 @@
 /**
  * UI THEME TOKENS — multi-shade + light/dark (Figma Foundations 124:2)
- * 7 families × 11 steps (50–950) + semantic roles + shadcn aliases
+ * 7 families × 11 steps (50–950) + semantic roles + alpha (8–48%) + action + shadcn aliases
  * Import: @import "@starter-monoropo/ui/theme.css";
  */
 
@@ -177,6 +177,84 @@
   --ui-input: var(--ui-divider);
   --ui-ring: var(--ui-primary-main);
 
+  /* ---------- Alpha channels (Figma 8%–48%) ---------- */
+  --ui-alpha-8: 0.08;
+  --ui-alpha-12: 0.12;
+  --ui-alpha-16: 0.16;
+  --ui-alpha-24: 0.24;
+  --ui-alpha-32: 0.32;
+  --ui-alpha-48: 0.48;
+
+  --ui-primary-8: hsl(var(--ui-primary-main) / 0.08);
+  --ui-primary-12: hsl(var(--ui-primary-main) / 0.12);
+  --ui-primary-16: hsl(var(--ui-primary-main) / 0.16);
+  --ui-primary-24: hsl(var(--ui-primary-main) / 0.24);
+  --ui-primary-32: hsl(var(--ui-primary-main) / 0.32);
+  --ui-primary-48: hsl(var(--ui-primary-main) / 0.48);
+
+  --ui-secondary-8: hsl(var(--ui-secondary-main) / 0.08);
+  --ui-secondary-12: hsl(var(--ui-secondary-main) / 0.12);
+  --ui-secondary-16: hsl(var(--ui-secondary-main) / 0.16);
+  --ui-secondary-24: hsl(var(--ui-secondary-main) / 0.24);
+  --ui-secondary-32: hsl(var(--ui-secondary-main) / 0.32);
+  --ui-secondary-48: hsl(var(--ui-secondary-main) / 0.48);
+
+  --ui-grey-8: hsl(var(--ui-grey-500) / 0.08);
+  --ui-grey-12: hsl(var(--ui-grey-500) / 0.12);
+  --ui-grey-16: hsl(var(--ui-grey-500) / 0.16);
+  --ui-grey-24: hsl(var(--ui-grey-500) / 0.24);
+  --ui-grey-32: hsl(var(--ui-grey-500) / 0.32);
+  --ui-grey-48: hsl(var(--ui-grey-500) / 0.48);
+
+  --ui-info-8: hsl(var(--ui-info-600) / 0.08);
+  --ui-info-12: hsl(var(--ui-info-600) / 0.12);
+  --ui-info-16: hsl(var(--ui-info-600) / 0.16);
+  --ui-info-24: hsl(var(--ui-info-600) / 0.24);
+  --ui-info-32: hsl(var(--ui-info-600) / 0.32);
+  --ui-info-48: hsl(var(--ui-info-600) / 0.48);
+
+  --ui-success-8: hsl(var(--ui-success-600) / 0.08);
+  --ui-success-12: hsl(var(--ui-success-600) / 0.12);
+  --ui-success-16: hsl(var(--ui-success-600) / 0.16);
+  --ui-success-24: hsl(var(--ui-success-600) / 0.24);
+  --ui-success-32: hsl(var(--ui-success-600) / 0.32);
+  --ui-success-48: hsl(var(--ui-success-600) / 0.48);
+
+  --ui-warning-8: hsl(var(--ui-warning-main) / 0.08);
+  --ui-warning-12: hsl(var(--ui-warning-main) / 0.12);
+  --ui-warning-16: hsl(var(--ui-warning-main) / 0.16);
+  --ui-warning-24: hsl(var(--ui-warning-main) / 0.24);
+  --ui-warning-32: hsl(var(--ui-warning-main) / 0.32);
+  --ui-warning-48: hsl(var(--ui-warning-main) / 0.48);
+
+  --ui-error-8: hsl(var(--ui-error-main) / 0.08);
+  --ui-error-12: hsl(var(--ui-error-main) / 0.12);
+  --ui-error-16: hsl(var(--ui-error-main) / 0.16);
+  --ui-error-24: hsl(var(--ui-error-main) / 0.24);
+  --ui-error-32: hsl(var(--ui-error-main) / 0.32);
+  --ui-error-48: hsl(var(--ui-error-main) / 0.48);
+
+  --ui-common-black-8: hsl(var(--ui-common-black) / 0.08);
+  --ui-common-black-12: hsl(var(--ui-common-black) / 0.12);
+  --ui-common-black-16: hsl(var(--ui-common-black) / 0.16);
+  --ui-common-black-24: hsl(var(--ui-common-black) / 0.24);
+  --ui-common-black-32: hsl(var(--ui-common-black) / 0.32);
+  --ui-common-black-48: hsl(var(--ui-common-black) / 0.48);
+
+  --ui-common-white-8: hsl(var(--ui-common-white) / 0.08);
+  --ui-common-white-12: hsl(var(--ui-common-white) / 0.12);
+  --ui-common-white-16: hsl(var(--ui-common-white) / 0.16);
+  --ui-common-white-24: hsl(var(--ui-common-white) / 0.24);
+  --ui-common-white-32: hsl(var(--ui-common-white) / 0.32);
+  --ui-common-white-48: hsl(var(--ui-common-white) / 0.48);
+
+
+  /* ---------- Action tokens (Light) ---------- */
+  --ui-action-hover: hsl(var(--ui-grey-500) / 0.08);
+  --ui-action-selected: hsl(var(--ui-primary-main) / 0.12);
+  --ui-action-disabled-bg: hsl(var(--ui-grey-500) / 0.12);
+  --ui-action-focus: hsl(var(--ui-primary-main) / 0.24);
+
   /* ---------- Border radius ---------- */
   --ui-radius-sm: 0.25rem;
   --ui-radius-md: 0.5rem;
@@ -304,6 +382,84 @@
   --ui-input: var(--ui-divider);
   --ui-ring: var(--ui-primary-main);
 
+  /* ---------- Alpha channels (Figma 8%–48%) ---------- */
+  --ui-alpha-8: 0.08;
+  --ui-alpha-12: 0.12;
+  --ui-alpha-16: 0.16;
+  --ui-alpha-24: 0.24;
+  --ui-alpha-32: 0.32;
+  --ui-alpha-48: 0.48;
+
+  --ui-primary-8: hsl(var(--ui-primary-main) / 0.08);
+  --ui-primary-12: hsl(var(--ui-primary-main) / 0.12);
+  --ui-primary-16: hsl(var(--ui-primary-main) / 0.16);
+  --ui-primary-24: hsl(var(--ui-primary-main) / 0.24);
+  --ui-primary-32: hsl(var(--ui-primary-main) / 0.32);
+  --ui-primary-48: hsl(var(--ui-primary-main) / 0.48);
+
+  --ui-secondary-8: hsl(var(--ui-secondary-main) / 0.08);
+  --ui-secondary-12: hsl(var(--ui-secondary-main) / 0.12);
+  --ui-secondary-16: hsl(var(--ui-secondary-main) / 0.16);
+  --ui-secondary-24: hsl(var(--ui-secondary-main) / 0.24);
+  --ui-secondary-32: hsl(var(--ui-secondary-main) / 0.32);
+  --ui-secondary-48: hsl(var(--ui-secondary-main) / 0.48);
+
+  --ui-grey-8: hsl(var(--ui-grey-500) / 0.08);
+  --ui-grey-12: hsl(var(--ui-grey-500) / 0.12);
+  --ui-grey-16: hsl(var(--ui-grey-500) / 0.16);
+  --ui-grey-24: hsl(var(--ui-grey-500) / 0.24);
+  --ui-grey-32: hsl(var(--ui-grey-500) / 0.32);
+  --ui-grey-48: hsl(var(--ui-grey-500) / 0.48);
+
+  --ui-info-8: hsl(var(--ui-info-600) / 0.08);
+  --ui-info-12: hsl(var(--ui-info-600) / 0.12);
+  --ui-info-16: hsl(var(--ui-info-600) / 0.16);
+  --ui-info-24: hsl(var(--ui-info-600) / 0.24);
+  --ui-info-32: hsl(var(--ui-info-600) / 0.32);
+  --ui-info-48: hsl(var(--ui-info-600) / 0.48);
+
+  --ui-success-8: hsl(var(--ui-success-600) / 0.08);
+  --ui-success-12: hsl(var(--ui-success-600) / 0.12);
+  --ui-success-16: hsl(var(--ui-success-600) / 0.16);
+  --ui-success-24: hsl(var(--ui-success-600) / 0.24);
+  --ui-success-32: hsl(var(--ui-success-600) / 0.32);
+  --ui-success-48: hsl(var(--ui-success-600) / 0.48);
+
+  --ui-warning-8: hsl(var(--ui-warning-main) / 0.08);
+  --ui-warning-12: hsl(var(--ui-warning-main) / 0.12);
+  --ui-warning-16: hsl(var(--ui-warning-main) / 0.16);
+  --ui-warning-24: hsl(var(--ui-warning-main) / 0.24);
+  --ui-warning-32: hsl(var(--ui-warning-main) / 0.32);
+  --ui-warning-48: hsl(var(--ui-warning-main) / 0.48);
+
+  --ui-error-8: hsl(var(--ui-error-main) / 0.08);
+  --ui-error-12: hsl(var(--ui-error-main) / 0.12);
+  --ui-error-16: hsl(var(--ui-error-main) / 0.16);
+  --ui-error-24: hsl(var(--ui-error-main) / 0.24);
+  --ui-error-32: hsl(var(--ui-error-main) / 0.32);
+  --ui-error-48: hsl(var(--ui-error-main) / 0.48);
+
+  --ui-common-black-8: hsl(var(--ui-common-black) / 0.08);
+  --ui-common-black-12: hsl(var(--ui-common-black) / 0.12);
+  --ui-common-black-16: hsl(var(--ui-common-black) / 0.16);
+  --ui-common-black-24: hsl(var(--ui-common-black) / 0.24);
+  --ui-common-black-32: hsl(var(--ui-common-black) / 0.32);
+  --ui-common-black-48: hsl(var(--ui-common-black) / 0.48);
+
+  --ui-common-white-8: hsl(var(--ui-common-white) / 0.08);
+  --ui-common-white-12: hsl(var(--ui-common-white) / 0.12);
+  --ui-common-white-16: hsl(var(--ui-common-white) / 0.16);
+  --ui-common-white-24: hsl(var(--ui-common-white) / 0.24);
+  --ui-common-white-32: hsl(var(--ui-common-white) / 0.32);
+  --ui-common-white-48: hsl(var(--ui-common-white) / 0.48);
+
+
+  /* ---------- Action tokens (Dark) ---------- */
+  --ui-action-hover: hsl(var(--ui-common-white) / 0.08);
+  --ui-action-selected: hsl(var(--ui-primary-main) / 0.12);
+  --ui-action-disabled-bg: hsl(var(--ui-common-white) / 0.12);
+  --ui-action-focus: hsl(var(--ui-primary-main) / 0.24);
+
 }
 
 /**
@@ -410,6 +566,67 @@
   --color-primary-800: hsl(var(--ui-primary-800));
   --color-primary-900: hsl(var(--ui-primary-900));
   --color-primary-950: hsl(var(--ui-primary-950));
+
+  /* Alpha channel utilities */
+  --color-primary-8: var(--ui-primary-8);
+  --color-primary-12: var(--ui-primary-12);
+  --color-primary-16: var(--ui-primary-16);
+  --color-primary-24: var(--ui-primary-24);
+  --color-primary-32: var(--ui-primary-32);
+  --color-primary-48: var(--ui-primary-48);
+  --color-secondary-8: var(--ui-secondary-8);
+  --color-secondary-12: var(--ui-secondary-12);
+  --color-secondary-16: var(--ui-secondary-16);
+  --color-secondary-24: var(--ui-secondary-24);
+  --color-secondary-32: var(--ui-secondary-32);
+  --color-secondary-48: var(--ui-secondary-48);
+  --color-grey-8: var(--ui-grey-8);
+  --color-grey-12: var(--ui-grey-12);
+  --color-grey-16: var(--ui-grey-16);
+  --color-grey-24: var(--ui-grey-24);
+  --color-grey-32: var(--ui-grey-32);
+  --color-grey-48: var(--ui-grey-48);
+  --color-info-8: var(--ui-info-8);
+  --color-info-12: var(--ui-info-12);
+  --color-info-16: var(--ui-info-16);
+  --color-info-24: var(--ui-info-24);
+  --color-info-32: var(--ui-info-32);
+  --color-info-48: var(--ui-info-48);
+  --color-success-8: var(--ui-success-8);
+  --color-success-12: var(--ui-success-12);
+  --color-success-16: var(--ui-success-16);
+  --color-success-24: var(--ui-success-24);
+  --color-success-32: var(--ui-success-32);
+  --color-success-48: var(--ui-success-48);
+  --color-warning-8: var(--ui-warning-8);
+  --color-warning-12: var(--ui-warning-12);
+  --color-warning-16: var(--ui-warning-16);
+  --color-warning-24: var(--ui-warning-24);
+  --color-warning-32: var(--ui-warning-32);
+  --color-warning-48: var(--ui-warning-48);
+  --color-error-8: var(--ui-error-8);
+  --color-error-12: var(--ui-error-12);
+  --color-error-16: var(--ui-error-16);
+  --color-error-24: var(--ui-error-24);
+  --color-error-32: var(--ui-error-32);
+  --color-error-48: var(--ui-error-48);
+  --color-common-black-8: var(--ui-common-black-8);
+  --color-common-black-12: var(--ui-common-black-12);
+  --color-common-black-16: var(--ui-common-black-16);
+  --color-common-black-24: var(--ui-common-black-24);
+  --color-common-black-32: var(--ui-common-black-32);
+  --color-common-black-48: var(--ui-common-black-48);
+  --color-common-white-8: var(--ui-common-white-8);
+  --color-common-white-12: var(--ui-common-white-12);
+  --color-common-white-16: var(--ui-common-white-16);
+  --color-common-white-24: var(--ui-common-white-24);
+  --color-common-white-32: var(--ui-common-white-32);
+  --color-common-white-48: var(--ui-common-white-48);
+
+  --color-action-hover: var(--ui-action-hover);
+  --color-action-selected: var(--ui-action-selected);
+  --color-action-disabled-bg: var(--ui-action-disabled-bg);
+  --color-action-focus: var(--ui-action-focus);
 
   --radius-sm: var(--ui-radius-sm);
   --radius-md: var(--ui-radius-md);

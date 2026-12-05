@@ -78,6 +78,28 @@ export const colorTokenBridge = {
   "--ui-border": "color/border",
   "--ui-input": "color/border",
   "--ui-ring": "color/primary/main",
+  "--ui-action-hover": "color/action/hover",
+  "--ui-action-selected": "color/action/selected",
+  "--ui-action-disabled-bg": "color/action/disabledBackground",
+  "--ui-action-focus": "color/action/focus",
+} as const;
+
+/** Alpha channel CSS vars ↔ Figma Foundations §03 (8%–48%) */
+export const alphaTokenBridge = {
+  "--ui-primary-8": "color/primary/8%",
+  "--ui-primary-12": "color/primary/12%",
+  "--ui-primary-16": "color/primary/16%",
+  "--ui-primary-24": "color/primary/24%",
+  "--ui-primary-32": "color/primary/32%",
+  "--ui-primary-48": "color/primary/48%",
+  "--ui-secondary-8": "color/secondary/8%",
+  "--ui-grey-8": "color/grey/8%",
+  "--ui-info-8": "color/info/8%",
+  "--ui-success-8": "color/success/8%",
+  "--ui-warning-8": "color/warning/8%",
+  "--ui-error-8": "color/error/8%",
+  "--ui-common-black-8": "color/common/black-8%",
+  "--ui-common-white-8": "color/common/white-8%",
 } as const;
 
 export const spacingTokenBridge = {

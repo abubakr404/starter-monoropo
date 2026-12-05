@@ -323,9 +323,96 @@ function shadcnMap() {
 `;
 }
 
+/** Figma Foundations §03 alpha steps (8 / 12 / 16 / 24 / 32 / 48%) */
+const ALPHA_PCTS = [
+  ["8", "0.08"],
+  ["12", "0.12"],
+  ["16", "0.16"],
+  ["24", "0.24"],
+  ["32", "0.32"],
+  ["48", "0.48"],
+];
+
+/**
+ * Alpha channel bases match Figma light variable dump on 124:2:
+ * primary/main, secondary/main, grey/500, info/600, success/600,
+ * warning/main, error/main, common black/white.
+ */
+function alphaBlock() {
+  const bases = [
+    ["primary", "var(--ui-primary-main)"],
+    ["secondary", "var(--ui-secondary-main)"],
+    ["grey", "var(--ui-grey-500)"],
+    ["info", "var(--ui-info-600)"],
+    ["success", "var(--ui-success-600)"],
+    ["warning", "var(--ui-warning-main)"],
+    ["error", "var(--ui-error-main)"],
+    ["common-black", "var(--ui-common-black)"],
+    ["common-white", "var(--ui-common-white)"],
+  ];
+  let out = `  /* ---------- Alpha channels (Figma 8%–48%) ---------- */\n`;
+  out += `  --ui-alpha-8: 0.08;\n`;
+  out += `  --ui-alpha-12: 0.12;\n`;
+  out += `  --ui-alpha-16: 0.16;\n`;
+  out += `  --ui-alpha-24: 0.24;\n`;
+  out += `  --ui-alpha-32: 0.32;\n`;
+  out += `  --ui-alpha-48: 0.48;\n\n`;
+  for (const [name, base] of bases) {
+    for (const [label, frac] of ALPHA_PCTS) {
+      out += `  --ui-${name}-${label}: hsl(${base} / ${frac});\n`;
+    }
+    out += "\n";
+  }
+  return out;
+}
+
+/** Figma Foundations §04 action tokens */
+function actionBlockLight() {
+  return `  /* ---------- Action tokens (Light) ---------- */
+  --ui-action-hover: hsl(var(--ui-grey-500) / 0.08);
+  --ui-action-selected: hsl(var(--ui-primary-main) / 0.12);
+  --ui-action-disabled-bg: hsl(var(--ui-grey-500) / 0.12);
+  --ui-action-focus: hsl(var(--ui-primary-main) / 0.24);
+`;
+}
+
+function actionBlockDark() {
+  return `  /* ---------- Action tokens (Dark) ---------- */
+  --ui-action-hover: hsl(var(--ui-common-white) / 0.08);
+  --ui-action-selected: hsl(var(--ui-primary-main) / 0.12);
+  --ui-action-disabled-bg: hsl(var(--ui-common-white) / 0.12);
+  --ui-action-focus: hsl(var(--ui-primary-main) / 0.24);
+`;
+}
+
+function alphaThemeEntries() {
+  const families = [
+    "primary",
+    "secondary",
+    "grey",
+    "info",
+    "success",
+    "warning",
+    "error",
+    "common-black",
+    "common-white",
+  ];
+  let out = "\n  /* Alpha channel utilities */\n";
+  for (const name of families) {
+    for (const [label] of ALPHA_PCTS) {
+      out += `  --color-${name}-${label}: var(--ui-${name}-${label});\n`;
+    }
+  }
+  out += `\n  --color-action-hover: var(--ui-action-hover);\n`;
+  out += `  --color-action-selected: var(--ui-action-selected);\n`;
+  out += `  --color-action-disabled-bg: var(--ui-action-disabled-bg);\n`;
+  out += `  --color-action-focus: var(--ui-action-focus);\n`;
+  return out;
+}
+
 const css = `/**
  * UI THEME TOKENS — multi-shade + light/dark (Figma Foundations 124:2)
- * 7 families × 11 steps (50–950) + semantic roles + shadcn aliases
+ * 7 families × 11 steps (50–950) + semantic roles + alpha (8–48%) + action + shadcn aliases
  * Import: @import "@starter-monoropo/ui/theme.css";
  */
 
@@ -337,6 +424,8 @@ ${surfaceLight()}
   /* ---------- Semantic roles (Light) ---------- */
 ${semBlock("light")}
 ${shadcnMap()}
+${alphaBlock()}
+${actionBlockLight()}
   /* ---------- Border radius ---------- */
   --ui-radius-sm: 0.25rem;
   --ui-radius-md: 0.5rem;
@@ -385,6 +474,8 @@ ${surfaceDark()}
   /* ---------- Semantic roles (Dark) ---------- */
 ${semBlock("dark")}
 ${shadcnMap()}
+${alphaBlock()}
+${actionBlockDark()}
 }
 
 /**
@@ -491,7 +582,7 @@ ${shadcnMap()}
   --color-primary-800: hsl(var(--ui-primary-800));
   --color-primary-900: hsl(var(--ui-primary-900));
   --color-primary-950: hsl(var(--ui-primary-950));
-
+${alphaThemeEntries()}
   --radius-sm: var(--ui-radius-sm);
   --radius-md: var(--ui-radius-md);
   --radius-lg: var(--ui-radius-lg);
