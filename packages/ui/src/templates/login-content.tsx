@@ -31,7 +31,7 @@ export interface LoginContentProps extends React.HTMLAttributes<HTMLDivElement> 
   onModeChange?: (mode: LoginContentMode) => void;
   onSkip?: () => void;
   showSkip?: boolean;
-  /** @deprecated Password retained for /login route email demo login. */
+  /** Optional; Figma email step has no Password field (no separate password step in DS). */
   password?: string;
   onPasswordChange?: (value: string) => void;
   name?: string;
@@ -66,8 +66,6 @@ export function LoginContent({
   onModeChange,
   onSkip,
   showSkip = false,
-  password = "",
-  onPasswordChange,
   className,
   ...props
 }: LoginContentProps) {
@@ -188,23 +186,14 @@ export function LoginContent({
           ) : null}
 
           {mode === "email" ? (
-            <>
-              <FormField
-                label={isAr ? "البريد الإلكتروني" : "Email address"}
-                type="email"
-                value={email}
-                placeholder="name@company.com"
-                onChange={(e) => onEmailChange?.(e.target.value)}
-                required
-              />
-              <FormField
-                label={isAr ? "كلمة المرور" : "Password"}
-                type="password"
-                value={password}
-                onChange={(e) => onPasswordChange?.(e.target.value)}
-                required
-              />
-            </>
+            <FormField
+              label={isAr ? "البريد الإلكتروني" : "Email address"}
+              type="email"
+              value={email}
+              placeholder="name@company.com"
+              onChange={(e) => onEmailChange?.(e.target.value)}
+              required
+            />
           ) : null}
 
           {error ? <p className="text-sm text-destructive">{error}</p> : null}

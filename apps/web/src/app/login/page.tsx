@@ -14,7 +14,6 @@ export default function LoginRoutePage() {
   const [locale] = useState<"en" | "ar">("en");
   const [mode, setMode] = useState<LoginContentMode>("phone");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("50 123 4567");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
@@ -47,8 +46,8 @@ export default function LoginRoutePage() {
         setMode("otp");
         return;
       }
-      const { accessToken, refreshToken } = await api.login(email, password);
-      api.setSession(accessToken, refreshToken);
+      // Figma email step is Continue with email only (no password).
+      api.enterDemoMode();
       router.push(nextPath());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
@@ -69,13 +68,11 @@ export default function LoginRoutePage() {
     locale,
     mode,
     email,
-    password,
     phone,
     otp,
     error,
     loading,
     onEmailChange: setEmail,
-    onPasswordChange: setPassword,
     onPhoneChange: setPhone,
     onOtpChange: setOtp,
     onSubmit: handleSubmit,
