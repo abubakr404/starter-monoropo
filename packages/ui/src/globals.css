@@ -2,8 +2,6 @@
 @import "./theme.css";
 
 @source "./**/*.{ts,tsx}";
-/* chart3dcn ships Tailwind classes — keep them in the generated CSS */
-@source "../node_modules/chart3dcn/dist";
 
 @layer base {
   * {

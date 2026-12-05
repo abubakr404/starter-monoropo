@@ -1,16 +1,28 @@
 "use client";
 
 import * as React from "react";
+import { Bar } from "react-chartjs-2";
+import type { ChartData, ChartOptions } from "chart.js";
 import { cn } from "../lib/utils";
+import {
+  CHART_TOKEN_FALLBACKS,
+  ensureChartJsRegistered,
+  resolveCssColor,
+  isArabicLocale,
+} from "../lib/chartjs";
 import { ChartShell } from "./chart-shell";
 
-export type ChartBarTone = "primary" | "info" | "success" | "warning" | "secondary";
+export type ChartBarTone =
+  | "primary"
+  | "info"
+  | "success"
+  | "warning"
+  | "secondary";
 
 export type ChartBarItem = {
   key: string;
   label: React.ReactNode;
   labelAr?: React.ReactNode;
-  /** Absolute value used for fill ratio against `max`. */
   value: number;
   tone?: ChartBarTone;
 };
@@ -20,17 +32,19 @@ export interface ChartBarProps {
   titleAr?: React.ReactNode;
   locale?: "en" | "ar";
   items: ChartBarItem[];
-  /** Domain max; defaults to the largest item value. */
+  /** Domain max for the track; defaults to the largest item value. */
   max?: number;
   className?: string;
+  height?: number;
+  interactive?: boolean;
 }
 
-const TONE_CLASS: Record<ChartBarTone, string> = {
-  primary: "bg-primary",
-  info: "bg-info",
-  success: "bg-success",
-  warning: "bg-warning",
-  secondary: "bg-secondary",
+const TONE_VAR: Record<ChartBarTone, string> = {
+  primary: "var(--chart-1)",
+  info: "var(--chart-2)",
+  success: "var(--chart-3)",
+  warning: "var(--chart-4)",
+  secondary: "var(--chart-5)",
 };
 
 /** Demo rows aligned with Figma ChartBar specimen (`40:187`). */
@@ -43,11 +57,9 @@ export const chartBarDemoItems: ChartBarItem[] = [
 ];
 
 /**
- * Figma ChartBar (`40:187`) — horizontal ranked bars with track + fill.
- *
- * **2D fallback:** chart3dcn `BarChart3D` only draws vertical columns on a
- * floor; this Figma type is a flat progress-style ranking list, so it stays
- * CSS/HTML bound to design tokens (RTL via logical properties).
+ * Figma ChartBar (`40:187`) — Chart.js horizontal `bar` (`indexAxis: "y"`)
+ * with a stacked muted track dataset to approximate the pill track + fill.
+ * RTL: `scales.y.reverse` keeps first category at the top reading order.
  */
 export function ChartBar({
   title = "Top categories",
@@ -56,41 +68,130 @@ export function ChartBar({
   items,
   max,
   className,
+  height = 220,
+  interactive = true,
 }: ChartBarProps) {
-  const isAr =
-    locale === "ar" ||
-    (typeof document !== "undefined" &&
-      document.documentElement.dir === "rtl");
+  ensureChartJsRegistered();
+  const isAr = isArabicLocale(locale);
   const heading = isAr ? titleAr : title;
+  const rootRef = React.useRef<HTMLDivElement>(null);
   const domain = max ?? Math.max(...items.map((item) => item.value), 1);
+
+  const [colors, setColors] = React.useState({
+    fills: items.map(() => CHART_TOKEN_FALLBACKS.chart1),
+    track: CHART_TOKEN_FALLBACKS.muted,
+    muted: CHART_TOKEN_FALLBACKS.mutedForeground,
+    foreground: CHART_TOKEN_FALLBACKS.foreground,
+  });
+
+  React.useLayoutEffect(() => {
+    const el = rootRef.current;
+    setColors({
+      fills: items.map((item) =>
+        resolveCssColor(
+          TONE_VAR[item.tone ?? "primary"],
+          CHART_TOKEN_FALLBACKS.chart1,
+          el,
+        ),
+      ),
+      track: resolveCssColor("var(--muted)", CHART_TOKEN_FALLBACKS.muted, el),
+      muted: resolveCssColor(
+        "var(--muted-foreground)",
+        CHART_TOKEN_FALLBACKS.mutedForeground,
+        el,
+      ),
+      foreground: resolveCssColor(
+        "var(--foreground)",
+        CHART_TOKEN_FALLBACKS.foreground,
+        el,
+      ),
+    });
+  }, [items, locale]);
+
+  const labels = items.map((item) => {
+    const label = isAr && item.labelAr != null ? item.labelAr : item.label;
+    return typeof label === "string" ? label : item.key;
+  });
+
+  const chartData: ChartData<"bar"> = {
+    labels,
+    datasets: [
+      {
+        label: "value",
+        data: items.map((item) => item.value),
+        backgroundColor: colors.fills,
+        borderSkipped: false,
+        borderRadius: Number.MAX_VALUE,
+        barThickness: 12,
+        stack: "track",
+      },
+      {
+        label: "remainder",
+        data: items.map((item) => Math.max(0, domain - item.value)),
+        backgroundColor: colors.track,
+        borderSkipped: false,
+        borderRadius: Number.MAX_VALUE,
+        barThickness: 12,
+        stack: "track",
+      },
+    ],
+  };
+
+  const options: ChartOptions<"bar"> = {
+    indexAxis: "y",
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: interactive ? undefined : false,
+    locale: isAr ? "ar" : "en-US",
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        rtl: isAr,
+        filter: (item) => item.datasetIndex === 0,
+        callbacks: {
+          label: (ctx) => `${ctx.parsed.x}`,
+        },
+      },
+    },
+    scales: {
+      x: {
+        stacked: true,
+        min: 0,
+        max: domain,
+        reverse: isAr,
+        display: false,
+        border: { display: false },
+        grid: { display: false },
+      },
+      y: {
+        stacked: true,
+        reverse: false,
+        border: { display: false },
+        grid: { display: false },
+        ticks: {
+          color: colors.foreground,
+          font: { size: 12, family: "inherit", weight: 500 },
+          crossAlign: isAr ? "far" : "near",
+        },
+      },
+    },
+  };
 
   return (
     <ChartShell title={heading} className={cn("gap-3.5", className)}>
-      <ul className="flex w-full flex-col gap-3.5" data-slot="chart-bar-list">
-        {items.map((item) => {
-          const label = isAr && item.labelAr != null ? item.labelAr : item.label;
-          const pct = Math.max(0, Math.min(100, (item.value / domain) * 100));
-          const tone = item.tone ?? "primary";
-          return (
-            <li key={item.key} className="flex w-full flex-col gap-1">
-              <span className="text-xs font-medium text-foreground">{label}</span>
-              <div
-                className="flex h-3 w-full overflow-hidden rounded-full bg-muted"
-                role="meter"
-                aria-valuemin={0}
-                aria-valuemax={domain}
-                aria-valuenow={item.value}
-                aria-label={typeof label === "string" ? label : item.key}
-              >
-                <div
-                  className={cn("h-full rounded-full", TONE_CLASS[tone])}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <div
+        ref={rootRef}
+        data-slot="chart-bar-canvas"
+        className="relative w-full"
+        style={{ height }}
+        dir={isAr ? "rtl" : "ltr"}
+      >
+        <Bar
+          data={chartData}
+          options={options}
+          aria-label={typeof heading === "string" ? heading : "Bar chart"}
+        />
+      </div>
     </ChartShell>
   );
 }

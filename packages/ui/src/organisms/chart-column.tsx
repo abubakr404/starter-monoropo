@@ -1,49 +1,42 @@
 "use client";
 
 import * as React from "react";
-import {
-  BarChart3D,
-  ChartContainer3D,
-  type BarChart3DProps,
-  type ChartConfig,
-  type ChartContainer3DProps,
-} from "chart3dcn";
+import { Bar } from "react-chartjs-2";
+import type { ChartData, ChartOptions } from "chart.js";
 import { cn } from "../lib/utils";
+import {
+  CHART_TOKEN_FALLBACKS,
+  baseChartOptions,
+  ensureChartJsRegistered,
+  resolveCssColor,
+  isArabicLocale,
+  type ChartSeriesMap,
+} from "../lib/chartjs";
 import { ChartShell, type ChartLegendItem } from "./chart-shell";
 
 export type ChartColumnDatum = Record<string, string | number>;
 
-export interface ChartColumnProps<T extends ChartColumnDatum = ChartColumnDatum>
-  extends Omit<BarChart3DProps<T>, "data" | "index"> {
+export interface ChartColumnProps<T extends ChartColumnDatum = ChartColumnDatum> {
   title?: React.ReactNode;
   titleAr?: React.ReactNode;
   locale?: "en" | "ar";
   data: T[];
+  /** Category field (x-axis labels). */
   index: keyof T & string;
-  config?: ChartConfig;
+  /** Series keys; defaults to keys of `config`. */
+  keys?: string[];
+  config?: ChartSeriesMap;
   className?: string;
   height?: number;
-  width?: number;
-  /** When false, hide the Figma-style legend above the plot (default true). */
   showLegend?: boolean;
-  /** Disable orbit/shortcuts for static QA captures. */
+  /** When false, disable Chart.js animations (QA screenshots). */
   interactive?: boolean;
-  containerProps?: Omit<
-    ChartContainer3DProps,
-    "config" | "children" | "width" | "height" | "legend"
-  >;
 }
 
-const DEFAULT_CONFIG = {
-  seriesA: {
-    label: "Series A",
-    color: "var(--chart-1)",
-  },
-  seriesB: {
-    label: "Series B",
-    color: "var(--chart-2)",
-  },
-} satisfies ChartConfig;
+const DEFAULT_CONFIG: ChartSeriesMap = {
+  seriesA: { label: "Series A", color: "var(--chart-1)" },
+  seriesB: { label: "Series B", color: "var(--chart-2)" },
+};
 
 /** Demo data aligned with Figma ChartColumn specimen (`40:152`). */
 export const chartColumnDemoData = [
@@ -56,9 +49,8 @@ export const chartColumnDemoData = [
 ] as const;
 
 /**
- * Figma ChartColumn (`40:152` / section `41:318`) — 3D column chart via chart3dcn
- * (`BarChart3D`), bound to starter chart tokens. Near-flat camera approximates
- * the Figma 2D specimen while keeping real 3D depth from the library.
+ * Figma ChartColumn (`40:152` / section `41:318`) — Chart.js vertical `bar`
+ * (grouped columns), token colors, RTL-aware axis via `scales.x.reverse`.
  */
 export function ChartColumn<T extends ChartColumnDatum = ChartColumnDatum>({
   title = "Series by period",
@@ -69,31 +61,93 @@ export function ChartColumn<T extends ChartColumnDatum = ChartColumnDatum>({
   config = DEFAULT_CONFIG,
   keys,
   className,
-  height = 180,
-  width = 288,
+  height = 160,
   showLegend = true,
   interactive = true,
-  containerProps,
-  ...barProps
 }: ChartColumnProps<T>) {
-  const isAr =
-    locale === "ar" ||
-    (typeof document !== "undefined" &&
-      document.documentElement.dir === "rtl");
+  ensureChartJsRegistered();
+  const isAr = isArabicLocale(locale);
   const heading = isAr ? titleAr : title;
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const seriesKeys = React.useMemo(
+    () => keys ?? Object.keys(config),
+    [keys, config],
+  );
 
-  const seriesKeys = keys ?? Object.keys(config);
-  const legend: ChartLegendItem[] = seriesKeys.map((key) => {
-    const entry = config[key];
-    return {
-      key,
-      label: entry?.label ?? key,
-      color: entry?.color ?? `var(--color-${key})`,
-    };
-  });
+  const [palette, setPalette] = React.useState<{
+    series: string[];
+    muted: string;
+    foreground: string;
+  }>(() => ({
+    series: seriesKeys.map(() => CHART_TOKEN_FALLBACKS.chart1),
+    muted: CHART_TOKEN_FALLBACKS.mutedForeground,
+    foreground: CHART_TOKEN_FALLBACKS.foreground,
+  }));
 
-  const format = barProps.format ?? {
-    x: (label: string) => label,
+  React.useLayoutEffect(() => {
+    const el = rootRef.current;
+    setPalette({
+      series: seriesKeys.map((key, i) =>
+        resolveCssColor(
+          config[key]?.color ?? `var(--chart-${(i % 5) + 1})`,
+          i === 0 ? CHART_TOKEN_FALLBACKS.chart1 : CHART_TOKEN_FALLBACKS.chart2,
+          el,
+        ),
+      ),
+      muted: resolveCssColor(
+        "var(--muted-foreground)",
+        CHART_TOKEN_FALLBACKS.mutedForeground,
+        el,
+      ),
+      foreground: resolveCssColor(
+        "var(--foreground)",
+        CHART_TOKEN_FALLBACKS.foreground,
+        el,
+      ),
+    });
+  }, [config, seriesKeys, locale]);
+
+  const legend: ChartLegendItem[] = seriesKeys.map((key, i) => ({
+    key,
+    label: config[key]?.label ?? key,
+    color: palette.series[i],
+  }));
+
+  const labels = data.map((row) => String(row[index] ?? ""));
+  const chartData: ChartData<"bar"> = {
+    labels,
+    datasets: seriesKeys.map((key, i) => ({
+      label: config[key]?.label ?? key,
+      data: data.map((row) => Number(row[key] ?? 0)),
+      backgroundColor: palette.series[i],
+      borderRadius: 4,
+      borderSkipped: false,
+      maxBarThickness: 28,
+      categoryPercentage: 0.7,
+      barPercentage: 0.85,
+    })),
+  };
+
+  const options: ChartOptions<"bar"> = {
+    ...baseChartOptions({
+      rtl: isAr,
+      muted: palette.muted,
+      foreground: palette.foreground,
+      animation: interactive,
+    }),
+    scales: {
+      ...baseChartOptions({
+        rtl: isAr,
+        muted: palette.muted,
+        foreground: palette.foreground,
+      }).scales,
+      y: {
+        beginAtZero: true,
+        border: { display: false },
+        grid: { display: false },
+        ticks: { display: false },
+      },
+    },
   };
 
   return (
@@ -102,28 +156,19 @@ export function ChartColumn<T extends ChartColumnDatum = ChartColumnDatum>({
       legend={showLegend ? legend : undefined}
       className={cn("gap-3", className)}
     >
-      <ChartContainer3D
-        config={config}
-        width={width}
-        height={height}
-        legend={false}
-        shortcuts={interactive}
-        gizmo={interactive ? "bottom-left" : false}
-        keymap={interactive ? undefined : false}
-        defaultView={{ yaw: Math.PI / 14, tilt: Math.PI / 10, zoom: 1.05 }}
-        animationDuration={interactive ? 600 : 0}
-        className="w-full [&_[data-slot=chart-3d]]:min-h-0"
-        aria-label={typeof heading === "string" ? heading : "Column chart"}
-        {...containerProps}
+      <div
+        ref={rootRef}
+        data-slot="chart-column-canvas"
+        className="relative w-full"
+        style={{ height }}
+        dir={isAr ? "rtl" : "ltr"}
       >
-        <BarChart3D
-          data={data}
-          index={index}
-          keys={seriesKeys}
-          format={format}
-          {...barProps}
+        <Bar
+          data={chartData}
+          options={options}
+          aria-label={typeof heading === "string" ? heading : "Column chart"}
         />
-      </ChartContainer3D>
+      </div>
     </ChartShell>
   );
 }

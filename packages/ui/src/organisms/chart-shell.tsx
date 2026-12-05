@@ -20,6 +20,7 @@ export interface ChartShellProps {
 
 /**
  * Figma Charts card chrome (`41:318`): title, optional series legend, plot slot.
+ * Hosts Chart.js canvases from ChartColumn / ChartBar / ChartLine.
  * Uses logical CSS so legend/title follow `dir` (RTL-safe).
  */
 export function ChartShell({

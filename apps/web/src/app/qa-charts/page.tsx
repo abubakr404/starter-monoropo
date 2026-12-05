@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Charts QA / demo surface for Figma section 41:318.
+ * Charts QA / demo surface for Figma section 41:318 (Chart.js).
  * Query: ?theme=light|dark&locale=en|ar
  */
 import * as React from "react";
@@ -83,11 +83,11 @@ export default function QaChartsPage() {
       className="min-h-svh bg-background text-foreground"
     >
       <header className="border-b border-border bg-card px-6 py-3 text-sm">
-        QA Charts · theme={theme} · locale={locale} · lib=chart3dcn
+        QA Charts · theme={theme} · locale={locale} · lib=chart.js
       </header>
 
       <div className="mx-auto grid max-w-[1100px] gap-8 p-6 md:grid-cols-2">
-        <Panel id="chart-column" title="ChartColumn (40:152) · BarChart3D">
+        <Panel id="chart-column" title="ChartColumn (40:152) · Chart.js bar">
           <div data-qa="chart-column-inner" className="inline-block">
             <ChartColumn
               locale={locale}
@@ -98,21 +98,25 @@ export default function QaChartsPage() {
           </div>
         </Panel>
 
-        <Panel id="chart-bar" title="ChartBar (40:187) · 2D fallback">
+        <Panel
+          id="chart-bar"
+          title="ChartBar (40:187) · Chart.js bar (indexAxis y)"
+        >
           <div data-qa="chart-bar-inner" className="inline-block">
             <ChartBar
               locale={locale}
               items={chartBarDemoItems}
               max={288}
+              interactive={false}
             />
           </div>
         </Panel>
 
-        <Panel id="chart-line" title="ChartLine (optional) · LineChart3D">
+        <Panel id="chart-line" title="ChartLine (optional) · Chart.js line">
           <div data-qa="chart-line-inner" className="inline-block">
             <ChartLine
               locale={locale}
-              data={[...chartLineDemoData]}
+              data={chartLineDemoData}
               interactive={false}
             />
           </div>

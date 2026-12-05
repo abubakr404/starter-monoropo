@@ -1,92 +1,156 @@
 "use client";
 
 import * as React from "react";
-import {
-  ChartContainer3D,
-  LineChart3D,
-  type ChartConfig,
-  type ChartContainer3DProps,
-  type LineChart3DProps,
-} from "chart3dcn";
+import { Line } from "react-chartjs-2";
+import type { ChartData, ChartOptions } from "chart.js";
 import { cn } from "../lib/utils";
+import {
+  CHART_TOKEN_FALLBACKS,
+  baseChartOptions,
+  ensureChartJsRegistered,
+  resolveCssColor,
+  isArabicLocale,
+  type ChartSeriesMap,
+} from "../lib/chartjs";
 import { ChartShell, type ChartLegendItem } from "./chart-shell";
 
-export type ChartLineDatum = Record<string, string | number>;
+export type ChartLinePoint = {
+  label: string;
+  seriesA: number;
+  seriesB: number;
+};
 
-export interface ChartLineProps<T extends ChartLineDatum = ChartLineDatum>
-  extends Omit<LineChart3DProps<T>, "data" | "x" | "y" | "z"> {
+export interface ChartLineProps {
   title?: React.ReactNode;
   titleAr?: React.ReactNode;
   locale?: "en" | "ar";
-  data: T[];
-  x?: keyof T & string;
-  y?: keyof T & string;
-  z?: keyof T & string;
-  config?: ChartConfig;
+  data: ChartLinePoint[];
+  config?: ChartSeriesMap;
   className?: string;
   height?: number;
-  width?: number;
   showLegend?: boolean;
   interactive?: boolean;
-  containerProps?: Omit<
-    ChartContainer3DProps,
-    "config" | "children" | "width" | "height" | "legend"
-  >;
 }
 
-const DEFAULT_CONFIG = {
+const DEFAULT_CONFIG: ChartSeriesMap = {
   seriesA: { label: "Series A", color: "var(--chart-1)" },
   seriesB: { label: "Series B", color: "var(--chart-2)" },
-} satisfies ChartConfig;
+};
 
-export const chartLineDemoData = [
-  { x: 0, y: 40, z: 0, series: "seriesA", id: "a0" },
-  { x: 1, y: 55, z: 0, series: "seriesA", id: "a1" },
-  { x: 2, y: 48, z: 0, series: "seriesA", id: "a2" },
-  { x: 3, y: 72, z: 0, series: "seriesA", id: "a3" },
-  { x: 4, y: 66, z: 0, series: "seriesA", id: "a4" },
-  { x: 5, y: 90, z: 0, series: "seriesA", id: "a5" },
-  { x: 0, y: 30, z: 1, series: "seriesB", id: "b0" },
-  { x: 1, y: 42, z: 1, series: "seriesB", id: "b1" },
-  { x: 2, y: 58, z: 1, series: "seriesB", id: "b2" },
-  { x: 3, y: 50, z: 1, series: "seriesB", id: "b3" },
-  { x: 4, y: 70, z: 1, series: "seriesB", id: "b4" },
-  { x: 5, y: 62, z: 1, series: "seriesB", id: "b5" },
-] as const;
+export const chartLineDemoData: ChartLinePoint[] = [
+  { label: "Jan", seriesA: 40, seriesB: 30 },
+  { label: "Feb", seriesA: 55, seriesB: 42 },
+  { label: "Mar", seriesA: 48, seriesB: 58 },
+  { label: "Apr", seriesA: 72, seriesB: 50 },
+  { label: "May", seriesA: 66, seriesB: 70 },
+  { label: "Jun", seriesA: 90, seriesB: 62 },
+];
 
 /**
- * Optional 3D line chart wrapper (Tour DS ChartLine) via chart3dcn `LineChart3D`.
+ * Optional Chart.js `line` wrapper (Tour DS ChartLine).
  * Not on Figma Charts section `41:318` (Column + Bar only).
  */
-export function ChartLine<T extends ChartLineDatum = ChartLineDatum>({
+export function ChartLine({
   title = "Trend",
   titleAr = "الاتجاه",
   locale,
   data,
   config = DEFAULT_CONFIG,
   className,
-  height = 180,
-  width = 288,
+  height = 160,
   showLegend = true,
   interactive = true,
-  containerProps,
-  x = "x" as keyof T & string,
-  y = "y" as keyof T & string,
-  z = "z" as keyof T & string,
-  series = "series" as keyof T & string,
-  id = "id" as keyof T & string,
-  ...lineProps
-}: ChartLineProps<T>) {
-  const isAr =
-    locale === "ar" ||
-    (typeof document !== "undefined" &&
-      document.documentElement.dir === "rtl");
+}: ChartLineProps) {
+  ensureChartJsRegistered();
+  const isAr = isArabicLocale(locale);
   const heading = isAr ? titleAr : title;
-  const legend: ChartLegendItem[] = Object.entries(config).map(([key, entry]) => ({
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const seriesKeys = ["seriesA", "seriesB"] as const;
+
+  const [palette, setPalette] = React.useState({
+    seriesA: CHART_TOKEN_FALLBACKS.chart1,
+    seriesB: CHART_TOKEN_FALLBACKS.chart2,
+    muted: CHART_TOKEN_FALLBACKS.mutedForeground,
+    foreground: CHART_TOKEN_FALLBACKS.foreground,
+  });
+
+  React.useLayoutEffect(() => {
+    const el = rootRef.current;
+    setPalette({
+      seriesA: resolveCssColor(
+        config.seriesA?.color ?? "var(--chart-1)",
+        CHART_TOKEN_FALLBACKS.chart1,
+        el,
+      ),
+      seriesB: resolveCssColor(
+        config.seriesB?.color ?? "var(--chart-2)",
+        CHART_TOKEN_FALLBACKS.chart2,
+        el,
+      ),
+      muted: resolveCssColor(
+        "var(--muted-foreground)",
+        CHART_TOKEN_FALLBACKS.mutedForeground,
+        el,
+      ),
+      foreground: resolveCssColor(
+        "var(--foreground)",
+        CHART_TOKEN_FALLBACKS.foreground,
+        el,
+      ),
+    });
+  }, [config, locale]);
+
+  const legend: ChartLegendItem[] = seriesKeys.map((key) => ({
     key,
-    label: entry.label ?? key,
-    color: entry.color ?? `var(--color-${key})`,
+    label: config[key]?.label ?? key,
+    color: key === "seriesA" ? palette.seriesA : palette.seriesB,
   }));
+
+  const chartData: ChartData<"line"> = {
+    labels: data.map((row) => row.label),
+    datasets: [
+      {
+        label: config.seriesA?.label ?? "Series A",
+        data: data.map((row) => row.seriesA),
+        borderColor: palette.seriesA,
+        backgroundColor: palette.seriesA,
+        tension: 0.35,
+        pointRadius: 3,
+        borderWidth: 2,
+      },
+      {
+        label: config.seriesB?.label ?? "Series B",
+        data: data.map((row) => row.seriesB),
+        borderColor: palette.seriesB,
+        backgroundColor: palette.seriesB,
+        tension: 0.35,
+        pointRadius: 3,
+        borderWidth: 2,
+      },
+    ],
+  };
+
+  const options: ChartOptions<"line"> = {
+    ...baseChartOptions({
+      rtl: isAr,
+      muted: palette.muted,
+      foreground: palette.foreground,
+      animation: interactive,
+    }),
+    scales: {
+      ...baseChartOptions({
+        rtl: isAr,
+        muted: palette.muted,
+        foreground: palette.foreground,
+      }).scales,
+      y: {
+        beginAtZero: true,
+        border: { display: false },
+        grid: { display: false },
+        ticks: { display: false },
+      },
+    },
+  };
 
   return (
     <ChartShell
@@ -94,28 +158,19 @@ export function ChartLine<T extends ChartLineDatum = ChartLineDatum>({
       legend={showLegend ? legend : undefined}
       className={cn(className)}
     >
-      <ChartContainer3D
-        config={config}
-        width={width}
-        height={height}
-        legend={false}
-        shortcuts={interactive}
-        gizmo={interactive ? "bottom-left" : false}
-        keymap={interactive ? undefined : false}
-        animationDuration={interactive ? 600 : 0}
-        aria-label={typeof heading === "string" ? heading : "Line chart"}
-        {...containerProps}
+      <div
+        ref={rootRef}
+        data-slot="chart-line-canvas"
+        className="relative w-full"
+        style={{ height }}
+        dir={isAr ? "rtl" : "ltr"}
       >
-        <LineChart3D
-          data={data}
-          x={x}
-          y={y}
-          z={z}
-          series={series}
-          id={id}
-          {...lineProps}
+        <Line
+          data={chartData}
+          options={options}
+          aria-label={typeof heading === "string" ? heading : "Line chart"}
         />
-      </ChartContainer3D>
+      </div>
     </ChartShell>
   );
 }

@@ -3,4 +3,3 @@
 
 /* apps/web/src/app → repo root is ../../../../ */
 @source "../../../../packages/ui/src/**/*.{ts,tsx}";
-@source "../../../../packages/ui/node_modules/chart3dcn/dist";
