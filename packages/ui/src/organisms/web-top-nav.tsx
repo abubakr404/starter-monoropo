@@ -46,7 +46,7 @@ export const DEFAULT_WEB_TOP_NAV_ITEMS: WebTopNavItem[] = [
     labelAr: "الأسعار",
     icon: Tag,
   },
-};
+];
 
 export interface WebTopNavProps extends React.HTMLAttributes<HTMLElement> {
   locale?: "en" | "ar";
