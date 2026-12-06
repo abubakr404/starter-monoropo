@@ -11,15 +11,24 @@ import {
   DEFAULT_APP_TABS,
   type AppTabBarItem,
 } from "../organisms/app-tab-bar";
+import {
+  DEFAULT_GLASS_NAV_TABS,
+  GlassFloatingNav,
+  type GlassFloatingNavItem,
+} from "../organisms/glass-floating-nav";
 
 export type AppShellTab = AppTabBarItem;
 
 const DEFAULT_TABS = DEFAULT_APP_TABS;
 
+export type AppShellNavVariant = "classic" | "glass";
+
 export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   direction?: UiDirection;
   locale?: "en" | "ar";
   tabs?: AppShellTab[];
+  /** Tabs for `navVariant="glass"` (defaults to glass Home/Orders/More). */
+  glassTabs?: GlassFloatingNavItem[];
   activeTab?: string;
   onTabChange?: (id: string) => void;
   appBarProps?: AppBarProps;
@@ -31,6 +40,9 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   maxWidth?: number;
   /** Hide bottom tab bar (e.g. nested gallery content). */
   hideTabs?: boolean;
+  /** Classic solid AppTabBar (default) or glass floating pill nav. */
+  navVariant?: AppShellNavVariant;
+  onGlassActionClick?: () => void;
   /**
    * Phone StatusBar **spacer** (safe-area band). Defaults to on when framed
    * (`maxWidth` set), off for full-bleed product shells (real OS chrome +
@@ -48,12 +60,15 @@ export function AppShell({
   direction = "ltr",
   locale,
   tabs = DEFAULT_TABS,
+  glassTabs = DEFAULT_GLASS_NAV_TABS,
   activeTab: activeTabProp,
   onTabChange,
   appBarProps,
   topBar,
   maxWidth,
   hideTabs = false,
+  navVariant = "classic",
+  onGlassActionClick,
   showStatusBar,
   statusBarTone = "light",
   className,
@@ -62,8 +77,9 @@ export function AppShell({
   ...props
 }: AppShellProps) {
   const resolvedLocale = locale ?? (direction === "rtl" ? "ar" : "en");
+  const navTabs = navVariant === "glass" ? glassTabs : tabs;
   const [active, setActive] = React.useState(
-    activeTabProp ?? tabs[0]?.id ?? "home",
+    activeTabProp ?? navTabs[0]?.id ?? "home",
   );
   React.useEffect(() => {
     if (activeTabProp) setActive(activeTabProp);
@@ -71,13 +87,15 @@ export function AppShell({
 
   const framed = typeof maxWidth === "number";
   const statusVisible = showStatusBar ?? framed;
+  const useGlass = navVariant === "glass" && !hideTabs;
 
   return (
     <DirectionProvider direction={direction}>
       <div
         data-shell="app"
+        data-nav-variant={navVariant}
         className={cn(
-          "flex h-dvh min-h-0 w-full flex-col bg-background text-foreground",
+          "relative flex h-dvh min-h-0 w-full flex-col bg-background text-foreground",
           !statusVisible && "pt-[env(safe-area-inset-top)]",
           framed && "mx-auto min-h-[640px] shadow-ui-md",
           className,
@@ -98,10 +116,15 @@ export function AppShell({
             {...appBarProps}
           />
         )}
-        <main className="min-h-0 flex-1 overflow-auto overscroll-contain px-4 py-3">
+        <main
+          className={cn(
+            "min-h-0 flex-1 overflow-auto overscroll-contain px-4 py-3",
+            useGlass && "pb-28",
+          )}
+        >
           {children}
         </main>
-        {!hideTabs ? (
+        {!hideTabs && navVariant === "classic" ? (
           <AppTabBar
             locale={resolvedLocale}
             tabs={tabs}
@@ -111,6 +134,22 @@ export function AppShell({
               onTabChange?.(id);
             }}
           />
+        ) : null}
+        {useGlass ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
+            <div className="pointer-events-auto">
+              <GlassFloatingNav
+                locale={resolvedLocale}
+                tabs={glassTabs}
+                activeTab={active}
+                onTabChange={(id) => {
+                  setActive(id);
+                  onTabChange?.(id);
+                }}
+                onActionClick={onGlassActionClick}
+              />
+            </div>
+          </div>
         ) : null}
       </div>
     </DirectionProvider>

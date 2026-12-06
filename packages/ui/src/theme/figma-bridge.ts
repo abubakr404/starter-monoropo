@@ -244,6 +244,8 @@ export const figmaComponentNodes = {
   AppBar: "52:90",
   StatusBar: "85:65",
   AppTabBar: "85:91",
+  /** Glassmorphism circular/pill floating nav — visual ref Mobile App `9275:16047`; Starter Layouts set. */
+  GlassFloatingNav: "274:466",
   WebTopNav: "85:127",
   DashboardHeader: "85:137",
   Shape: "53:308",

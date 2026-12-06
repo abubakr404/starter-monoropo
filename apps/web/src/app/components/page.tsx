@@ -35,6 +35,7 @@ import { EmptyState } from "@starter-monoropo/ui/molecules/empty-state";
 import { StatusBar } from "@starter-monoropo/ui/atoms/status-bar";
 import { AppBar } from "@starter-monoropo/ui/organisms/app-bar";
 import { AppTabBar } from "@starter-monoropo/ui/organisms/app-tab-bar";
+import { GlassFloatingNav } from "@starter-monoropo/ui/organisms/glass-floating-nav";
 import { WebTopNav } from "@starter-monoropo/ui/organisms/web-top-nav";
 import { DashboardHeader } from "@starter-monoropo/ui/organisms/dashboard-header";
 import {
@@ -683,7 +684,36 @@ function ShellsPanel({
           </div>
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
+          <p className="border-b border-border px-3 py-2 text-xs font-medium text-text-secondary">
+            {locale === "ar"
+              ? "AppTabBar / BottomNav — كلاسيكي صلب (85:91)"
+              : "AppTabBar / BottomNav — classic solid (85:91)"}
+          </p>
           <AppTabBar locale={locale} activeTab="home" />
+        </div>
+        <div className="overflow-hidden rounded-xl border border-border bg-gradient-to-br from-secondary-lighter via-background to-primary-100">
+          <p className="border-b border-border/60 px-3 py-2 text-xs font-medium text-text-secondary">
+            {locale === "ar"
+              ? "GlassFloatingNav — زجاجي عائم (مرجع 9275:16047)"
+              : "GlassFloatingNav — glass floating (ref 9275:16047)"}
+          </p>
+          <GlassFloatingNav locale={locale} activeTab="home" />
+        </div>
+        <div className="mx-auto max-w-[390px] overflow-hidden rounded-2xl border border-border">
+          <AppShell
+            maxWidth={390}
+            locale={locale}
+            direction={locale === "ar" ? "rtl" : "ltr"}
+            navVariant="glass"
+            appBarProps={{ title: "Home", titleAr: "الرئيسية", showBack: false }}
+            className="min-h-[420px] h-[420px] shadow-none"
+          >
+            <p className="text-sm text-text-secondary">
+              {locale === "ar"
+                ? "معاينة AppShell مع شريط تنقل زجاجي عائم."
+                : "Framed AppShell with glass floating nav."}
+            </p>
+          </AppShell>
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
           <WebTopNav

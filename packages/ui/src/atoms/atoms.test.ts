@@ -59,6 +59,7 @@ describe("app shell phone-first", () => {
   it("registers extracted shell atom figma nodes", () => {
     expect(figmaComponentNodes.StatusBar).toBe("85:65");
     expect(figmaComponentNodes.AppTabBar).toBe("85:91");
+    expect(figmaComponentNodes.GlassFloatingNav).toBe("274:466");
     expect(figmaComponentNodes.WebTopNav).toBe("85:127");
     expect(figmaComponentNodes.DashboardHeader).toBe("85:137");
   });
