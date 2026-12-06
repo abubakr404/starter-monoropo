@@ -40,7 +40,7 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   maxWidth?: number;
   /** Hide bottom tab bar (e.g. nested gallery content). */
   hideTabs?: boolean;
-  /** Classic solid AppTabBar (default) or glass floating pill nav. */
+  /** Glass floating pill nav (default) or classic solid AppTabBar. */
   navVariant?: AppShellNavVariant;
   onGlassActionClick?: () => void;
   /**
@@ -53,7 +53,9 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Figma AppShell `47:2`: optional StatusBar spacer + AppBar + content + AppTabBar.
+ * Figma AppShell `47:2`: optional StatusBar spacer + AppBar + content + bottom nav.
+ * Default bottom nav is glass (`GlassFloatingNav` / `274:466`); pass
+ * `navVariant="classic"` for solid `AppTabBar` (`85:91`).
  * Full-bleed by default (phone-first); pass `maxWidth` only for framed demos.
  */
 export function AppShell({
@@ -67,7 +69,7 @@ export function AppShell({
   topBar,
   maxWidth,
   hideTabs = false,
-  navVariant = "classic",
+  navVariant = "glass",
   onGlassActionClick,
   showStatusBar,
   statusBarTone = "light",

@@ -125,7 +125,8 @@ export function DashboardShell({
         onCtaClick: user ? onLogout : () => router.push("/login"),
       }}
       appShell={{
-        tabs: mobileTabs,
+        navVariant: "glass",
+        glassTabs: mobileTabs,
         activeTab: mobileTabs.some((t) => t.id === current)
           ? current
           : "dashboard",

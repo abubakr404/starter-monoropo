@@ -769,13 +769,14 @@ function ShellsPanel({
             maxWidth={390}
             locale={locale}
             direction={locale === "ar" ? "rtl" : "ltr"}
+            navVariant="classic"
             appBarProps={{ title: "Home", titleAr: "الرئيسية", showBack: false }}
             className="min-h-[420px] h-[420px] shadow-none"
           >
             <p className="text-sm text-text-secondary">
               {locale === "ar"
-                ? "معاينة AppShell مع مساحة StatusBar + AppTabBar."
-                : "Framed AppShell with StatusBar spacer + AppTabBar."}
+                ? "معاينة AppShell الكلاسيكي مع مساحة StatusBar + AppTabBar."
+                : "Framed classic AppShell with StatusBar spacer + AppTabBar."}
             </p>
           </AppShell>
         </div>
@@ -1507,7 +1508,8 @@ export default function ComponentsGalleryPage() {
       appShell={{
         locale,
         direction: locale === "ar" ? "rtl" : "ltr",
-        tabs: mobileTabs,
+        navVariant: "glass",
+        glassTabs: mobileTabs,
         activeTab: mobileTabs.some((t) => t.id === active) ? active : "tokens",
         onTabChange: (id) => setActive(id as CategoryId),
         appBarProps: {

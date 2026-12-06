@@ -152,7 +152,8 @@ export default function HomePage() {
   return (
     <ProductLayout
       appShell={{
-        tabs: [
+        navVariant: "glass",
+        glassTabs: [
           { id: "home", label: "Home", labelAr: "الرئيسية", icon: House },
           {
             id: "components",

@@ -232,15 +232,31 @@ export default function QaBatch23Page() {
           </div>
         </Panel>
 
-        <Panel id="app-shell" title="AppShell (47:2)">
+        <Panel id="app-shell" title="AppShell (47:2) · glass nav">
           <div
             className="overflow-hidden rounded-lg border border-border bg-background-neutral p-4"
             data-qa="app-shell-inner"
           >
-            <AppShell direction={direction} locale={locale}>
-              <p className="text-ui-sm text-text-secondary">
-                {locale === "ar" ? "محتوى التطبيق" : "App content area"}
-              </p>
+            <AppShell
+              direction={direction}
+              locale={locale}
+              navVariant="glass"
+              maxWidth={390}
+              className="mx-auto h-[420px] min-h-[420px] overflow-hidden rounded-2xl border border-border shadow-none"
+            >
+              <div
+                className="min-h-[240px] rounded-xl bg-cover bg-center p-3"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(160deg, hsl(var(--ui-primary-100) / 0.65), hsl(var(--ui-info-100) / 0.45)), url(https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60)",
+                }}
+              >
+                <p className="rounded-lg bg-background-paper/70 px-3 py-2 text-ui-sm text-text-secondary backdrop-blur-sm">
+                  {locale === "ar"
+                    ? "محتوى التطبيق خلف الشريط الزجاجي"
+                    : "App content behind glass nav"}
+                </p>
+              </div>
             </AppShell>
           </div>
         </Panel>
