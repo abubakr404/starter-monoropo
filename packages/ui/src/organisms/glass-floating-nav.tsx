@@ -19,19 +19,22 @@ export interface GlassFloatingNavItem {
   icon: PhosphorIcon;
 }
 
-/** Default glass pill tabs — matches Mobile App `9275:16047` structure. */
+/** Default glass pill tabs — structure from Mobile App `9275:16047`. */
 export const DEFAULT_GLASS_NAV_TABS: GlassFloatingNavItem[] = [
   { id: "home", label: "Home", labelAr: "الرئيسية", icon: SquaresFour },
   { id: "orders", label: "Orders", labelAr: "الطلبات", icon: Cards },
   { id: "more", label: "More", labelAr: "المزيد", icon: DotsThree },
 ];
 
-const GLASS_SURFACE =
-  "relative overflow-hidden rounded-full shadow-[0_8px_40px_rgba(0,0,0,0.12)] " +
-  "before:pointer-events-none before:absolute before:inset-0 before:rounded-full " +
-  "before:bg-[rgba(255,255,255,0.65)] before:backdrop-blur-[20px] " +
-  "after:pointer-events-none after:absolute after:inset-0 after:rounded-full " +
-  "after:bg-[#f7f7f7]/40 after:mix-blend-darken";
+/**
+ * Real glassmorphism: translucent Starter fill + backdrop-filter blur/saturate
+ * on the surface itself (see `.ui-glass-surface` in theme.css). Do not put blur
+ * on a clipped ::before — that kills the effect.
+ */
+const GLASS_SURFACE = cn(
+  "ui-glass-surface relative rounded-full",
+  /* no overflow-hidden — it breaks backdrop-filter sampling */
+);
 
 export interface GlassFloatingNavProps
   extends React.HTMLAttributes<HTMLElement> {
@@ -49,7 +52,8 @@ export interface GlassFloatingNavProps
 
 /**
  * Modern glassmorphism + circular/pill floating bottom nav.
- * Visual source: Mobile App `9275:16047` · Starter DS `GlassFloatingNav` `274:466`.
+ * Shape ref: Mobile App `9275:16047` · Starter DS `GlassFloatingNav` `274:466`.
+ * Colors: Starter theme tokens only (`--ui-glass-*`, primary/secondary).
  */
 export function GlassFloatingNav({
   locale,
@@ -71,8 +75,7 @@ export function GlassFloatingNav({
     <nav
       data-slot="glass-floating-nav"
       data-locale={isAr ? "ar" : "en"}
-      // Chrome stays LTR (action left) to match Figma 9275:16047 / 274:466;
-      // only the pill uses locale direction for tab order.
+      // Chrome stays LTR (action left) to match Figma shape; pill flips for AR.
       dir="ltr"
       aria-label={isAr ? "التنقل العائم" : "Floating navigation"}
       className={cn(
@@ -90,16 +93,11 @@ export function GlassFloatingNav({
           onClick={onActionClick}
           className={cn(
             GLASS_SURFACE,
-            "relative z-0 flex size-[54px] shrink-0 items-center justify-center",
-            "text-foreground transition-transform active:scale-[0.97]",
+            "flex size-[54px] shrink-0 items-center justify-center",
+            "text-primary-main transition-transform active:scale-[0.97]",
           )}
         >
-          <Icon
-            icon={actionIcon}
-            size={32}
-            weight="regular"
-            className="relative z-10"
-          />
+          <Icon icon={actionIcon} size={32} weight="regular" />
         </button>
       ) : null}
 
@@ -108,7 +106,7 @@ export function GlassFloatingNav({
         dir={isAr ? "rtl" : "ltr"}
         className={cn(
           GLASS_SURFACE,
-          "relative z-0 flex min-w-0 flex-1 items-center gap-0 px-0.5",
+          "flex min-w-0 flex-1 items-center gap-0 px-0.5 py-0.5",
         )}
       >
         {tabs.map((tab) => {
@@ -124,8 +122,8 @@ export function GlassFloatingNav({
                 "relative z-10 flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5",
                 "rounded-full px-2 py-1.5 text-[10px] leading-[1.2]",
                 selected
-                  ? "bg-secondary-lighter font-bold text-foreground"
-                  : "font-bold text-foreground/90 hover:bg-white/30",
+                  ? "bg-primary-lighter font-bold text-primary-main"
+                  : "font-semibold text-text-secondary hover:bg-background-paper/40 hover:text-foreground",
               )}
             >
               <Icon

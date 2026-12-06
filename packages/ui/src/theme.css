@@ -310,6 +310,14 @@
   --ui-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --ui-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
+  /* Glassmorphism (Starter tokens — no foreign brand hex) */
+  --ui-glass-bg: hsl(var(--ui-background-paper) / 0.55);
+  --ui-glass-border: hsl(var(--ui-common-white) / 0.5);
+  --ui-glass-highlight: hsl(var(--ui-common-white) / 0.35);
+  --ui-glass-blur: 20px;
+  --ui-glass-saturate: 160%;
+  --ui-glass-shadow: 0 8px 40px rgb(0 0 0 / 0.12);
+
   --ui-container: 72rem;
   --ui-sidebar: 16rem;
   --ui-header: 4rem;
@@ -320,6 +328,10 @@
   --ui-background: 228.6 84% 4.9%;
   --ui-background-paper: 222.2 47.4% 11.2%;
   --ui-background-neutral: 217.2 32.6% 17.5%;
+  --ui-glass-bg: hsl(var(--ui-background-paper) / 0.45);
+  --ui-glass-border: hsl(var(--ui-common-white) / 0.14);
+  --ui-glass-highlight: hsl(var(--ui-common-white) / 0.1);
+  --ui-glass-shadow: 0 8px 40px rgb(0 0 0 / 0.4);
   --ui-foreground: 210 40% 98%;
   --ui-text-secondary: 215 20.2% 65.1%;
   --ui-text-disabled: 215.3 19.3% 34.5%;
@@ -728,4 +740,33 @@
   --max-width-container: var(--ui-container);
   --width-sidebar: var(--ui-sidebar);
   --height-header: var(--ui-header);
+}
+
+/**
+ * Real glassmorphism surface — backdrop-filter on the element itself
+ * (not a ::before under overflow:hidden). Requires translucent fill.
+ */
+.ui-glass-surface {
+  background: var(--ui-glass-bg);
+  border: 1px solid var(--ui-glass-border);
+  box-shadow: var(--ui-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--ui-glass-blur))
+    saturate(var(--ui-glass-saturate));
+  backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .ui-glass-surface {
+    background: hsl(var(--ui-background-paper) / 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-glass-surface {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: hsl(var(--ui-background-paper) / 0.95);
+  }
 }

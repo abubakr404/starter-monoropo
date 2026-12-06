@@ -691,13 +691,25 @@ function ShellsPanel({
           </p>
           <AppTabBar locale={locale} activeTab="home" />
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-gradient-to-br from-secondary-lighter via-background to-primary-100">
-          <p className="border-b border-border/60 px-3 py-2 text-xs font-medium text-text-secondary">
+        <div className="overflow-hidden rounded-xl border border-border">
+          <p className="border-b border-border px-3 py-2 text-xs font-medium text-text-secondary">
             {locale === "ar"
-              ? "GlassFloatingNav — زجاجي عائم (مرجع 9275:16047)"
-              : "GlassFloatingNav — glass floating (ref 9275:16047)"}
+              ? "GlassFloatingNav — زجاج حقيقي (blur) فوق صورة"
+              : "GlassFloatingNav — real glass (blur) over photo"}
           </p>
-          <GlassFloatingNav locale={locale} activeTab="home" />
+          {/* Busy backdrop so backdrop-filter blur is visibly frosted */}
+          <div
+            className="relative bg-cover bg-center"
+            style={{
+              backgroundImage:
+                "linear-gradient(120deg, hsl(var(--ui-primary-200) / 0.55), hsl(var(--ui-secondary-200) / 0.45)), url(https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=60)",
+            }}
+          >
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,hsl(var(--ui-primary-100)/0.5),transparent_55%),radial-gradient(circle_at_80%_70%,hsl(var(--ui-secondary-100)/0.45),transparent_50%)]" />
+            <div className="relative pt-16">
+              <GlassFloatingNav locale={locale} activeTab="home" />
+            </div>
+          </div>
         </div>
         <div className="mx-auto max-w-[390px] overflow-hidden rounded-2xl border border-border">
           <AppShell
@@ -708,11 +720,19 @@ function ShellsPanel({
             appBarProps={{ title: "Home", titleAr: "الرئيسية", showBack: false }}
             className="min-h-[420px] h-[420px] shadow-none"
           >
-            <p className="text-sm text-text-secondary">
-              {locale === "ar"
-                ? "معاينة AppShell مع شريط تنقل زجاجي عائم."
-                : "Framed AppShell with glass floating nav."}
-            </p>
+            <div
+              className="min-h-[280px] rounded-xl bg-cover bg-center p-4"
+              style={{
+                backgroundImage:
+                  "linear-gradient(160deg, hsl(var(--ui-primary-100) / 0.7), hsl(var(--ui-info-100) / 0.5)), url(https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=60)",
+              }}
+            >
+              <p className="rounded-lg bg-background-paper/70 px-3 py-2 text-sm text-foreground backdrop-blur-sm">
+                {locale === "ar"
+                  ? "المحتوى خلف الشريط الزجاجي — يجب أن يظهر التمويه."
+                  : "Content behind the glass bar — blur should read clearly."}
+              </p>
+            </div>
           </AppShell>
         </div>
         <div className="overflow-hidden rounded-xl border border-border">
