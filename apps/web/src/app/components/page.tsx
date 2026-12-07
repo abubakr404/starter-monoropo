@@ -66,6 +66,7 @@ import {
   ChartSparkline,
   chartSparklineDemoValues,
 } from "@starter-monoropo/ui/organisms/chart-sparkline";
+import { ChartApexGapsSlot } from "@starter-monoropo/ui/organisms/chart-apex-variants";
 import { RatingsSummary } from "@starter-monoropo/ui/organisms/ratings-summary";
 import { ListingCard } from "@starter-monoropo/ui/organisms/listing-card";
 import { BookingCard } from "@starter-monoropo/ui/organisms/booking-card";
@@ -119,6 +120,7 @@ import {
   AdsSliderSlot,
   adsAnnouncementDemo,
 } from "@starter-monoropo/ui/organisms/ads-announcement";
+import { CarouselPatternsSlot } from "@starter-monoropo/ui/organisms/carousel-patterns";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -150,7 +152,8 @@ type CategoryId =
   | "settings"
   | "sheets"
   | "patterns"
-  | "ads";
+  | "ads"
+  | "carousel";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -178,6 +181,7 @@ const CATEGORIES: {
   { id: "sheets", label: "Bottom sheet", labelAr: "الورقة السفلية", icon: LayoutDashboard },
   { id: "patterns", label: "Patterns", labelAr: "الأنماط", icon: ImageIcon },
   { id: "ads", label: "Ads carousel", labelAr: "إعلانات", icon: LayoutDashboard },
+  { id: "carousel", label: "Embla carousel", labelAr: "كاروسيل Embla", icon: LayoutDashboard },
 ];
 
 function Panel({
@@ -1029,6 +1033,19 @@ function ChartsPanel({ locale }: { locale: "en" | "ar" }) {
             </div>
           </div>
         </div>
+        <div className="space-y-3">
+          <p className="text-sm font-semibold">
+            {locale === "ar"
+              ? "فجوات ApexCharts (مرجع الأنواع)"
+              : "ApexCharts gaps (type reference)"}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {locale === "ar"
+              ? "أنواع المرجع غير المغطاة نظيفاً بـ Chart.js — مغلفة بـ Apex + توكنات Starter."
+              : "Reference types Chart.js cannot cover cleanly — wrapped with Apex + Starter tokens."}
+          </p>
+          <ChartApexGapsSlot locale={locale} />
+        </div>
       </div>
     </Panel>
   );
@@ -1206,6 +1223,19 @@ function AdsCarouselGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function EmblaCarouselGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Embla carousel" titleAr="كاروسيل Embla" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "امتداد Carousel الحالي · Embla opts/plugins · بدون محرك ثانٍ"
+          : "Extends shared Carousel · Embla opts/plugins · no second engine"}
+      </p>
+      <CarouselPatternsSlot locale={locale} />
+    </Panel>
+  );
+}
+
 function P3UtilitiesPanel({ locale }: { locale: "en" | "ar" }) {
   const [notif, setNotif] = React.useState(true);
   return (
@@ -1370,6 +1400,8 @@ function CategoryContent({
       return <PatternsGalleryPanel locale={locale} />;
     case "ads":
       return <AdsCarouselGalleryPanel locale={locale} />;
+    case "carousel":
+      return <EmblaCarouselGalleryPanel locale={locale} />;
     default:
       return null;
   }

@@ -228,6 +228,8 @@ export const figmaComponentNodes = {
   TitlePair: "36:97",
   ListItem: "37:33",
   Carousel: "37:66",
+  /** Embla Carousel patterns board — Design System page section. */
+  CarouselPatterns: "293:337",
   Command: "37:73",
   MenuItem: "37:84",
   Snackbar: "37:95",
