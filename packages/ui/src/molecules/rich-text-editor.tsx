@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  ArrowClockwise,
+  ArrowCounterClockwise,
   Code,
   CodeBlock as CodeBlockIcon,
   Image as ImageIcon,
@@ -8,6 +10,7 @@ import {
   ListBullets,
   ListChecks,
   ListNumbers,
+  Minus,
   Quotes,
   Table as TableIcon,
   TextB,
@@ -202,6 +205,27 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
       </ToolbarBtn>
       <ToolbarBtn label="Insert table" onClick={insertTable}>
         <TableIcon className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <Separator orientation="vertical" className="mx-1 h-5" />
+      <ToolbarBtn
+        label="Undo"
+        disabled={!editor.can().undo()}
+        onClick={() => editor.chain().focus().undo().run()}
+      >
+        <ArrowCounterClockwise className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Redo"
+        disabled={!editor.can().redo()}
+        onClick={() => editor.chain().focus().redo().run()}
+      >
+        <ArrowClockwise className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Horizontal rule"
+        onClick={() => editor.chain().focus().setHorizontalRule().run()}
+      >
+        <Minus className="size-4" weight="bold" />
       </ToolbarBtn>
     </div>
   );
