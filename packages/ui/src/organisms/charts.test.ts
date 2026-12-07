@@ -4,6 +4,21 @@ import { chartColumnDemoData } from "./chart-column";
 import { chartPieDemoSlices } from "./chart-pie";
 import { chartDonutDemoSlices } from "./chart-donut";
 import { chartSparklineDemoValues } from "./chart-sparkline";
+import {
+  ChartArea,
+  ChartCandlestick,
+  ChartColumnGrouped,
+  ChartColumnNeg,
+  ChartColumnStacked,
+  ChartDonutProgress,
+  ChartHeatmap,
+  ChartMixed,
+  ChartRadar,
+  ChartRadialBar,
+  ChartScatter,
+  ChartSemiGauge,
+  ChartTreemap,
+} from "./chart-apex-variants";
 import { figmaComponentNodes } from "../theme/figma-bridge";
 import { themeTokenGroups } from "../theme/tokens";
 
@@ -65,5 +80,32 @@ describe("charts batch", () => {
       "chart-4",
       "chart-5",
     ]);
+  });
+
+  it("exports Apex gap wrappers for design reference types", () => {
+    const apexGaps = [
+      ChartArea,
+      ChartColumnGrouped,
+      ChartColumnStacked,
+      ChartColumnNeg,
+      ChartMixed,
+      ChartScatter,
+      ChartRadialBar,
+      ChartRadar,
+      ChartSemiGauge,
+      ChartDonutProgress,
+      ChartCandlestick,
+      ChartHeatmap,
+      ChartTreemap,
+    ];
+    expect(apexGaps.every((fn) => typeof fn === "function")).toBe(true);
+  });
+
+  it("registers Apex chart gap nodes on the Figma bridge", () => {
+    expect(figmaComponentNodes.ChartsApexGaps).toBeTruthy();
+    expect(figmaComponentNodes.ChartArea).toBeTruthy();
+    expect(figmaComponentNodes.ChartHeatmap).toBeTruthy();
+    expect(figmaComponentNodes.ChartTreemap).toBeTruthy();
+    expect(figmaComponentNodes.ChartRadialBar).toBeTruthy();
   });
 });
