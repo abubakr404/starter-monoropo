@@ -110,9 +110,12 @@ html.dark .ui-host-nav-active {
 .ui-prose-blockquote,
 .ui-prose :where(blockquote) {
   margin: 0.85rem 0;
-  border-inline-start: 3px solid hsl(var(--ui-success-border));
-  padding-inline-start: 0.9rem;
+  border-inline-start: 4px solid hsl(var(--ui-grey-300));
+  padding-inline-start: 1rem;
   color: hsl(var(--ui-text-secondary));
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05em;
+  line-height: 1.65;
 }
 .ui-prose-image,
 .ui-prose :where(img) {
@@ -167,8 +170,9 @@ html.dark .ui-host-nav-active {
   margin: 0.85rem 0;
   overflow-x: auto;
   border-radius: 0.75rem;
-  border: 1px solid hsl(var(--ui-border));
-  background: hsl(var(--ui-background-neutral));
+  border: 1px solid hsl(222 30% 18%);
+  background: hsl(222 35% 12%);
+  color: hsl(210 20% 92%);
   padding: 0.85rem 1rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.8125rem;
@@ -182,12 +186,20 @@ html.dark .ui-host-nav-active {
 }
 .ui-prose .ui-code-block {
   margin: 0.85rem 0;
+  border-color: hsl(222 30% 18%);
+  background: hsl(222 35% 12%);
+  color: hsl(210 20% 92%);
+}
+.ui-prose .ui-code-block > div:first-child {
+  border-color: hsl(222 30% 22%);
+  color: hsl(210 15% 70%);
 }
 .ui-prose .ui-code-block pre {
   margin: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
+  color: inherit;
 }
 .ui-prose p.is-editor-empty:first-child::before {
   color: hsl(var(--ui-text-disabled));
@@ -196,15 +208,27 @@ html.dark .ui-host-nav-active {
   height: 0;
   pointer-events: none;
 }
-/* Lowlight / highlight.js token colors (light) */
+/* Lowlight / highlight.js token colors on dark code surfaces */
 .ui-prose .hljs-comment,
-.ui-prose .hljs-quote { color: hsl(var(--ui-text-secondary)); }
+.ui-prose .hljs-quote { color: hsl(215 15% 58%); }
 .ui-prose .hljs-keyword,
 .ui-prose .hljs-selector-tag,
-.ui-prose .hljs-literal { color: hsl(var(--ui-info-main)); }
+.ui-prose .hljs-literal { color: hsl(330 70% 72%); }
 .ui-prose .hljs-string,
-.ui-prose .hljs-attr { color: hsl(var(--ui-success-main)); }
+.ui-prose .hljs-attr { color: hsl(35 85% 68%); }
 .ui-prose .hljs-number,
-.ui-prose .hljs-built_in { color: hsl(var(--ui-warning-dark)); }
+.ui-prose .hljs-built_in { color: hsl(200 80% 72%); }
 .ui-prose .hljs-title,
-.ui-prose .hljs-section { color: hsl(var(--ui-primary-main)); font-weight: 600; }
+.ui-prose .hljs-section { color: hsl(210 40% 92%); font-weight: 600; }
+.ui-code-block {
+  border-color: hsl(222 30% 18%);
+  background: hsl(222 35% 12%);
+  color: hsl(210 20% 92%);
+}
+.ui-code-block > div:first-child {
+  border-color: hsl(222 30% 22%);
+  color: hsl(210 15% 70%);
+}
+.ui-code-block pre {
+  color: inherit;
+}

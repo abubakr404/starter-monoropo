@@ -61,7 +61,7 @@ export function CodeBlock({
       data-slot="code-block"
       data-language={language}
       className={cn(
-        "ui-code-block group relative overflow-hidden rounded-lg border border-border bg-background-neutral",
+        "ui-code-block group relative overflow-hidden rounded-lg border border-[hsl(222_30%_18%)] bg-[hsl(222_35%_12%)] text-[hsl(210_20%_92%)]",
         className,
       )}
       {...props}
