@@ -1,0 +1,59 @@
+import { CodeBlockLowlight } from "@tiptap/extension-code-block-lowlight";
+import Image from "@tiptap/extension-image";
+import Placeholder from "@tiptap/extension-placeholder";
+import { TableKit } from "@tiptap/extension-table";
+import TaskItem from "@tiptap/extension-task-item";
+import TaskList from "@tiptap/extension-task-list";
+import StarterKit from "@tiptap/starter-kit";
+import { common, createLowlight } from "lowlight";
+import type { Extensions } from "@tiptap/core";
+
+const lowlight = createLowlight(common);
+
+export type RichTextExtensionOptions = {
+  placeholder?: string;
+};
+
+/** TipTap extensions shared by RichTextEditor (and any consumer needing the same schema). */
+export function createRichTextExtensions(
+  options: RichTextExtensionOptions = {},
+): Extensions {
+  return [
+    StarterKit.configure({
+      codeBlock: false,
+      link: {
+        openOnClick: false,
+        autolink: true,
+        HTMLAttributes: {
+          class: "ui-prose-link",
+        },
+      },
+    }),
+    CodeBlockLowlight.configure({
+      lowlight,
+      defaultLanguage: "typescript",
+      HTMLAttributes: {
+        class: "ui-prose-codeblock",
+      },
+    }),
+    TaskList.configure({
+      HTMLAttributes: { class: "ui-prose-task-list" },
+    }),
+    TaskItem.configure({
+      nested: true,
+      HTMLAttributes: { class: "ui-prose-task-item" },
+    }),
+    TableKit.configure({
+      table: {
+        resizable: false,
+        HTMLAttributes: { class: "ui-prose-table" },
+      },
+    }),
+    Image.configure({
+      HTMLAttributes: { class: "ui-prose-image" },
+    }),
+    Placeholder.configure({
+      placeholder: options.placeholder ?? "Start writing…",
+    }),
+  ];
+}

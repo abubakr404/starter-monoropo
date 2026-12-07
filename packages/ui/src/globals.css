@@ -48,3 +48,163 @@ html.dark .ui-host-nav-active {
 .ui-host-nav-active-icon {
   color: inherit;
 }
+
+/* Shared article prose — TipTap, ProseHtml, MarkdownContent */
+.ui-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: hsl(var(--ui-foreground));
+}
+.ui-prose :where(h1) {
+  margin: 0 0 0.75rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.ui-prose :where(h2) {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ui-prose :where(h3) {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.ui-prose :where(p) {
+  margin: 0.65rem 0;
+}
+.ui-prose :where(ul):not(.ui-prose-task-list) {
+  margin: 0.65rem 0;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+.ui-prose :where(ol) {
+  margin: 0.65rem 0;
+  padding-inline-start: 1.25rem;
+  list-style: decimal;
+}
+.ui-prose :where(li) {
+  margin: 0.2rem 0;
+}
+.ui-prose-link,
+.ui-prose a {
+  color: hsl(var(--ui-success-main));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ui-prose-link:hover,
+.ui-prose a:hover {
+  color: hsl(var(--ui-success-dark));
+}
+.ui-prose-inline-code,
+.ui-prose :where(code):not(pre code) {
+  border-radius: 0.25rem;
+  background: hsl(var(--ui-background-neutral));
+  padding: 0.1rem 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+.ui-prose-blockquote,
+.ui-prose :where(blockquote) {
+  margin: 0.85rem 0;
+  border-inline-start: 3px solid hsl(var(--ui-success-border));
+  padding-inline-start: 0.9rem;
+  color: hsl(var(--ui-text-secondary));
+}
+.ui-prose-image,
+.ui-prose :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.85rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--ui-border));
+}
+.ui-prose-table-wrap {
+  margin: 0.85rem 0;
+  overflow-x: auto;
+}
+.ui-prose-table,
+.ui-prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.ui-prose :where(th),
+.ui-prose :where(td) {
+  border: 1px solid hsl(var(--ui-border));
+  padding: 0.45rem 0.65rem;
+  text-align: start;
+}
+.ui-prose :where(th) {
+  background: hsl(var(--ui-background-neutral));
+  font-weight: 600;
+}
+.ui-prose-task-list,
+.ui-prose ul[data-type="taskList"] {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0.65rem 0;
+}
+.ui-prose-task-item,
+.ui-prose li[data-type="taskItem"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.ui-prose-task-item > label,
+.ui-prose li[data-type="taskItem"] > label {
+  margin-top: 0.35rem;
+}
+.ui-prose-task-item > div,
+.ui-prose li[data-type="taskItem"] > div {
+  flex: 1;
+}
+.ui-prose :where(pre) {
+  margin: 0.85rem 0;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--ui-border));
+  background: hsl(var(--ui-background-neutral));
+  padding: 0.85rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.ui-prose :where(pre) code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.ui-prose .ui-code-block {
+  margin: 0.85rem 0;
+}
+.ui-prose .ui-code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ui-prose p.is-editor-empty:first-child::before {
+  color: hsl(var(--ui-text-disabled));
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
+}
+/* Lowlight / highlight.js token colors (light) */
+.ui-prose .hljs-comment,
+.ui-prose .hljs-quote { color: hsl(var(--ui-text-secondary)); }
+.ui-prose .hljs-keyword,
+.ui-prose .hljs-selector-tag,
+.ui-prose .hljs-literal { color: hsl(var(--ui-info-main)); }
+.ui-prose .hljs-string,
+.ui-prose .hljs-attr { color: hsl(var(--ui-success-main)); }
+.ui-prose .hljs-number,
+.ui-prose .hljs-built_in { color: hsl(var(--ui-warning-dark)); }
+.ui-prose .hljs-title,
+.ui-prose .hljs-section { color: hsl(var(--ui-primary-main)); font-weight: 600; }

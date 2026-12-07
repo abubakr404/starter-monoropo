@@ -295,6 +295,14 @@ export const figmaComponentNodes = {
   ChartCandlestick: "294:535",
   ChartHeatmap: "294:576",
   ChartTreemap: "294:586",
+  /** TipTap + Markdown prose board — Design System Catalog. */
+  RichTextPatterns: "298:343",
+  RichTextWorkspace: "298:346",
+  RichTextEditor: "298:349",
+  ProseHtml: "298:391",
+  MarkdownContent: "298:397",
+  CodeBlock: "298:403",
+  Prose: "298:390",
   CountryFlags: "130:2",
   /** Tour Design System — AuthPattern set (Tone × Locale). */
   AuthPattern: "340:8666",

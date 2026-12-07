@@ -1,0 +1,115 @@
+"use client";
+
+import * as React from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { PROSE_CLASS } from "../lib/prose";
+import { cn } from "../lib/utils";
+import { CodeBlock } from "./code-block";
+
+export type MarkdownContentProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "children"
+> & {
+  /** Markdown source (GFM). */
+  children: string;
+  /** Extra react-markdown components override. */
+  components?: Components;
+};
+
+function extractText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractText).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return extractText(node.props.children);
+  }
+  return "";
+}
+
+const defaultComponents: Components = {
+  a: ({ href, children, ...props }) => (
+    <a href={href} className="ui-prose-link" {...props}>
+      {children}
+    </a>
+  ),
+  img: ({ src, alt, ...props }) => (
+    <img src={src} alt={alt ?? ""} className="ui-prose-image" {...props} />
+  ),
+  table: ({ children, ...props }) => (
+    <div className="ui-prose-table-wrap">
+      <table className="ui-prose-table" {...props}>
+        {children}
+      </table>
+    </div>
+  ),
+  code: ({ className, children, ...props }) => {
+    const match = /language-(\w+)/.exec(className ?? "");
+    const isBlock = Boolean(match) || String(children).includes("\n");
+    if (!isBlock) {
+      return (
+        <code className={cn("ui-prose-inline-code", className)} {...props}>
+          {children}
+        </code>
+      );
+    }
+    const language = match?.[1] ?? "text";
+    const code = extractText(children).replace(/\n$/, "");
+    return <CodeBlock code={code} language={language} />;
+  },
+  pre: ({ children }) => <>{children}</>,
+  blockquote: ({ children, ...props }) => (
+    <blockquote className="ui-prose-blockquote" {...props}>
+      {children}
+    </blockquote>
+  ),
+  ul: ({ children, className, ...props }) => {
+    const isTask =
+      typeof className === "string" && className.includes("contains-task-list");
+    return (
+      <ul
+        className={cn(isTask && "ui-prose-task-list", className)}
+        {...props}
+      >
+        {children}
+      </ul>
+    );
+  },
+  li: ({ children, className, ...props }) => {
+    const isTask =
+      typeof className === "string" && className.includes("task-list-item");
+    return (
+      <li
+        className={cn(isTask && "ui-prose-task-item", className)}
+        {...props}
+      >
+        {children}
+      </li>
+    );
+  },
+};
+
+/** Markdown / GFM renderer with shared prose styles (+ CodeBlock for fences). */
+export function MarkdownContent({
+  children,
+  className,
+  components,
+  ...props
+}: MarkdownContentProps) {
+  return (
+    <div
+      data-slot="markdown-content"
+      className={cn(PROSE_CLASS, className)}
+      {...props}
+    >
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{ ...defaultComponents, ...components }}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+/** Alias matching inventory naming. */
+export const Markdown = MarkdownContent;

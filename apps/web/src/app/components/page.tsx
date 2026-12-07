@@ -121,6 +121,7 @@ import {
   adsAnnouncementDemo,
 } from "@starter-monoropo/ui/organisms/ads-announcement";
 import { CarouselPatternsSlot } from "@starter-monoropo/ui/organisms/carousel-patterns";
+import { RichTextPatternsSlot } from "@starter-monoropo/ui/organisms/rich-text-patterns";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
 import { AuthDialog } from "@starter-monoropo/ui/templates/auth-dialog";
@@ -153,7 +154,8 @@ type CategoryId =
   | "sheets"
   | "patterns"
   | "ads"
-  | "carousel";
+  | "carousel"
+  | "richText";
 
 type DateRange = { from: Date | undefined; to?: Date };
 
@@ -182,6 +184,7 @@ const CATEGORIES: {
   { id: "patterns", label: "Patterns", labelAr: "الأنماط", icon: ImageIcon },
   { id: "ads", label: "Ads carousel", labelAr: "إعلانات", icon: LayoutDashboard },
   { id: "carousel", label: "Embla carousel", labelAr: "كاروسيل Embla", icon: LayoutDashboard },
+  { id: "richText", label: "Rich text", labelAr: "نص غني", icon: LayoutDashboard },
 ];
 
 function Panel({
@@ -1236,6 +1239,19 @@ function EmblaCarouselGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function RichTextGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Rich text" titleAr="نص غني" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "TipTap للكتابة · react-markdown للعرض · نثر موحّد + CodeBlock"
+          : "TipTap for authoring · react-markdown for display · shared prose + CodeBlock"}
+      </p>
+      <RichTextPatternsSlot locale={locale} />
+    </Panel>
+  );
+}
+
 function P3UtilitiesPanel({ locale }: { locale: "en" | "ar" }) {
   const [notif, setNotif] = React.useState(true);
   return (
@@ -1402,6 +1418,8 @@ function CategoryContent({
       return <AdsCarouselGalleryPanel locale={locale} />;
     case "carousel":
       return <EmblaCarouselGalleryPanel locale={locale} />;
+    case "richText":
+      return <RichTextGalleryPanel locale={locale} />;
     default:
       return null;
   }
