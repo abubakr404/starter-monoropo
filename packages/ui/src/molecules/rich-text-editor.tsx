@@ -3,9 +3,14 @@
 import {
   ArrowClockwise,
   ArrowCounterClockwise,
+  ArrowElbowDownLeft,
   Code,
   CodeBlock as CodeBlockIcon,
+  CornersIn,
+  CornersOut,
+  Eraser,
   Image as ImageIcon,
+  LinkBreak,
   LinkSimple as LinkIcon,
   ListBullets,
   ListChecks,
@@ -13,13 +18,19 @@ import {
   Minus,
   Quotes,
   Table as TableIcon,
+  TextAlignCenter,
+  TextAlignJustify,
+  TextAlignLeft,
+  TextAlignRight,
   TextB,
   TextH,
   TextItalic,
   TextStrikethrough,
+  TextUnderline,
 } from "@phosphor-icons/react";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { Toggle } from "../atoms/toggle";
 import { Separator } from "../atoms/separator";
 import { PROSE_EDITOR_CLASS } from "../lib/prose";
@@ -71,7 +82,22 @@ function ToolbarBtn({
   );
 }
 
-function RichTextToolbar({ editor }: { editor: Editor }) {
+function headingLabel(editor: Editor): string {
+  for (const level of [1, 2, 3, 4, 5, 6] as const) {
+    if (editor.isActive("heading", { level })) return `Heading ${level}`;
+  }
+  return "Paragraph";
+}
+
+function RichTextToolbar({
+  editor,
+  fullScreen,
+  onToggleFullScreen,
+}: {
+  editor: Editor;
+  fullScreen: boolean;
+  onToggleFullScreen: () => void;
+}) {
   const setLink = React.useCallback(() => {
     const prev = editor.getAttributes("link").href as string | undefined;
     const next = window.prompt("URL", prev ?? "https://");
@@ -102,6 +128,19 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
       .run();
   }, [editor]);
 
+  const onHeadingChange = React.useCallback(
+    (event: React.ChangeEvent<HTMLSelectElement>) => {
+      const value = event.target.value;
+      if (value === "paragraph") {
+        editor.chain().focus().setParagraph().run();
+        return;
+      }
+      const level = Number(value) as 1 | 2 | 3 | 4 | 5 | 6;
+      editor.chain().focus().toggleHeading({ level }).run();
+    },
+    [editor],
+  );
+
   return (
     <div
       data-slot="rich-text-toolbar"
@@ -109,6 +148,32 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
       role="toolbar"
       aria-label="Formatting"
     >
+      <label className="sr-only" htmlFor="rich-text-heading">
+        Heading
+      </label>
+      <select
+        id="rich-text-heading"
+        aria-label="Heading"
+        className="mr-1 h-8 max-w-[7.5rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground"
+        value={String(
+          ([1, 2, 3, 4, 5, 6] as const).find((level) =>
+            editor.isActive("heading", { level }),
+          ) ?? "paragraph",
+        )}
+        onChange={onHeadingChange}
+      >
+        <option value="paragraph">Paragraph</option>
+        <option value="1">Heading 1</option>
+        <option value="2">Heading 2</option>
+        <option value="3">Heading 3</option>
+        <option value="4">Heading 4</option>
+        <option value="5">Heading 5</option>
+        <option value="6">Heading 6</option>
+      </select>
+      <span className="sr-only" aria-live="polite">
+        {headingLabel(editor)}
+      </span>
+
       <ToolbarBtn
         label="Bold"
         pressed={editor.isActive("bold")}
@@ -122,6 +187,13 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
         onClick={() => editor.chain().focus().toggleItalic().run()}
       >
         <TextItalic className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Underline"
+        pressed={editor.isActive("underline")}
+        onClick={() => editor.chain().focus().toggleUnderline().run()}
+      >
+        <TextUnderline className="size-4" weight="bold" />
       </ToolbarBtn>
       <ToolbarBtn
         label="Strike"
@@ -184,6 +256,35 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
       </ToolbarBtn>
       <Separator orientation="vertical" className="mx-1 h-5" />
       <ToolbarBtn
+        label="Align left"
+        pressed={editor.isActive({ textAlign: "left" })}
+        onClick={() => editor.chain().focus().setTextAlign("left").run()}
+      >
+        <TextAlignLeft className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Align center"
+        pressed={editor.isActive({ textAlign: "center" })}
+        onClick={() => editor.chain().focus().setTextAlign("center").run()}
+      >
+        <TextAlignCenter className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Align right"
+        pressed={editor.isActive({ textAlign: "right" })}
+        onClick={() => editor.chain().focus().setTextAlign("right").run()}
+      >
+        <TextAlignRight className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Align justify"
+        pressed={editor.isActive({ textAlign: "justify" })}
+        onClick={() => editor.chain().focus().setTextAlign("justify").run()}
+      >
+        <TextAlignJustify className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <Separator orientation="vertical" className="mx-1 h-5" />
+      <ToolbarBtn
         label="Blockquote"
         pressed={editor.isActive("blockquote")}
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
@@ -197,14 +298,43 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
       >
         <CodeBlockIcon className="size-4" weight="bold" />
       </ToolbarBtn>
+      <ToolbarBtn
+        label="Horizontal rule"
+        onClick={() => editor.chain().focus().setHorizontalRule().run()}
+      >
+        <Minus className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <Separator orientation="vertical" className="mx-1 h-5" />
       <ToolbarBtn label="Link" pressed={editor.isActive("link")} onClick={setLink}>
         <LinkIcon className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Unset link"
+        disabled={!editor.isActive("link")}
+        onClick={() => editor.chain().focus().unsetLink().run()}
+      >
+        <LinkBreak className="size-4" weight="bold" />
       </ToolbarBtn>
       <ToolbarBtn label="Image" onClick={addImage}>
         <ImageIcon className="size-4" weight="bold" />
       </ToolbarBtn>
       <ToolbarBtn label="Insert table" onClick={insertTable}>
         <TableIcon className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <Separator orientation="vertical" className="mx-1 h-5" />
+      <ToolbarBtn
+        label="Hard break"
+        onClick={() => editor.chain().focus().setHardBreak().run()}
+      >
+        <ArrowElbowDownLeft className="size-4" weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        label="Clear formatting"
+        onClick={() =>
+          editor.chain().focus().clearNodes().unsetAllMarks().run()
+        }
+      >
+        <Eraser className="size-4" weight="bold" />
       </ToolbarBtn>
       <Separator orientation="vertical" className="mx-1 h-5" />
       <ToolbarBtn
@@ -222,10 +352,15 @@ function RichTextToolbar({ editor }: { editor: Editor }) {
         <ArrowClockwise className="size-4" weight="bold" />
       </ToolbarBtn>
       <ToolbarBtn
-        label="Horizontal rule"
-        onClick={() => editor.chain().focus().setHorizontalRule().run()}
+        label={fullScreen ? "Exit fullscreen" : "Fullscreen"}
+        pressed={fullScreen}
+        onClick={onToggleFullScreen}
       >
-        <Minus className="size-4" weight="bold" />
+        {fullScreen ? (
+          <CornersIn className="size-4" weight="bold" />
+        ) : (
+          <CornersOut className="size-4" weight="bold" />
+        )}
       </ToolbarBtn>
     </div>
   );
@@ -249,6 +384,21 @@ export function RichTextEditor({
 }: RichTextEditorProps) {
   const onChangeRef = React.useRef(onChange);
   onChangeRef.current = onChange;
+  const [fullScreen, setFullScreen] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  React.useEffect(() => {
+    if (!fullScreen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [fullScreen]);
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -279,23 +429,49 @@ export function RichTextEditor({
     editor.setEditable(editable);
   }, [editor, editable]);
 
-  return (
+  const shell = (
     <div
       data-slot="rich-text-editor"
       data-figma-node="rich-text-editor"
+      data-fullscreen={fullScreen ? "true" : undefined}
       className={cn(
         "overflow-hidden rounded-xl border border-border bg-background-paper",
+        fullScreen &&
+          "fixed inset-4 z-[80] flex max-h-none flex-col shadow-2xl",
         className,
       )}
     >
       {!hideToolbar && editor ? (
         <div className={toolbarClassName}>
-          <RichTextToolbar editor={editor} />
+          <RichTextToolbar
+            editor={editor}
+            fullScreen={fullScreen}
+            onToggleFullScreen={() => setFullScreen((prev) => !prev)}
+          />
         </div>
       ) : null}
-      <EditorContent editor={editor} />
+      <div className={cn(fullScreen && "min-h-0 flex-1 overflow-auto")}>
+        <EditorContent editor={editor} />
+      </div>
     </div>
   );
+
+  if (fullScreen && mounted) {
+    return createPortal(
+      <>
+        <button
+          type="button"
+          aria-label="Exit fullscreen backdrop"
+          className="fixed inset-0 z-[70] bg-black/40"
+          onClick={() => setFullScreen(false)}
+        />
+        {shell}
+      </>,
+      document.body,
+    );
+  }
+
+  return shell;
 }
 
 export type { Editor as RichTextEditorInstance };

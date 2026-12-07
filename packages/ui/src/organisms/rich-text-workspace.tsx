@@ -3,7 +3,7 @@
 import type { Editor } from "@tiptap/react";
 import * as React from "react";
 import { RichTextEditor } from "../molecules/rich-text-editor";
-import { ProseHtml } from "../molecules/prose";
+import { MarkdownContent } from "../molecules/markdown";
 import { cn } from "../lib/utils";
 
 export type RichTextWorkspaceProps = {
@@ -20,8 +20,7 @@ export type RichTextWorkspaceProps = {
 };
 
 /**
- * Split pane: TipTap editor | live HTML preview (shared prose styles).
- * Matches the reference editor + Preview layout.
+ * Split pane: TipTap editor | live Markdown preview (HTML→MD like Minimal).
  */
 export function RichTextWorkspace({
   defaultValue,
@@ -73,8 +72,8 @@ export function RichTextWorkspace({
       </div>
       <div className="flex min-w-0 flex-col gap-2">
         <p className="text-xs font-medium text-text-secondary">{prevLabel}</p>
-        <div className="min-h-[28rem] overflow-auto rounded-xl border border-border bg-background-paper px-4 py-3">
-          <ProseHtml html={html || "<p></p>"} />
+        <div className="min-h-[28rem] overflow-auto rounded-xl border border-border bg-background-neutral px-4 py-3">
+          <MarkdownContent>{html || ""}</MarkdownContent>
         </div>
       </div>
     </div>

@@ -1,4 +1,9 @@
 import { describe, expect, it } from "vitest";
+import {
+  htmlToMarkdown,
+  isMarkdownContent,
+  toMarkdownSource,
+} from "../lib/html-to-markdown";
 import { PROSE_CLASS, PROSE_EDITOR_CLASS } from "../lib/prose";
 import { createRichTextExtensions } from "../lib/rich-text-extensions";
 import {
@@ -13,12 +18,14 @@ describe("Rich text surface", () => {
     expect(PROSE_EDITOR_CLASS).toContain("ui-prose");
   });
 
-  it("builds TipTap extensions including code block, tasks, table, image", () => {
+  it("builds TipTap extensions including underline, align, code, tasks, table, image", () => {
     const extensions = createRichTextExtensions({ placeholder: "Write…" });
     const names = extensions.map((ext: { name: string }) => ext.name);
     expect(names).toEqual(
       expect.arrayContaining([
         "starterKit",
+        "underline",
+        "textAlign",
         "codeBlock",
         "taskList",
         "taskItem",
@@ -27,6 +34,14 @@ describe("Rich text surface", () => {
         "placeholder",
       ]),
     );
+  });
+
+  it("converts TipTap HTML to Markdown like Minimal", () => {
+    expect(isMarkdownContent("# Hello")).toBe(true);
+    expect(isMarkdownContent("<h1>Hello</h1>")).toBe(false);
+    expect(htmlToMarkdown("<h1>Hello</h1><p>World</p>")).toContain("# Hello");
+    expect(toMarkdownSource("<p><strong>Bold</strong></p>")).toContain("**Bold**");
+    expect(toMarkdownSource("## Already MD")).toBe("## Already MD");
   });
 
   it("ships demo HTML and Markdown samples", () => {

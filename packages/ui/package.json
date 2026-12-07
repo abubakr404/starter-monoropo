@@ -72,6 +72,8 @@
     "@tiptap/extension-table-row": "^3.35.2",
     "@tiptap/extension-task-item": "^3.35.2",
     "@tiptap/extension-task-list": "^3.35.2",
+    "@tiptap/extension-text-align": "3.35.2",
+    "@tiptap/extension-underline": "3.35.2",
     "@tiptap/pm": "^3.35.2",
     "@tiptap/react": "^3.35.2",
     "@tiptap/starter-kit": "^3.35.2",
@@ -91,13 +93,15 @@
     "react-day-picker": "9.4.3",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "tailwind-merge": "^3.3.0"
+    "tailwind-merge": "^3.3.0",
+    "turndown": "^7.2.5"
   },
   "devDependencies": {
     "@starter-monoropo/eslint-config": "workspace:*",
     "@starter-monoropo/typescript-config": "workspace:*",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.6",
+    "@types/turndown": "^5.0.6",
     "eslint": "^9.28.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

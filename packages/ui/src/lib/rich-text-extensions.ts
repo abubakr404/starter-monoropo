@@ -4,6 +4,8 @@ import Placeholder from "@tiptap/extension-placeholder";
 import { TableKit } from "@tiptap/extension-table";
 import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
+import TextAlign from "@tiptap/extension-text-align";
+import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
 import { common, createLowlight } from "lowlight";
 import type { Extensions } from "@tiptap/core";
@@ -28,6 +30,10 @@ export function createRichTextExtensions(
           class: "ui-prose-link",
         },
       },
+    }),
+    Underline,
+    TextAlign.configure({
+      types: ["heading", "paragraph"],
     }),
     CodeBlockLowlight.configure({
       lowlight,

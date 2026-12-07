@@ -3,6 +3,7 @@
 import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { toMarkdownSource } from "../lib/html-to-markdown";
 import { PROSE_CLASS } from "../lib/prose";
 import { cn } from "../lib/utils";
 import { CodeBlock } from "./code-block";
@@ -11,7 +12,10 @@ export type MarkdownContentProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > & {
-  /** Markdown source (GFM). */
+  /**
+   * Markdown source (GFM), or HTML (e.g. TipTap output).
+   * HTML is converted via Turndown — same path as Minimal `Markdown`.
+   */
   children: string;
   /** Extra react-markdown components override. */
   components?: Components;
@@ -26,12 +30,26 @@ function extractText(node: React.ReactNode): string {
   return "";
 }
 
+function isExternalHref(href: string): boolean {
+  return /^(https?:|mailto:|tel:)/i.test(href) || href.startsWith("//");
+}
+
 const defaultComponents: Components = {
-  a: ({ href, children, ...props }) => (
-    <a href={href} className="ui-prose-link" {...props}>
-      {children}
-    </a>
-  ),
+  a: ({ href, children, ...props }) => {
+    const external = href ? isExternalHref(href) : false;
+    return (
+      <a
+        href={href}
+        className="ui-prose-link"
+        {...(external
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  },
   img: ({ src, alt, ...props }) => (
     <img src={src} alt={alt ?? ""} className="ui-prose-image" {...props} />
   ),
@@ -86,6 +104,17 @@ const defaultComponents: Components = {
       </li>
     );
   },
+  input: ({ type, ...props }) =>
+    type === "checkbox" ? (
+      <input
+        type="checkbox"
+        className="ui-prose-checkbox"
+        disabled
+        {...props}
+      />
+    ) : (
+      <input type={type} {...props} />
+    ),
 };
 
 /** Markdown / GFM renderer with shared prose styles (+ CodeBlock for fences). */
@@ -95,6 +124,8 @@ export function MarkdownContent({
   components,
   ...props
 }: MarkdownContentProps) {
+  const source = React.useMemo(() => toMarkdownSource(children), [children]);
+
   return (
     <div
       data-slot="markdown-content"
@@ -105,11 +136,11 @@ export function MarkdownContent({
         remarkPlugins={[remarkGfm]}
         components={{ ...defaultComponents, ...components }}
       >
-        {children}
+        {source}
       </ReactMarkdown>
     </div>
   );
 }
 
-/** Alias matching inventory naming. */
+/** Alias matching inventory / Minimal naming. */
 export const Markdown = MarkdownContent;
