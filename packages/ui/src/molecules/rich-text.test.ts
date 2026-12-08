@@ -48,6 +48,19 @@ describe("Rich text surface", () => {
     expect(names).not.toEqual(expect.arrayContaining(["textStyle"]));
   });
 
+  it("pins selection-bubble density constants (24 hit / 14 icon vs toolbar 28 / 18)", async () => {
+    const source = await import("node:fs/promises").then((fs) =>
+      fs.readFile(new URL("./rich-text-editor.tsx", import.meta.url), "utf8"),
+    );
+    expect(source).toContain("const TOOLBAR_ICON_PX = 18");
+    expect(source).toContain("const BUBBLE_ICON_PX = 14");
+    expect(source).toContain('!size-7');
+    expect(source).toContain('!size-6');
+    expect(source).toContain("appendTo={() => document.body}");
+    expect(source).toContain("FormatClearIcon");
+    expect(source).toContain('data-slot="rich-text-bubble-menu"');
+  });
+
   it("converts TipTap HTML to Markdown like Minimal", () => {
     expect(isMarkdownContent("# Hello")).toBe(true);
     expect(isMarkdownContent("<h1>Hello</h1>")).toBe(false);
