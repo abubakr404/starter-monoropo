@@ -14,8 +14,10 @@ export type RichTextWorkspaceProps = {
   className?: string;
   /** Preview pane title (default "Preview"). */
   previewLabel?: string;
-  /** Editor pane title (default "Editor"). */
+  /** Editor pane title — omitted by default to match Minimal Full item chrome. */
   editorLabel?: string;
+  /** Show full toolbar groups (default true). */
+  fullItem?: boolean;
   locale?: "en" | "ar";
 };
 
@@ -30,6 +32,7 @@ export function RichTextWorkspace({
   className,
   previewLabel,
   editorLabel,
+  fullItem = true,
   locale = "en",
 }: RichTextWorkspaceProps) {
   const [html, setHtml] = React.useState(value ?? defaultValue ?? "");
@@ -46,8 +49,6 @@ export function RichTextWorkspace({
     [onChange],
   );
 
-  const edLabel =
-    editorLabel ?? (locale === "ar" ? "المحرّر" : "Editor");
   const prevLabel =
     previewLabel ?? (locale === "ar" ? "معاينة" : "Preview");
 
@@ -55,25 +56,29 @@ export function RichTextWorkspace({
     <div
       data-slot="rich-text-workspace"
       data-figma-node="rich-text-workspace"
-      className={cn(
-        "grid w-full gap-4 lg:grid-cols-2",
-        className,
-      )}
+      className={cn("grid w-full gap-4 lg:grid-cols-2", className)}
     >
       <div className="flex min-w-0 flex-col gap-2">
-        <p className="text-xs font-medium text-text-secondary">{edLabel}</p>
+        {editorLabel ? (
+          <p className="text-xs font-medium text-text-secondary">{editorLabel}</p>
+        ) : null}
         <RichTextEditor
           value={value}
           defaultValue={defaultValue}
           onChange={handleChange}
           placeholder={placeholder}
+          fullItem={fullItem}
           className="min-h-[28rem]"
         />
       </div>
-      <div className="flex min-w-0 flex-col gap-2">
-        <p className="text-xs font-medium text-text-secondary">{prevLabel}</p>
-        <div className="min-h-[28rem] overflow-auto rounded-xl border border-border bg-background-neutral px-4 py-3">
-          <MarkdownContent>{html || ""}</MarkdownContent>
+      <div className="flex min-w-0 flex-col">
+        <div className="flex min-h-[28rem] flex-col overflow-hidden rounded-xl border border-border bg-background-paper">
+          <div className="border-b border-border bg-background-neutral px-4 py-2.5">
+            <p className="text-sm font-semibold text-foreground">{prevLabel}</p>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto px-4 py-3">
+            <MarkdownContent>{html || ""}</MarkdownContent>
+          </div>
         </div>
       </div>
     </div>

@@ -1,13 +1,16 @@
 "use client";
 
 import * as React from "react";
+import { Label } from "../atoms/label";
 import { CodeBlock } from "../molecules/code-block";
+import { Switch } from "../molecules/switch";
 import { MarkdownContent } from "../molecules/markdown";
 import { ProseHtml } from "../molecules/prose";
 import { RichTextWorkspace } from "./rich-text-workspace";
 import {
   RICH_TEXT_DEMO_HTML,
   RICH_TEXT_DEMO_MARKDOWN,
+  RICH_TEXT_EDITOR_DEMO_HTML,
 } from "../lib/rich-text-demo-content";
 import { cn } from "../lib/utils";
 
@@ -26,12 +29,22 @@ function PatternBlock({
   );
 }
 
+function ContentPill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex rounded-full bg-background-neutral px-2.5 py-0.5 text-[11px] font-medium text-text-secondary">
+      {children}
+    </span>
+  );
+}
+
 /** Gallery demos: workspace, HTML vs Markdown prose, CodeBlock. */
 export function RichTextPatternsSlot({
   locale = "en",
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & { locale?: "en" | "ar" }) {
+  const [fullItem, setFullItem] = React.useState(true);
+
   return (
     <div
       data-slot="rich-text-patterns"
@@ -46,9 +59,22 @@ export function RichTextPatternsSlot({
             : "Workspace · Editor + Preview"
         }
       >
+        <div className="mb-3 flex items-center gap-2">
+          <Switch
+            id="rich-text-full-item"
+            checked={fullItem}
+            onCheckedChange={setFullItem}
+            aria-label="Full item"
+            className="data-[state=checked]:bg-success-main"
+          />
+          <Label htmlFor="rich-text-full-item" className="text-sm font-medium">
+            {locale === "ar" ? "Full item" : "Full item"}
+          </Label>
+        </div>
         <RichTextWorkspace
           locale={locale}
-          defaultValue={RICH_TEXT_DEMO_HTML}
+          fullItem={fullItem}
+          defaultValue={RICH_TEXT_EDITOR_DEMO_HTML}
         />
       </PatternBlock>
 
@@ -61,17 +87,13 @@ export function RichTextPatternsSlot({
       >
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="space-y-2">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-text-secondary">
-              HTML · ProseHtml
-            </p>
+            <ContentPill>Html content</ContentPill>
             <div className="rounded-xl border border-border bg-background-paper px-4 py-3">
               <ProseHtml html={RICH_TEXT_DEMO_HTML} />
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-text-secondary">
-              Markdown · MarkdownContent
-            </p>
+            <ContentPill>Markdown content</ContentPill>
             <div className="rounded-xl border border-border bg-background-paper px-4 py-3">
               <MarkdownContent>{RICH_TEXT_DEMO_MARKDOWN}</MarkdownContent>
             </div>

@@ -3,10 +3,10 @@
 import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { decodeHtmlEntities } from "../lib/decode-html-entities";
 import { toMarkdownSource } from "../lib/html-to-markdown";
 import { PROSE_CLASS } from "../lib/prose";
 import { cn } from "../lib/utils";
-import { CodeBlock } from "./code-block";
 
 export type MarkdownContentProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -71,8 +71,15 @@ const defaultComponents: Components = {
       );
     }
     const language = match?.[1] ?? "text";
-    const code = extractText(children).replace(/\n$/, "");
-    return <CodeBlock code={code} language={language} />;
+    const code = decodeHtmlEntities(extractText(children).replace(/\n$/, ""));
+    // Minimal Markdown preview: dark <pre> only (no language chrome chip).
+    return (
+      <pre data-language={language}>
+        <code className={cn(language !== "text" && `language-${language}`)}>
+          {code}
+        </code>
+      </pre>
+    );
   },
   pre: ({ children }) => <>{children}</>,
   blockquote: ({ children, ...props }) => (
@@ -104,16 +111,17 @@ const defaultComponents: Components = {
       </li>
     );
   },
-  input: ({ type, ...props }) =>
+  input: ({ type, checked, ...props }) =>
     type === "checkbox" ? (
       <input
         type="checkbox"
         className="ui-prose-checkbox"
         disabled
+        defaultChecked={Boolean(checked)}
         {...props}
       />
     ) : (
-      <input type={type} {...props} />
+      <input type={type} checked={checked} {...props} />
     ),
 };
 

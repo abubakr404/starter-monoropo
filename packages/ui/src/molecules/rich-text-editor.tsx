@@ -23,7 +23,6 @@ import {
   TextAlignLeft,
   TextAlignRight,
   TextB,
-  TextH,
   TextItalic,
   TextStrikethrough,
   TextUnderline,
@@ -48,6 +47,11 @@ export type RichTextEditorProps = {
   toolbarClassName?: string;
   /** Hide the formatting toolbar. */
   hideToolbar?: boolean;
+  /**
+   * Show full toolbar groups (code/blockquote/hr/undo/redo) like Minimal `fullItem`.
+   * Defaults to true so demos match the Full item reference.
+   */
+  fullItem?: boolean;
   "aria-label"?: string;
 };
 
@@ -82,6 +86,10 @@ function ToolbarBtn({
   );
 }
 
+function ToolbarGroup({ children }: { children: React.ReactNode }) {
+  return <div className="flex items-center gap-0.5">{children}</div>;
+}
+
 function headingLabel(editor: Editor): string {
   for (const level of [1, 2, 3, 4, 5, 6] as const) {
     if (editor.isActive("heading", { level })) return `Heading ${level}`;
@@ -91,10 +99,12 @@ function headingLabel(editor: Editor): string {
 
 function RichTextToolbar({
   editor,
+  fullItem,
   fullScreen,
   onToggleFullScreen,
 }: {
   editor: Editor;
+  fullItem: boolean;
   fullScreen: boolean;
   onToggleFullScreen: () => void;
 }) {
@@ -144,7 +154,7 @@ function RichTextToolbar({
   return (
     <div
       data-slot="rich-text-toolbar"
-      className="flex flex-wrap items-center gap-0.5 border-b border-border bg-background-paper px-2 py-1.5"
+      className="flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-2"
       role="toolbar"
       aria-label="Formatting"
     >
@@ -154,7 +164,7 @@ function RichTextToolbar({
       <select
         id="rich-text-heading"
         aria-label="Heading"
-        className="mr-1 h-8 max-w-[7.5rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground"
+        className="h-8 max-w-[7.75rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground"
         value={String(
           ([1, 2, 3, 4, 5, 6] as const).find((level) =>
             editor.isActive("heading", { level }),
@@ -174,194 +184,217 @@ function RichTextToolbar({
         {headingLabel(editor)}
       </span>
 
-      <ToolbarBtn
-        label="Bold"
-        pressed={editor.isActive("bold")}
-        onClick={() => editor.chain().focus().toggleBold().run()}
-      >
-        <TextB className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Italic"
-        pressed={editor.isActive("italic")}
-        onClick={() => editor.chain().focus().toggleItalic().run()}
-      >
-        <TextItalic className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Underline"
-        pressed={editor.isActive("underline")}
-        onClick={() => editor.chain().focus().toggleUnderline().run()}
-      >
-        <TextUnderline className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Strike"
-        pressed={editor.isActive("strike")}
-        onClick={() => editor.chain().focus().toggleStrike().run()}
-      >
-        <TextStrikethrough className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Inline code"
-        pressed={editor.isActive("code")}
-        onClick={() => editor.chain().focus().toggleCode().run()}
-      >
-        <Code className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn
-        label="Heading 1"
-        pressed={editor.isActive("heading", { level: 1 })}
-        onClick={() =>
-          editor.chain().focus().toggleHeading({ level: 1 }).run()
-        }
-      >
-        <span className="flex items-center gap-0.5 text-[11px] font-bold">
-          <TextH className="size-3.5" weight="bold" />1
-        </span>
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Heading 2"
-        pressed={editor.isActive("heading", { level: 2 })}
-        onClick={() =>
-          editor.chain().focus().toggleHeading({ level: 2 }).run()
-        }
-      >
-        <span className="flex items-center gap-0.5 text-[11px] font-bold">
-          <TextH className="size-3.5" weight="bold" />2
-        </span>
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn
-        label="Bullet list"
-        pressed={editor.isActive("bulletList")}
-        onClick={() => editor.chain().focus().toggleBulletList().run()}
-      >
-        <ListBullets className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Ordered list"
-        pressed={editor.isActive("orderedList")}
-        onClick={() => editor.chain().focus().toggleOrderedList().run()}
-      >
-        <ListNumbers className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Task list"
-        pressed={editor.isActive("taskList")}
-        onClick={() => editor.chain().focus().toggleTaskList().run()}
-      >
-        <ListChecks className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn
-        label="Align left"
-        pressed={editor.isActive({ textAlign: "left" })}
-        onClick={() => editor.chain().focus().setTextAlign("left").run()}
-      >
-        <TextAlignLeft className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Align center"
-        pressed={editor.isActive({ textAlign: "center" })}
-        onClick={() => editor.chain().focus().setTextAlign("center").run()}
-      >
-        <TextAlignCenter className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Align right"
-        pressed={editor.isActive({ textAlign: "right" })}
-        onClick={() => editor.chain().focus().setTextAlign("right").run()}
-      >
-        <TextAlignRight className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Align justify"
-        pressed={editor.isActive({ textAlign: "justify" })}
-        onClick={() => editor.chain().focus().setTextAlign("justify").run()}
-      >
-        <TextAlignJustify className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn
-        label="Blockquote"
-        pressed={editor.isActive("blockquote")}
-        onClick={() => editor.chain().focus().toggleBlockquote().run()}
-      >
-        <Quotes className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Code block"
-        pressed={editor.isActive("codeBlock")}
-        onClick={() => editor.chain().focus().toggleCodeBlock().run()}
-      >
-        <CodeBlockIcon className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Horizontal rule"
-        onClick={() => editor.chain().focus().setHorizontalRule().run()}
-      >
-        <Minus className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn label="Link" pressed={editor.isActive("link")} onClick={setLink}>
-        <LinkIcon className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Unset link"
-        disabled={!editor.isActive("link")}
-        onClick={() => editor.chain().focus().unsetLink().run()}
-      >
-        <LinkBreak className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn label="Image" onClick={addImage}>
-        <ImageIcon className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn label="Insert table" onClick={insertTable}>
-        <TableIcon className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn
-        label="Hard break"
-        onClick={() => editor.chain().focus().setHardBreak().run()}
-      >
-        <ArrowElbowDownLeft className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Clear formatting"
-        onClick={() =>
-          editor.chain().focus().clearNodes().unsetAllMarks().run()
-        }
-      >
-        <Eraser className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <ToolbarBtn
-        label="Undo"
-        disabled={!editor.can().undo()}
-        onClick={() => editor.chain().focus().undo().run()}
-      >
-        <ArrowCounterClockwise className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label="Redo"
-        disabled={!editor.can().redo()}
-        onClick={() => editor.chain().focus().redo().run()}
-      >
-        <ArrowClockwise className="size-4" weight="bold" />
-      </ToolbarBtn>
-      <ToolbarBtn
-        label={fullScreen ? "Exit fullscreen" : "Fullscreen"}
-        pressed={fullScreen}
-        onClick={onToggleFullScreen}
-      >
-        {fullScreen ? (
-          <CornersIn className="size-4" weight="bold" />
-        ) : (
-          <CornersOut className="size-4" weight="bold" />
-        )}
-      </ToolbarBtn>
+      <Separator orientation="vertical" className="mx-0.5 h-4" />
+
+      <ToolbarGroup>
+        <ToolbarBtn
+          label="Bold"
+          pressed={editor.isActive("bold")}
+          onClick={() => editor.chain().focus().toggleBold().run()}
+        >
+          <TextB className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Italic"
+          pressed={editor.isActive("italic")}
+          onClick={() => editor.chain().focus().toggleItalic().run()}
+        >
+          <TextItalic className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Underline"
+          pressed={editor.isActive("underline")}
+          onClick={() => editor.chain().focus().toggleUnderline().run()}
+        >
+          <TextUnderline className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Strike"
+          pressed={editor.isActive("strike")}
+          onClick={() => editor.chain().focus().toggleStrike().run()}
+        >
+          <TextStrikethrough className="size-4" weight="bold" />
+        </ToolbarBtn>
+      </ToolbarGroup>
+
+      <Separator orientation="vertical" className="mx-0.5 h-4" />
+
+      <ToolbarGroup>
+        <ToolbarBtn
+          label="Bullet list"
+          pressed={editor.isActive("bulletList")}
+          onClick={() => editor.chain().focus().toggleBulletList().run()}
+        >
+          <ListBullets className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Ordered list"
+          pressed={editor.isActive("orderedList")}
+          onClick={() => editor.chain().focus().toggleOrderedList().run()}
+        >
+          <ListNumbers className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Task list"
+          pressed={editor.isActive("taskList")}
+          onClick={() => editor.chain().focus().toggleTaskList().run()}
+        >
+          <ListChecks className="size-4" weight="bold" />
+        </ToolbarBtn>
+      </ToolbarGroup>
+
+      <Separator orientation="vertical" className="mx-0.5 h-4" />
+
+      <ToolbarGroup>
+        <ToolbarBtn
+          label="Align left"
+          pressed={editor.isActive({ textAlign: "left" })}
+          onClick={() => editor.chain().focus().setTextAlign("left").run()}
+        >
+          <TextAlignLeft className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Align center"
+          pressed={editor.isActive({ textAlign: "center" })}
+          onClick={() => editor.chain().focus().setTextAlign("center").run()}
+        >
+          <TextAlignCenter className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Align right"
+          pressed={editor.isActive({ textAlign: "right" })}
+          onClick={() => editor.chain().focus().setTextAlign("right").run()}
+        >
+          <TextAlignRight className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Align justify"
+          pressed={editor.isActive({ textAlign: "justify" })}
+          onClick={() => editor.chain().focus().setTextAlign("justify").run()}
+        >
+          <TextAlignJustify className="size-4" weight="bold" />
+        </ToolbarBtn>
+      </ToolbarGroup>
+
+      {fullItem ? (
+        <>
+          <Separator orientation="vertical" className="mx-0.5 h-4" />
+          <ToolbarGroup>
+            <ToolbarBtn
+              label="Inline code"
+              pressed={editor.isActive("code")}
+              onClick={() => editor.chain().focus().toggleCode().run()}
+            >
+              <Code className="size-4" weight="bold" />
+            </ToolbarBtn>
+            <ToolbarBtn
+              label="Code block"
+              pressed={editor.isActive("codeBlock")}
+              onClick={() => editor.chain().focus().toggleCodeBlock().run()}
+            >
+              <CodeBlockIcon className="size-4" weight="bold" />
+            </ToolbarBtn>
+          </ToolbarGroup>
+          <Separator orientation="vertical" className="mx-0.5 h-4" />
+          <ToolbarGroup>
+            <ToolbarBtn
+              label="Blockquote"
+              pressed={editor.isActive("blockquote")}
+              onClick={() => editor.chain().focus().toggleBlockquote().run()}
+            >
+              <Quotes className="size-4" weight="bold" />
+            </ToolbarBtn>
+            <ToolbarBtn
+              label="Horizontal rule"
+              onClick={() => editor.chain().focus().setHorizontalRule().run()}
+            >
+              <Minus className="size-4" weight="bold" />
+            </ToolbarBtn>
+          </ToolbarGroup>
+        </>
+      ) : null}
+
+      <Separator orientation="vertical" className="mx-0.5 h-4" />
+
+      <ToolbarGroup>
+        <ToolbarBtn
+          label="Link"
+          pressed={editor.isActive("link")}
+          onClick={setLink}
+        >
+          <LinkIcon className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Unset link"
+          disabled={!editor.isActive("link")}
+          onClick={() => editor.chain().focus().unsetLink().run()}
+        >
+          <LinkBreak className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn label="Image" onClick={addImage}>
+          <ImageIcon className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn label="Insert table" onClick={insertTable}>
+          <TableIcon className="size-4" weight="bold" />
+        </ToolbarBtn>
+      </ToolbarGroup>
+
+      <Separator orientation="vertical" className="mx-0.5 h-4" />
+
+      <ToolbarGroup>
+        <ToolbarBtn
+          label="Hard break"
+          onClick={() => editor.chain().focus().setHardBreak().run()}
+        >
+          <ArrowElbowDownLeft className="size-4" weight="bold" />
+        </ToolbarBtn>
+        <ToolbarBtn
+          label="Clear formatting"
+          onClick={() =>
+            editor.chain().focus().clearNodes().unsetAllMarks().run()
+          }
+        >
+          <Eraser className="size-4" weight="bold" />
+        </ToolbarBtn>
+      </ToolbarGroup>
+
+      {fullItem ? (
+        <>
+          <Separator orientation="vertical" className="mx-0.5 h-4" />
+          <ToolbarGroup>
+            <ToolbarBtn
+              label="Undo"
+              disabled={!editor.can().undo()}
+              onClick={() => editor.chain().focus().undo().run()}
+            >
+              <ArrowCounterClockwise className="size-4" weight="bold" />
+            </ToolbarBtn>
+            <ToolbarBtn
+              label="Redo"
+              disabled={!editor.can().redo()}
+              onClick={() => editor.chain().focus().redo().run()}
+            >
+              <ArrowClockwise className="size-4" weight="bold" />
+            </ToolbarBtn>
+          </ToolbarGroup>
+        </>
+      ) : null}
+
+      <Separator orientation="vertical" className="mx-0.5 h-4" />
+
+      <ToolbarGroup>
+        <ToolbarBtn
+          label={fullScreen ? "Exit fullscreen" : "Fullscreen"}
+          pressed={fullScreen}
+          onClick={onToggleFullScreen}
+        >
+          {fullScreen ? (
+            <CornersIn className="size-4" weight="bold" />
+          ) : (
+            <CornersOut className="size-4" weight="bold" />
+          )}
+        </ToolbarBtn>
+      </ToolbarGroup>
     </div>
   );
 }
@@ -380,6 +413,7 @@ export function RichTextEditor({
   editorClassName,
   toolbarClassName,
   hideToolbar = false,
+  fullItem = true,
   "aria-label": ariaLabel = "Rich text editor",
 }: RichTextEditorProps) {
   const onChangeRef = React.useRef(onChange);
@@ -445,12 +479,18 @@ export function RichTextEditor({
         <div className={toolbarClassName}>
           <RichTextToolbar
             editor={editor}
+            fullItem={fullItem}
             fullScreen={fullScreen}
             onToggleFullScreen={() => setFullScreen((prev) => !prev)}
           />
         </div>
       ) : null}
-      <div className={cn(fullScreen && "min-h-0 flex-1 overflow-auto")}>
+      <div
+        className={cn(
+          "ui-rich-text-content",
+          fullScreen && "min-h-0 flex-1 overflow-auto",
+        )}
+      >
         <EditorContent editor={editor} />
       </div>
     </div>

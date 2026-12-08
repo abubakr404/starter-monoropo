@@ -7,8 +7,10 @@ import TaskList from "@tiptap/extension-task-list";
 import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
 import StarterKit from "@tiptap/starter-kit";
+import { ReactNodeViewRenderer } from "@tiptap/react";
 import { common, createLowlight } from "lowlight";
 import type { Extensions } from "@tiptap/core";
+import { CodeHighlightBlock } from "../molecules/code-highlight-block";
 
 const lowlight = createLowlight(common);
 
@@ -23,6 +25,12 @@ export function createRichTextExtensions(
   return [
     StarterKit.configure({
       codeBlock: false,
+      code: {
+        HTMLAttributes: { class: "ui-prose-inline-code" },
+      },
+      blockquote: {
+        HTMLAttributes: { class: "ui-prose-blockquote" },
+      },
       link: {
         openOnClick: false,
         autolink: true,
@@ -35,9 +43,13 @@ export function createRichTextExtensions(
     TextAlign.configure({
       types: ["heading", "paragraph"],
     }),
-    CodeBlockLowlight.configure({
+    CodeBlockLowlight.extend({
+      addNodeView() {
+        return ReactNodeViewRenderer(CodeHighlightBlock);
+      },
+    }).configure({
       lowlight,
-      defaultLanguage: "typescript",
+      defaultLanguage: "javascript",
       HTMLAttributes: {
         class: "ui-prose-codeblock",
       },

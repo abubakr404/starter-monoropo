@@ -1,67 +1,124 @@
-/** Shared demo HTML for gallery / Figma parity (headings, lists, code, table, …). */
+/** Shared demo HTML for gallery / Figma parity (Minimal markdown-view style). */
 export const RICH_TEXT_DEMO_HTML = `
-<h1>Heading 1</h1>
-<h2>Heading 2</h2>
-<p>Paragraph with a <a href="https://tiptap.dev" target="_blank" rel="noopener noreferrer">green link</a> and <code>inline code</code>.</p>
-<ul data-type="taskList">
-  <li data-type="taskItem" data-checked="true"><label><input type="checkbox" checked disabled><span></span></label><div><p>Done task</p></div></li>
-  <li data-type="taskItem" data-checked="false"><label><input type="checkbox" disabled><span></span></label><div><p>Open task</p></div></li>
-</ul>
+<h1>h1</h1>
+<h2>h2</h2>
+<p><strong>Paragraph</strong> Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups</p>
+<p>
+  <a href="https://www.google.com/">Link (https://www.google.com/)</a>
+</p>
+<h6>List</h6>
 <ul>
-  <li>Bullet one</li>
-  <li>Bullet two</li>
+  <li>
+    <input class="ui-prose-checkbox" type="checkbox" disabled checked> Write the press release
+  </li>
+  <li>
+    <input class="ui-prose-checkbox" type="checkbox" disabled> Update the website
+  </li>
+  <li>
+    <input class="ui-prose-checkbox" type="checkbox" disabled> Contact the media
+  </li>
 </ul>
-<ol>
-  <li>First</li>
-  <li>Second</li>
-</ol>
-<blockquote><p>A short blockquote for emphasis.</p></blockquote>
-<pre><code class="language-typescript">export function greet(name: string) {
-  return \`Hello, \${name}\`;
-}
-</code></pre>
+<hr/>
+<h6>A table:</h6>
 <table>
   <thead>
-    <tr><th>Name</th><th>Role</th></tr>
+    <tr>
+      <th style="text-align: left;">Syntax</th>
+      <th style="text-align: center;">Description</th>
+      <th style="text-align: right;">Notes</th>
+    </tr>
   </thead>
   <tbody>
-    <tr><td>Ada</td><td>Engineer</td></tr>
-    <tr><td>Grace</td><td>Architect</td></tr>
+    <tr>
+      <td style="text-align: left;">Header</td>
+      <td style="text-align: center;">Title</td>
+      <td style="text-align: right;">Here's this</td>
+    </tr>
+    <tr>
+      <td style="text-align: left;">Paragraph</td>
+      <td style="text-align: center;">Text</td>
+      <td style="text-align: right;">And more</td>
+    </tr>
   </tbody>
 </table>
-<p><img src="https://placehold.co/640x240/e8eef5/1f2937?text=Article+image" alt="Sample article image" /></p>
-<p>Closing paragraph with <s>struck</s> text.</p>
+<pre><code class="language-javascript">for (var i=1; i &lt;= 20; i++) {
+  if (i % 15 == 0)
+    return "FizzBuzz"
+  else if (i % 3 == 0)
+    return "Fizz"
+  else if (i % 5 == 0)
+    return "Buzz"
+  else
+    return i
+}</code></pre>
+<p><code>Code inline</code></p>
+<p><img alt="cover" src="https://placehold.co/640x360/e8eef5/1f2937?text=Article+image" /></p>
+<blockquote><p>A block quote with <s>strikethrough</s> and a URL: <a href="https://reactjs.org">https://reactjs.org</a>.</p></blockquote>
 `.trim();
 
-export const RICH_TEXT_DEMO_MARKDOWN = `# Heading 1
+/** Markdown sample — includes a deliberate `&#x3C;=` entity that must decode in preview. */
+export const RICH_TEXT_DEMO_MARKDOWN = `# h1
 
-## Heading 2
+## h2
 
-Paragraph with a [green link](https://www.npmjs.com/package/react-markdown) and \`inline code\`.
+**Paragraph** Lorem ipsum is placeholder text commonly used in the graphic, print, and publishing industries for previewing layouts and visual mockups.
 
-- [x] Done task
-- [ ] Open task
+[Link (https://www.google.com/)](https://www.google.com/)
 
-- Bullet one
-- Bullet two
+###### List
+- [x] Write the press release
+- [ ] Update the website
+- [ ] Contact the media
 
-1. First
-2. Second
+---
 
-> A short blockquote for emphasis.
+###### A table:
 
-\`\`\`typescript
-export function greet(name: string) {
-  return \`Hello, \${name}\`;
+| Syntax        | Description     | Notes         |
+| :---          | :----:          | ---:          |
+| Header        | Title           | Here's this   |
+| Paragraph     | Text            | And more      |
+
+\`\`\`javascript
+for (var i=1; i &#x3C;= 20; i++) {
+  if (i % 15 == 0)
+    return "FizzBuzz"
+  else if (i % 3 == 0)
+    return "Fizz"
+  else if (i % 5 == 0)
+    return "Buzz"
+  else
+    return i
 }
 \`\`\`
 
-| Name  | Role      |
-| ----- | --------- |
-| Ada   | Engineer  |
-| Grace | Architect |
+\`Code inline\`
 
-![Sample article image](https://placehold.co/640x240/e8eef5/1f2937?text=Article+image)
+![cover](https://placehold.co/640x360/e8eef5/1f2937?text=Article+image)
 
-Closing paragraph with ~~struck~~ text.
+> A block quote with ~~strikethrough~~ and a URL: [https://reactjs.org](https://reactjs.org).
 `;
+
+/** Compact TipTap workspace seed (Heading 4 + teal link + code). */
+export const RICH_TEXT_EDITOR_DEMO_HTML = `
+<h4>This is Heading 4</h4>
+<p>
+  Lorem Ipsum is simply <em>dummy text</em> of the
+  <a href="https://en.wikipedia.org/wiki/Printing">printing</a> and
+  <a href="https://en.wikipedia.org/wiki/Typesetting">industry's</a>
+  <s>typesetting</s> industry. Lorem Ipsum has been the
+  <strong>UNKNOWN</strong> industry's standard dummy text ever since the 1500s.
+</p>
+<p><code>This is code</code></p>
+<pre><code class="language-javascript">for (var i=1; i &lt;= 20; i++) {
+  if (i % 15 == 0) {
+    alert("FizzBuzz");
+  } else if (i % 3 == 0) {
+    alert("Fizz");
+  } else if (i % 5 == 0) {
+    alert("Buzz");
+  } else {
+    alert(i);
+  }
+}</code></pre>
+`.trim();

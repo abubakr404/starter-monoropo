@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { decodeHtmlEntities } from "../lib/decode-html-entities";
 import {
   htmlToMarkdown,
   isMarkdownContent,
@@ -9,6 +10,7 @@ import { createRichTextExtensions } from "../lib/rich-text-extensions";
 import {
   RICH_TEXT_DEMO_HTML,
   RICH_TEXT_DEMO_MARKDOWN,
+  RICH_TEXT_EDITOR_DEMO_HTML,
 } from "../lib/rich-text-demo-content";
 import { figmaComponentNodes } from "../theme/figma-bridge";
 
@@ -16,6 +18,7 @@ describe("Rich text surface", () => {
   it("exposes shared prose class tokens", () => {
     expect(PROSE_CLASS).toContain("ui-prose");
     expect(PROSE_EDITOR_CLASS).toContain("ui-prose");
+    expect(PROSE_EDITOR_CLASS).toContain("ui-rich-text-content");
   });
 
   it("builds TipTap extensions including underline, align, code, tasks, table, image", () => {
@@ -44,11 +47,24 @@ describe("Rich text surface", () => {
     expect(toMarkdownSource("## Already MD")).toBe("## Already MD");
   });
 
+  it("decodes HTML entities that leak into Markdown fences", () => {
+    expect(decodeHtmlEntities("i &#x3C;= 20")).toBe("i <= 20");
+    expect(decodeHtmlEntities("&lt;= &amp; &gt;")).toBe("<= & >");
+    expect(htmlToMarkdown("<pre><code>i &#x3C;= 20</code></pre>")).toContain(
+      "<=",
+    );
+    expect(htmlToMarkdown("<pre><code>i &#x3C;= 20</code></pre>")).not.toContain(
+      "&#x3C;",
+    );
+  });
+
   it("ships demo HTML and Markdown samples", () => {
     expect(RICH_TEXT_DEMO_HTML).toContain("<h1>");
-    expect(RICH_TEXT_DEMO_HTML).toContain("language-typescript");
-    expect(RICH_TEXT_DEMO_MARKDOWN).toContain("# Heading 1");
-    expect(RICH_TEXT_DEMO_MARKDOWN).toContain("```typescript");
+    expect(RICH_TEXT_DEMO_HTML).toContain("language-javascript");
+    expect(RICH_TEXT_DEMO_MARKDOWN).toContain("# h1");
+    expect(RICH_TEXT_DEMO_MARKDOWN).toContain("```javascript");
+    expect(RICH_TEXT_DEMO_MARKDOWN).toContain("&#x3C;=");
+    expect(RICH_TEXT_EDITOR_DEMO_HTML).toContain("Heading 4");
   });
 
   it("registers rich-text figma bridge keys", () => {

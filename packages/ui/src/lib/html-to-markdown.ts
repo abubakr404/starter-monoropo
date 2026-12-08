@@ -1,4 +1,5 @@
 import TurndownService from "turndown";
+import { decodeHtmlEntities } from "./decode-html-entities";
 
 const turndown = new TurndownService({
   codeBlockStyle: "fenced",
@@ -23,7 +24,7 @@ turndown.addRule("underline", {
 
 /** Convert HTML (e.g. TipTap output) to Markdown — mirrors Minimal `html-to-markdown`. */
 export function htmlToMarkdown(html: string): string {
-  return turndown.turndown(html ?? "").trim();
+  return decodeHtmlEntities(turndown.turndown(html ?? "").trim());
 }
 
 /** Heuristic: treat content as Markdown when it already looks like MD, not raw HTML. */
