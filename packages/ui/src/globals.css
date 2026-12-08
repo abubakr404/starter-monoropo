@@ -234,12 +234,18 @@ html.dark .ui-host-nav-active {
   background: hsl(var(--ui-background-neutral));
   font-weight: 700;
 }
+/* Zebra — Minimal `tbody tr:nth-of-type(odd)` (covers TipTap all-tbody tables too) */
 .ui-prose :where(tbody) tr:nth-of-type(odd) {
   background: hsl(var(--ui-background-neutral));
 }
-/* Task checkboxes — Minimal-style custom boxes */
-.ui-prose-checkbox {
+.ui-prose :where(tbody) tr:nth-of-type(odd) :where(td) {
+  background: transparent;
+}
+/* Task checkboxes — Minimal-style custom boxes (class + TipTap/ProseHtml raw inputs) */
+.ui-prose-checkbox,
+.ui-prose input[type="checkbox"] {
   appearance: none;
+  -webkit-appearance: none;
   position: relative;
   display: inline-block;
   width: 1.0625rem;
@@ -252,10 +258,12 @@ html.dark .ui-host-nav-active {
   background: hsl(var(--ui-grey-300));
   flex-shrink: 0;
 }
-.ui-prose-checkbox:checked {
-  background: hsl(var(--ui-success-500));
+.ui-prose-checkbox:checked,
+.ui-prose input[type="checkbox"]:checked {
+  background: hsl(var(--ui-success-500, var(--ui-primary)));
 }
-.ui-prose-checkbox:checked::after {
+.ui-prose-checkbox:checked::after,
+.ui-prose input[type="checkbox"]:checked::after {
   content: "";
   position: absolute;
   top: 0.1rem;
@@ -266,11 +274,13 @@ html.dark .ui-host-nav-active {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-html.dark .ui-prose-checkbox {
+html.dark .ui-prose-checkbox,
+html.dark .ui-prose input[type="checkbox"] {
   background: hsl(var(--ui-grey-700));
 }
-html.dark .ui-prose-checkbox:checked {
-  background: hsl(var(--ui-success-500));
+html.dark .ui-prose-checkbox:checked,
+html.dark .ui-prose input[type="checkbox"]:checked {
+  background: hsl(var(--ui-success-500, var(--ui-primary)));
 }
 .ui-prose-task-list,
 .ui-prose ul.contains-task-list,

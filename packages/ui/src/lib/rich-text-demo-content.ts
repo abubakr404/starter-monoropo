@@ -99,7 +99,7 @@ for (var i=1; i &#x3C;= 20; i++) {
 > A block quote with ~~strikethrough~~ and a URL: [https://reactjs.org](https://reactjs.org).
 `;
 
-/** Compact TipTap workspace seed (Heading 4 + teal link + code). */
+/** Compact TipTap workspace seed (Heading 4 + teal link + code + task list + table). */
 export const RICH_TEXT_EDITOR_DEMO_HTML = `
 <h4>This is Heading 4</h4>
 <p>
@@ -121,4 +121,39 @@ export const RICH_TEXT_EDITOR_DEMO_HTML = `
     alert(i);
   }
 }</code></pre>
+<h6>List</h6>
+<ul data-type="taskList">
+  <li data-checked="true" data-type="taskItem">
+    <label><input type="checkbox" checked="checked"><span></span></label>
+    <div><p>Write the press release</p></div>
+  </li>
+  <li data-checked="false" data-type="taskItem">
+    <label><input type="checkbox"><span></span></label>
+    <div><p>Update the website</p></div>
+  </li>
+  <li data-checked="false" data-type="taskItem">
+    <label><input type="checkbox"><span></span></label>
+    <div><p>Contact the media</p></div>
+  </li>
+</ul>
+<h6>A table:</h6>
+<table>
+  <tbody>
+    <tr>
+      <th><p>Syntax</p></th>
+      <th><p>Description</p></th>
+      <th><p>Notes</p></th>
+    </tr>
+    <tr>
+      <td><p>Header</p></td>
+      <td><p>Title</p></td>
+      <td><p>Here's this</p></td>
+    </tr>
+    <tr>
+      <td><p>Paragraph</p></td>
+      <td><p>Text</p></td>
+      <td><p>And more</p></td>
+    </tr>
+  </tbody>
+</table>
 `.trim();

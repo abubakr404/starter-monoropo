@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
+import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { decodeHtmlEntities } from "../lib/decode-html-entities";
 import { toMarkdownSource } from "../lib/html-to-markdown";
@@ -15,6 +16,7 @@ export type MarkdownContentProps = Omit<
   /**
    * Markdown source (GFM), or HTML (e.g. TipTap output).
    * HTML is converted via Turndown — same path as Minimal `Markdown`.
+   * Tables / TipTap task lists are kept as HTML and rendered via rehype-raw.
    */
   children: string;
   /** Extra react-markdown components override. */
@@ -32,6 +34,13 @@ function extractText(node: React.ReactNode): string {
 
 function isExternalHref(href: string): boolean {
   return /^(https?:|mailto:|tel:)/i.test(href) || href.startsWith("//");
+}
+
+function dataTypeOf(
+  props: Record<string, unknown>,
+): string | undefined {
+  const value = props["data-type"];
+  return typeof value === "string" ? value : undefined;
 }
 
 const defaultComponents: Components = {
@@ -88,8 +97,10 @@ const defaultComponents: Components = {
     </blockquote>
   ),
   ul: ({ children, className, ...props }) => {
+    const dataType = dataTypeOf(props as Record<string, unknown>);
     const isTask =
-      typeof className === "string" && className.includes("contains-task-list");
+      dataType === "taskList" ||
+      (typeof className === "string" && className.includes("contains-task-list"));
     return (
       <ul
         className={cn(isTask && "ui-prose-task-list", className)}
@@ -100,8 +111,10 @@ const defaultComponents: Components = {
     );
   },
   li: ({ children, className, ...props }) => {
+    const dataType = dataTypeOf(props as Record<string, unknown>);
     const isTask =
-      typeof className === "string" && className.includes("task-list-item");
+      dataType === "taskItem" ||
+      (typeof className === "string" && className.includes("task-list-item"));
     return (
       <li
         className={cn(isTask && "ui-prose-task-item", className)}
@@ -142,6 +155,7 @@ export function MarkdownContent({
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeRaw]}
         components={{ ...defaultComponents, ...components }}
       >
         {source}

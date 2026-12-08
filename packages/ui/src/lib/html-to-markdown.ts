@@ -1,5 +1,50 @@
+import type { Filter, Node } from "turndown";
 import TurndownService from "turndown";
 import { decodeHtmlEntities } from "./decode-html-entities";
+
+/**
+ * TipTap / HTML tags to preserve as raw HTML (Minimal `html-to-markdown` keep rule).
+ * `pre`/`code` stay convertible so fenced Markdown code blocks still work.
+ * Tables + TipTap task lists must stay HTML — default Turndown flattens them.
+ */
+const KEEP_TAGS = [
+  "a",
+  "blockquote",
+  "br",
+  "div",
+  "em",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "hr",
+  "i",
+  "img",
+  "input",
+  "label",
+  "li",
+  "ol",
+  "p",
+  "s",
+  "span",
+  "strong",
+  "table",
+  "tbody",
+  "td",
+  "tfoot",
+  "th",
+  "thead",
+  "tr",
+  "u",
+  "ul",
+] as const;
+
+type KeepNode = HTMLElement & {
+  isBlock: boolean;
+  outerHTML: string;
+};
 
 const turndown = new TurndownService({
   codeBlockStyle: "fenced",
@@ -8,17 +53,15 @@ const turndown = new TurndownService({
   bulletListMarker: "-",
 });
 
-turndown.addRule("strikethrough", {
-  filter: ["del", "s"] as unknown as TurndownService.Filter,
-  replacement(content) {
-    return `~~${content}~~`;
-  },
-});
-
-turndown.addRule("underline", {
-  filter: ["u"] as unknown as TurndownService.Filter,
-  replacement(content) {
-    return content;
+/**
+ * Preserve structure Turndown would otherwise destroy (GFM tables, TipTap task lists).
+ * Mirrors Minimal: https://github.com/mixmark-io/turndown/issues/241#issuecomment-400591362
+ */
+turndown.addRule("keep", {
+  filter: KEEP_TAGS as unknown as Filter,
+  replacement(_content: string, node: Node) {
+    const el = node as KeepNode;
+    return el?.isBlock ? `\n\n${el.outerHTML}\n\n` : el.outerHTML;
   },
 });
 
@@ -37,6 +80,7 @@ export function isMarkdownContent(content: string): boolean {
     /^(\*|-|\d+\.)\s/m,
     /^```/m,
     /^\|/m,
+    /^(\s*)[*+-] \[[ xX]\]\s/m,
     /!\[[^\]]*]\([^)]+\)/,
     /\[[^\]]*]\([^)]+\)/,
   ];

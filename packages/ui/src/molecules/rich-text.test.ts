@@ -61,12 +61,46 @@ describe("Rich text surface", () => {
     expect(source).toContain('data-slot="rich-text-bubble-menu"');
   });
 
-  it("converts TipTap HTML to Markdown like Minimal", () => {
+  it("converts TipTap HTML to Markdown like Minimal (keep structure)", () => {
     expect(isMarkdownContent("# Hello")).toBe(true);
+    expect(isMarkdownContent("- [x] Task")).toBe(true);
     expect(isMarkdownContent("<h1>Hello</h1>")).toBe(false);
-    expect(htmlToMarkdown("<h1>Hello</h1><p>World</p>")).toContain("# Hello");
-    expect(toMarkdownSource("<p><strong>Bold</strong></p>")).toContain("**Bold**");
+    // Minimal keep rule: headings/paragraphs stay HTML for rehype-raw preview.
+    expect(htmlToMarkdown("<h1>Hello</h1><p>World</p>")).toContain("<h1>Hello</h1>");
+    expect(toMarkdownSource("<p><strong>Bold</strong></p>")).toContain(
+      "<strong>Bold</strong>",
+    );
     expect(toMarkdownSource("## Already MD")).toBe("## Already MD");
+  });
+
+  it("keeps GFM tables and TipTap task lists through Turndown", () => {
+    const tableHtml =
+      '<table><tbody><tr><th><p>Syntax</p></th><th><p>Description</p></th></tr><tr><td><p>Header</p></td><td><p>Title</p></td></tr></tbody></table>';
+    const taskHtml =
+      '<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span></span></label><div><p>Write the press release</p></div></li><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Update the website</p></div></li></ul>';
+
+    const tableMd = htmlToMarkdown(tableHtml);
+    expect(tableMd).toContain("<table>");
+    expect(tableMd).toContain("<th>");
+    expect(tableMd).toContain("Syntax");
+    expect(tableMd).not.toMatch(/^Syntax\s*$/m);
+
+    const taskMd = htmlToMarkdown(taskHtml);
+    expect(taskMd).toContain('data-type="taskList"');
+    expect(taskMd).toContain('type="checkbox"');
+    expect(taskMd).toContain("Write the press release");
+    expect(taskMd).not.toMatch(/^- {3}Write the press release/m);
+
+    expect(toMarkdownSource(tableHtml)).toContain("<table>");
+    expect(toMarkdownSource(taskHtml)).toContain('data-type="taskList"');
+    expect(
+      toMarkdownSource(
+        "| Syntax | Description |\n| --- | --- |\n| Header | Title |",
+      ),
+    ).toContain("| Syntax |");
+    expect(toMarkdownSource("- [x] Write the press release")).toContain(
+      "- [x] Write the press release",
+    );
   });
 
   it("decodes HTML entities that leak into Markdown fences", () => {
@@ -87,6 +121,8 @@ describe("Rich text surface", () => {
     expect(RICH_TEXT_DEMO_MARKDOWN).toContain("```javascript");
     expect(RICH_TEXT_DEMO_MARKDOWN).toContain("&#x3C;=");
     expect(RICH_TEXT_EDITOR_DEMO_HTML).toContain("Heading 4");
+    expect(RICH_TEXT_EDITOR_DEMO_HTML).toContain('data-type="taskList"');
+    expect(RICH_TEXT_EDITOR_DEMO_HTML).toContain("<table>");
   });
 
   it("registers rich-text figma bridge keys", () => {
