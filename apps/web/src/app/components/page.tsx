@@ -122,6 +122,7 @@ import {
 } from "@starter-monoropo/ui/organisms/ads-announcement";
 import { CarouselPatternsSlot } from "@starter-monoropo/ui/organisms/carousel-patterns";
 import { MotionPatternsSlot } from "@starter-monoropo/ui/organisms/motion-patterns";
+import { MegaMenuPatternsSlot } from "@starter-monoropo/ui/organisms/mega-menu-patterns";
 import { RichTextPatternsSlot } from "@starter-monoropo/ui/organisms/rich-text-patterns";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
@@ -157,6 +158,7 @@ type CategoryId =
   | "ads"
   | "carousel"
   | "motion"
+  | "megaMenu"
   | "richText";
 
 type DateRange = { from: Date | undefined; to?: Date };
@@ -187,6 +189,7 @@ const CATEGORIES: {
   { id: "ads", label: "Ads carousel", labelAr: "إعلانات", icon: LayoutDashboard },
   { id: "carousel", label: "Embla carousel", labelAr: "كاروسيل Embla", icon: LayoutDashboard },
   { id: "motion", label: "Motion", labelAr: "موشن", icon: LayoutDashboard },
+  { id: "megaMenu", label: "Mega menu", labelAr: "قائمة عملاقة", icon: LayoutDashboard },
   { id: "richText", label: "Rich text", labelAr: "نص غني", icon: LayoutDashboard },
 ];
 
@@ -1255,6 +1258,19 @@ function MotionGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function MegaMenuGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Mega menu" titleAr="قائمة عملاقة" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "أفقي تحت الشريط · عمودي مع منبثق (أعمدة + كاروسيل Embla + منتجات ساخنة) · جوال Drawer"
+          : "Horizontal under nav · vertical flyout (columns + Embla carousel + hot products) · mobile Drawer"}
+      </p>
+      <MegaMenuPatternsSlot locale={locale} />
+    </Panel>
+  );
+}
+
 function RichTextGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   return (
     <Panel title="Rich text" titleAr="نص غني" locale={locale}>
@@ -1436,6 +1452,8 @@ function CategoryContent({
       return <EmblaCarouselGalleryPanel locale={locale} />;
     case "motion":
       return <MotionGalleryPanel locale={locale} />;
+    case "megaMenu":
+      return <MegaMenuGalleryPanel locale={locale} />;
     case "richText":
       return <RichTextGalleryPanel locale={locale} />;
     default:

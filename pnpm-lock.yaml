@@ -371,7 +371,7 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0
       motion:
-        specifier: ^15.0.1
+        specifier: '15'
         version: 15.0.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next:
         specifier: ^15.0.0
