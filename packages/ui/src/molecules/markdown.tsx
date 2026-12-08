@@ -43,6 +43,26 @@ function dataTypeOf(
   return typeof value === "string" ? value : undefined;
 }
 
+/**
+ * TipTap / rehype / GFM pass checkbox state as boolean `true`, `""`, or `"checked"`.
+ * Must not use `Boolean(value)` alone — empty string is falsy but means checked.
+ * Controlled `checked` (not `defaultChecked`) is required so live editor→preview
+ * toggles remount props and update the DOM.
+ */
+export function coerceCheckboxChecked(value: unknown): boolean {
+  if (value === true || value === "") return true;
+  if (typeof value === "string") {
+    const normalized = value.trim().toLowerCase();
+    return normalized === "checked" || normalized === "true";
+  }
+  return false;
+}
+
+function omitNodeProp<T extends Record<string, unknown>>(props: T) {
+  const { node: _node, ...rest } = props;
+  return rest;
+}
+
 const defaultComponents: Components = {
   a: ({ href, children, ...props }) => {
     const external = href ? isExternalHref(href) : false;
@@ -97,45 +117,61 @@ const defaultComponents: Components = {
     </blockquote>
   ),
   ul: ({ children, className, ...props }) => {
-    const dataType = dataTypeOf(props as Record<string, unknown>);
+    const rest = omitNodeProp(props as Record<string, unknown>);
+    const dataType = dataTypeOf(rest);
     const isTask =
       dataType === "taskList" ||
       (typeof className === "string" && className.includes("contains-task-list"));
     return (
       <ul
         className={cn(isTask && "ui-prose-task-list", className)}
-        {...props}
+        {...rest}
       >
         {children}
       </ul>
     );
   },
   li: ({ children, className, ...props }) => {
-    const dataType = dataTypeOf(props as Record<string, unknown>);
+    const rest = omitNodeProp(props as Record<string, unknown>);
+    const dataType = dataTypeOf(rest);
     const isTask =
       dataType === "taskItem" ||
       (typeof className === "string" && className.includes("task-list-item"));
+    const dataChecked = rest["data-checked"];
+    const checkedFromData =
+      dataChecked === true ||
+      dataChecked === "" ||
+      dataChecked === "true";
     return (
       <li
         className={cn(isTask && "ui-prose-task-item", className)}
-        {...props}
+        {...rest}
+        {...(isTask && dataChecked !== undefined
+          ? { "data-checked": checkedFromData ? "true" : "false" }
+          : {})}
       >
         {children}
       </li>
     );
   },
-  input: ({ type, checked, ...props }) =>
-    type === "checkbox" ? (
-      <input
-        type="checkbox"
-        className="ui-prose-checkbox"
-        disabled
-        defaultChecked={Boolean(checked)}
-        {...props}
-      />
-    ) : (
-      <input type={type} checked={checked} {...props} />
-    ),
+  input: ({ type, checked, ...props }) => {
+    const rest = omitNodeProp(props as Record<string, unknown>);
+    if (type === "checkbox") {
+      const isChecked = coerceCheckboxChecked(checked);
+      return (
+        <input
+          {...rest}
+          type="checkbox"
+          className="ui-prose-checkbox"
+          disabled
+          readOnly
+          checked={isChecked}
+          aria-checked={isChecked}
+        />
+      );
+    }
+    return <input type={type} checked={checked} {...rest} />;
+  },
 };
 
 /** Markdown / GFM renderer with shared prose styles (+ CodeBlock for fences). */

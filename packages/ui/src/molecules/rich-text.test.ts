@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { decodeHtmlEntities } from "../lib/decode-html-entities";
 import {
@@ -13,6 +15,10 @@ import {
   RICH_TEXT_EDITOR_DEMO_HTML,
 } from "../lib/rich-text-demo-content";
 import { figmaComponentNodes } from "../theme/figma-bridge";
+import {
+  coerceCheckboxChecked,
+  MarkdownContent,
+} from "./markdown";
 
 describe("Rich text surface", () => {
   it("exposes shared prose class tokens", () => {
@@ -88,6 +94,9 @@ describe("Rich text surface", () => {
     const taskMd = htmlToMarkdown(taskHtml);
     expect(taskMd).toContain('data-type="taskList"');
     expect(taskMd).toContain('type="checkbox"');
+    expect(taskMd).toContain('data-checked="true"');
+    expect(taskMd).toContain('data-checked="false"');
+    expect(taskMd).toContain('checked="checked"');
     expect(taskMd).toContain("Write the press release");
     expect(taskMd).not.toMatch(/^- {3}Write the press release/m);
 
@@ -100,6 +109,44 @@ describe("Rich text surface", () => {
     ).toContain("| Syntax |");
     expect(toMarkdownSource("- [x] Write the press release")).toContain(
       "- [x] Write the press release",
+    );
+  });
+
+  it("coerces TipTap/rehype checkbox checked values", () => {
+    expect(coerceCheckboxChecked(true)).toBe(true);
+    expect(coerceCheckboxChecked("")).toBe(true);
+    expect(coerceCheckboxChecked("checked")).toBe(true);
+    expect(coerceCheckboxChecked("true")).toBe(true);
+    expect(coerceCheckboxChecked(false)).toBe(false);
+    expect(coerceCheckboxChecked(undefined)).toBe(false);
+    expect(coerceCheckboxChecked(null)).toBe(false);
+    expect(coerceCheckboxChecked("false")).toBe(false);
+  });
+
+  it("round-trips TipTap task checked state into MarkdownContent inputs", () => {
+    const checkedHtml =
+      '<ul data-type="taskList"><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span></span></label><div><p>Write the press release</p></div></li><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Update the website</p></div></li></ul>';
+    const uncheckedToggleHtml =
+      '<ul data-type="taskList"><li data-checked="false" data-type="taskItem"><label><input type="checkbox"><span></span></label><div><p>Write the press release</p></div></li><li data-checked="true" data-type="taskItem"><label><input type="checkbox" checked="checked"><span></span></label><div><p>Update the website</p></div></li></ul>';
+
+    const checkedMarkup = renderToStaticMarkup(
+      createElement(MarkdownContent, null, checkedHtml),
+    );
+    expect(checkedMarkup).toMatch(
+      /data-checked="true"[\s\S]*aria-checked="true"[\s\S]*Write the press release/,
+    );
+    expect(checkedMarkup).toMatch(
+      /data-checked="false"[\s\S]*aria-checked="false"[\s\S]*Update the website/,
+    );
+
+    const toggledMarkup = renderToStaticMarkup(
+      createElement(MarkdownContent, null, uncheckedToggleHtml),
+    );
+    expect(toggledMarkup).toMatch(
+      /data-checked="false"[\s\S]*aria-checked="false"[\s\S]*Write the press release/,
+    );
+    expect(toggledMarkup).toMatch(
+      /data-checked="true"[\s\S]*aria-checked="true"[\s\S]*Update the website/,
     );
   });
 
