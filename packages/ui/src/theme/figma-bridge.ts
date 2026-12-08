@@ -230,6 +230,8 @@ export const figmaComponentNodes = {
   Carousel: "37:66",
   /** Embla Carousel patterns board — Design System page section. */
   CarouselPatterns: "293:337",
+  /** Motion for React usage note — Design System Catalog (below Embla). */
+  MotionNote: "318:383",
   Command: "37:73",
   MenuItem: "37:84",
   Snackbar: "37:95",
@@ -303,6 +305,17 @@ export const figmaComponentNodes = {
   MarkdownContent: "298:397",
   CodeBlock: "298:403",
   Prose: "298:390",
+  /** Mega Menu patterns — Design System Catalog (horizontal / vertical / mobile Drawer + collapse). */
+  MegaMenuPatterns: "324:807",
+  MegaMenuHorizontal: "324:510",
+  MegaMenuVertical: "324:623",
+  MegaMenuMobile: "324:748",
+  MegaMenuMobileCollapse: "327:19",
+  MegaNavItem: "324:497",
+  MegaSubLink: "324:503",
+  MegaProductSlide: "324:507",
+  MegaHotTag: "324:505",
+  MegaBadge: "327:17",
   CountryFlags: "130:2",
   /** Tour Design System — AuthPattern set (Tone × Locale). */
   AuthPattern: "340:8666",

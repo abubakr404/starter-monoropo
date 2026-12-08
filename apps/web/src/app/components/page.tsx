@@ -121,6 +121,7 @@ import {
   adsAnnouncementDemo,
 } from "@starter-monoropo/ui/organisms/ads-announcement";
 import { CarouselPatternsSlot } from "@starter-monoropo/ui/organisms/carousel-patterns";
+import { MegaMenuPatternsSlot } from "@starter-monoropo/ui/organisms/mega-menu-patterns";
 import { RichTextPatternsSlot } from "@starter-monoropo/ui/organisms/rich-text-patterns";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
@@ -155,6 +156,7 @@ type CategoryId =
   | "patterns"
   | "ads"
   | "carousel"
+  | "megaMenu"
   | "richText";
 
 type DateRange = { from: Date | undefined; to?: Date };
@@ -184,6 +186,7 @@ const CATEGORIES: {
   { id: "patterns", label: "Patterns", labelAr: "الأنماط", icon: ImageIcon },
   { id: "ads", label: "Ads carousel", labelAr: "إعلانات", icon: LayoutDashboard },
   { id: "carousel", label: "Embla carousel", labelAr: "كاروسيل Embla", icon: LayoutDashboard },
+  { id: "megaMenu", label: "Mega menu", labelAr: "قائمة عملاقة", icon: LayoutDashboard },
   { id: "richText", label: "Rich text", labelAr: "نص غني", icon: LayoutDashboard },
 ];
 
@@ -1239,6 +1242,19 @@ function EmblaCarouselGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function MegaMenuGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Mega menu" titleAr="قائمة عملاقة" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "أفقي + منتجات · قوائم بسيطة · قائمة قصيرة · درج جوّال · طي هرمي (بدون درج) · شارات +١٢"
+          : "Horizontal + products · simple dropdowns · short flyout · mobile Drawer · hierarchical collapse (not drawer) · badges +12"}
+      </p>
+      <MegaMenuPatternsSlot locale={locale} />
+    </Panel>
+  );
+}
+
 function RichTextGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   return (
     <Panel title="Rich text" titleAr="نص غني" locale={locale}>
@@ -1418,6 +1434,8 @@ function CategoryContent({
       return <AdsCarouselGalleryPanel locale={locale} />;
     case "carousel":
       return <EmblaCarouselGalleryPanel locale={locale} />;
+    case "megaMenu":
+      return <MegaMenuGalleryPanel locale={locale} />;
     case "richText":
       return <RichTextGalleryPanel locale={locale} />;
     default:
