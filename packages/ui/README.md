@@ -42,6 +42,14 @@ import { FormField } from "@starter-monoropo/ui/molecules/form-field";
 import { DashboardLayout } from "@starter-monoropo/ui/templates/dashboard-layout";
 ```
 
+### Motion (animation)
+
+Package: `motion` · re-export: `@starter-monoropo/ui/lib/motion` · docs: [`docs/motion.md`](../../docs/motion.md) / [motion.dev](https://motion.dev/docs/react)
+
+```tsx
+import { motion, AnimatePresence } from "@starter-monoropo/ui/lib/motion";
+```
+
 `apps/web` must keep `transpilePackages: ["@starter-monoropo/ui"]` and Tailwind `@source` pointing at this package.
 
 ## Catalog
