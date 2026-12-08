@@ -254,23 +254,23 @@ function MegaSubList({
         <li
           key={group.subheader ?? group.items[0]?.title}
           data-slot="mega-menu-sub-group"
-          className="min-w-0"
+          className="min-w-0 max-w-full overflow-hidden"
         >
           {group.subheader ? (
             <div
               data-slot="mega-menu-subheader"
-              className="mb-2 truncate text-sm font-semibold text-foreground"
+              className="mb-2 break-words text-sm font-semibold text-foreground"
             >
               {group.subheader}
             </div>
           ) : null}
-          <ul className="flex flex-col items-start gap-1.5">
+          <ul className="flex w-full min-w-0 flex-col items-stretch gap-1.5">
             {group.items.map((sub) => (
-              <li key={sub.title} className="inline-flex w-full">
+              <li key={sub.title} className="w-full min-w-0 max-w-full">
                 <a
                   href={sub.path}
                   onClick={onNavigate}
-                  className="text-[13px] text-text-secondary transition-colors hover:text-foreground"
+                  className="block max-w-full break-words text-[13px] leading-snug text-text-secondary transition-colors hover:text-foreground"
                 >
                   {sub.title}
                 </a>
@@ -360,8 +360,10 @@ function MegaDropdownContent({
   return (
     <div data-slot="mega-menu-dropdown-multi" className="flex flex-col gap-3">
       <ul
-        className="m-0 grid list-none gap-x-6 gap-y-4 p-0"
+        className="m-0 grid w-full list-none gap-x-6 gap-y-4 p-0"
         style={{
+          // Floor width lives on the panel (--nav-dropdown-width). Tracks use
+          // minmax(0,1fr) so long labels wrap inside the cell instead of bleeding.
           gridTemplateColumns: `repeat(${Math.max(1, columns)}, minmax(0, 1fr))`,
         }}
       >
@@ -446,7 +448,15 @@ function MegaDropdownPanel({
       className={cn(
         "absolute z-50 pointer-events-none",
         open && "pointer-events-auto",
-        variant === "horizontal" && cn("start-0 pt-1.5", isMulti ? "w-full min-w-[180px]" : "min-w-[180px]"),
+        // Horizontal multi must NOT use w-full (trigger <li> is only as wide as the label).
+        // Containing block is the nav (li drops `relative` when multi) so start-0 stays on-screen.
+        variant === "horizontal" &&
+          cn(
+            "pt-1.5",
+            isMulti
+              ? "start-0 top-full w-full min-w-[min(100%,var(--nav-dropdown-width,960px))] max-w-[var(--nav-dropdown-width,960px)]"
+              : "start-0 min-w-[180px]",
+          ),
         variant === "vertical" &&
           cn(
             "start-[var(--nav-width,260px)] top-[-24px] ps-1.5",
@@ -461,7 +471,7 @@ function MegaDropdownPanel({
       <div
         data-slot="mega-menu-dropdown-paper"
         className={cn(
-          "rounded-2xl border border-border bg-background p-4 shadow-ui-lg",
+          "w-full overflow-visible rounded-2xl border border-border bg-background p-4 shadow-ui-lg",
           isMulti ? "p-5" : "p-4",
         )}
       >
@@ -493,17 +503,38 @@ function MegaDesktopListItem({
   const [open, setOpen] = React.useState(false);
   const multi = isMultiList(item.children);
   const hasChild = !!item.children?.length;
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Wide horizontal mega panels position against the nav; a short close delay
+  // keeps hover alive while the pointer travels from the trigger to the panel.
+  const positionAgainstNav = variant === "horizontal" && multi;
 
   const openMenu = React.useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
     if (hasChild) setOpen(true);
   }, [hasChild]);
-  const closeMenu = React.useCallback(() => setOpen(false), []);
+  const closeMenu = React.useCallback(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setOpen(false);
+      closeTimerRef.current = null;
+    }, positionAgainstNav ? 140 : 0);
+  }, [positionAgainstNav]);
+
+  React.useEffect(
+    () => () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    },
+    [],
+  );
 
   return (
     <li
       data-slot="mega-menu-li"
       className={cn(
-        "relative",
+        !positionAgainstNav && "relative",
         variant === "horizontal" && "inline-block",
         item.disabled && "cursor-not-allowed",
       )}
@@ -558,7 +589,7 @@ export function MegaMenuHorizontal({
   return (
     <nav
       data-slot="mega-menu-horizontal"
-      className={cn("relative flex w-full", className)}
+      className={cn("relative flex w-full overflow-visible", className)}
       style={
         {
           "--nav-item-gap": "0.625rem",
@@ -569,6 +600,7 @@ export function MegaMenuHorizontal({
           "--nav-item-hover-bg": "hsl(var(--muted))",
           "--nav-item-active-bg": "transparent",
           "--nav-item-active-hover-bg": "color-mix(in oklab, hsl(var(--primary)) 8%, transparent)",
+          "--nav-dropdown-width": "960px",
           ...cssVars,
           ...style,
         } as React.CSSProperties
@@ -577,7 +609,7 @@ export function MegaMenuHorizontal({
     >
       <ul
         data-slot="mega-menu-ul"
-        className="m-0 flex list-none flex-row items-center gap-[var(--nav-item-gap)] p-0"
+        className="m-0 flex list-none flex-row items-center gap-[var(--nav-item-gap)] overflow-visible p-0"
       >
         {data.map((item) => (
           <MegaDesktopListItem
