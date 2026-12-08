@@ -28,6 +28,7 @@ import {
   TextUnderline,
 } from "@phosphor-icons/react";
 import { EditorContent, useEditor, type Editor } from "@tiptap/react";
+import { BubbleMenu } from "@tiptap/react/menus";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { Toggle } from "../atoms/toggle";
@@ -52,8 +53,20 @@ export type RichTextEditorProps = {
    * Defaults to true so demos match the Full item reference.
    */
   fullItem?: boolean;
+  /** Hide the floating selection bubble menu. */
+  hideBubbleMenu?: boolean;
   "aria-label"?: string;
 };
+
+/** Main toolbar hit target — Minimal `ToolbarItem` is 28×28 with 18px icons. */
+const TOOLBAR_BTN_CLASS =
+  "!size-7 h-7 w-7 shrink-0 p-0 data-[state=on]:bg-primary-lighter data-[state=on]:text-primary-darker";
+const TOOLBAR_ICON_CLASS = "size-[1.125rem]";
+
+/** Selection bubble is denser than the main toolbar (24×24 / 14px icons). */
+const BUBBLE_BTN_CLASS =
+  "!size-6 h-6 w-6 shrink-0 p-0 data-[state=on]:bg-primary-lighter data-[state=on]:text-primary-darker";
+const BUBBLE_ICON_CLASS = "size-3.5";
 
 type ToolbarBtnProps = {
   pressed?: boolean;
@@ -61,6 +74,7 @@ type ToolbarBtnProps = {
   label: string;
   onClick: () => void;
   children: React.ReactNode;
+  density?: "toolbar" | "bubble";
 };
 
 function ToolbarBtn({
@@ -69,6 +83,7 @@ function ToolbarBtn({
   label,
   onClick,
   children,
+  density = "toolbar",
 }: ToolbarBtnProps) {
   return (
     <Toggle
@@ -79,7 +94,7 @@ function ToolbarBtn({
       aria-label={label}
       title={label}
       onPressedChange={() => onClick()}
-      className="size-8 shrink-0 p-0 data-[state=on]:bg-primary-lighter data-[state=on]:text-primary-darker"
+      className={density === "bubble" ? BUBBLE_BTN_CLASS : TOOLBAR_BTN_CLASS}
     >
       {children}
     </Toggle>
@@ -90,11 +105,116 @@ function ToolbarGroup({ children }: { children: React.ReactNode }) {
   return <div className="flex items-center gap-0.5">{children}</div>;
 }
 
+function iconClass(density: "toolbar" | "bubble" = "toolbar") {
+  return density === "bubble" ? BUBBLE_ICON_CLASS : TOOLBAR_ICON_CLASS;
+}
+
 function headingLabel(editor: Editor): string {
   for (const level of [1, 2, 3, 4, 5, 6] as const) {
     if (editor.isActive("heading", { level })) return `Heading ${level}`;
   }
   return "Paragraph";
+}
+
+function promptEditorLink(editor: Editor) {
+  const prev = editor.getAttributes("link").href as string | undefined;
+  const next = window.prompt("URL", prev ?? "https://");
+  if (next === null) return;
+  if (next.trim() === "") {
+    editor.chain().focus().extendMarkRange("link").unsetLink().run();
+    return;
+  }
+  editor
+    .chain()
+    .focus()
+    .extendMarkRange("link")
+    .setLink({ href: next.trim() })
+    .run();
+}
+
+/**
+ * Floating selection toolbar — white rounded bubble above the selection.
+ * Contents match the user Minimal screenshot for marks we ship:
+ * Bold / Italic / Underline / Strike / Link / Unlink / Clear.
+ * Deferred (not in Minimal next-ts stack): Google Translate, highlight AB/ab, case Tt.
+ */
+function RichTextBubbleMenu({ editor }: { editor: Editor }) {
+  return (
+    <BubbleMenu
+      editor={editor}
+      options={{ placement: "top", offset: 8 }}
+      shouldShow={({ editor: ed, state }) => {
+        const { selection } = state;
+        if (selection.empty || !ed.isEditable) return false;
+        if (ed.isActive("codeBlock")) return false;
+        return true;
+      }}
+      className={cn(
+        "z-50 flex items-center gap-0.5 rounded-lg border border-border bg-background-paper px-1 py-0.5 shadow-ui-md",
+      )}
+      data-slot="rich-text-bubble-menu"
+      role="toolbar"
+      aria-label="Selection formatting"
+    >
+      <ToolbarBtn
+        density="bubble"
+        label="Bold"
+        pressed={editor.isActive("bold")}
+        onClick={() => editor.chain().focus().toggleBold().run()}
+      >
+        <TextB className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        density="bubble"
+        label="Italic"
+        pressed={editor.isActive("italic")}
+        onClick={() => editor.chain().focus().toggleItalic().run()}
+      >
+        <TextItalic className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        density="bubble"
+        label="Underline"
+        pressed={editor.isActive("underline")}
+        onClick={() => editor.chain().focus().toggleUnderline().run()}
+      >
+        <TextUnderline className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        density="bubble"
+        label="Strike"
+        pressed={editor.isActive("strike")}
+        onClick={() => editor.chain().focus().toggleStrike().run()}
+      >
+        <TextStrikethrough className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        density="bubble"
+        label="Link"
+        pressed={editor.isActive("link")}
+        onClick={() => promptEditorLink(editor)}
+      >
+        <LinkIcon className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        density="bubble"
+        label="Unset link"
+        disabled={!editor.isActive("link")}
+        onClick={() => editor.chain().focus().unsetLink().run()}
+      >
+        <LinkBreak className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+      <ToolbarBtn
+        density="bubble"
+        label="Clear formatting"
+        onClick={() =>
+          editor.chain().focus().clearNodes().unsetAllMarks().run()
+        }
+      >
+        <Eraser className={iconClass("bubble")} weight="bold" />
+      </ToolbarBtn>
+    </BubbleMenu>
+  );
 }
 
 function RichTextToolbar({
@@ -109,19 +229,7 @@ function RichTextToolbar({
   onToggleFullScreen: () => void;
 }) {
   const setLink = React.useCallback(() => {
-    const prev = editor.getAttributes("link").href as string | undefined;
-    const next = window.prompt("URL", prev ?? "https://");
-    if (next === null) return;
-    if (next.trim() === "") {
-      editor.chain().focus().extendMarkRange("link").unsetLink().run();
-      return;
-    }
-    editor
-      .chain()
-      .focus()
-      .extendMarkRange("link")
-      .setLink({ href: next.trim() })
-      .run();
+    promptEditorLink(editor);
   }, [editor]);
 
   const addImage = React.useCallback(() => {
@@ -154,7 +262,7 @@ function RichTextToolbar({
   return (
     <div
       data-slot="rich-text-toolbar"
-      className="flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-2"
+      className="flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-1.5"
       role="toolbar"
       aria-label="Formatting"
     >
@@ -164,7 +272,7 @@ function RichTextToolbar({
       <select
         id="rich-text-heading"
         aria-label="Heading"
-        className="h-8 max-w-[7.75rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground"
+        className="h-7 max-w-[7.75rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground"
         value={String(
           ([1, 2, 3, 4, 5, 6] as const).find((level) =>
             editor.isActive("heading", { level }),
@@ -192,28 +300,28 @@ function RichTextToolbar({
           pressed={editor.isActive("bold")}
           onClick={() => editor.chain().focus().toggleBold().run()}
         >
-          <TextB className="size-4" weight="bold" />
+          <TextB className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Italic"
           pressed={editor.isActive("italic")}
           onClick={() => editor.chain().focus().toggleItalic().run()}
         >
-          <TextItalic className="size-4" weight="bold" />
+          <TextItalic className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Underline"
           pressed={editor.isActive("underline")}
           onClick={() => editor.chain().focus().toggleUnderline().run()}
         >
-          <TextUnderline className="size-4" weight="bold" />
+          <TextUnderline className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Strike"
           pressed={editor.isActive("strike")}
           onClick={() => editor.chain().focus().toggleStrike().run()}
         >
-          <TextStrikethrough className="size-4" weight="bold" />
+          <TextStrikethrough className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
       </ToolbarGroup>
 
@@ -225,21 +333,21 @@ function RichTextToolbar({
           pressed={editor.isActive("bulletList")}
           onClick={() => editor.chain().focus().toggleBulletList().run()}
         >
-          <ListBullets className="size-4" weight="bold" />
+          <ListBullets className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Ordered list"
           pressed={editor.isActive("orderedList")}
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
         >
-          <ListNumbers className="size-4" weight="bold" />
+          <ListNumbers className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Task list"
           pressed={editor.isActive("taskList")}
           onClick={() => editor.chain().focus().toggleTaskList().run()}
         >
-          <ListChecks className="size-4" weight="bold" />
+          <ListChecks className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
       </ToolbarGroup>
 
@@ -251,28 +359,28 @@ function RichTextToolbar({
           pressed={editor.isActive({ textAlign: "left" })}
           onClick={() => editor.chain().focus().setTextAlign("left").run()}
         >
-          <TextAlignLeft className="size-4" weight="bold" />
+          <TextAlignLeft className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Align center"
           pressed={editor.isActive({ textAlign: "center" })}
           onClick={() => editor.chain().focus().setTextAlign("center").run()}
         >
-          <TextAlignCenter className="size-4" weight="bold" />
+          <TextAlignCenter className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Align right"
           pressed={editor.isActive({ textAlign: "right" })}
           onClick={() => editor.chain().focus().setTextAlign("right").run()}
         >
-          <TextAlignRight className="size-4" weight="bold" />
+          <TextAlignRight className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Align justify"
           pressed={editor.isActive({ textAlign: "justify" })}
           onClick={() => editor.chain().focus().setTextAlign("justify").run()}
         >
-          <TextAlignJustify className="size-4" weight="bold" />
+          <TextAlignJustify className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
       </ToolbarGroup>
 
@@ -285,14 +393,14 @@ function RichTextToolbar({
               pressed={editor.isActive("code")}
               onClick={() => editor.chain().focus().toggleCode().run()}
             >
-              <Code className="size-4" weight="bold" />
+              <Code className={TOOLBAR_ICON_CLASS} weight="bold" />
             </ToolbarBtn>
             <ToolbarBtn
               label="Code block"
               pressed={editor.isActive("codeBlock")}
               onClick={() => editor.chain().focus().toggleCodeBlock().run()}
             >
-              <CodeBlockIcon className="size-4" weight="bold" />
+              <CodeBlockIcon className={TOOLBAR_ICON_CLASS} weight="bold" />
             </ToolbarBtn>
           </ToolbarGroup>
           <Separator orientation="vertical" className="mx-0.5 h-4" />
@@ -302,13 +410,13 @@ function RichTextToolbar({
               pressed={editor.isActive("blockquote")}
               onClick={() => editor.chain().focus().toggleBlockquote().run()}
             >
-              <Quotes className="size-4" weight="bold" />
+              <Quotes className={TOOLBAR_ICON_CLASS} weight="bold" />
             </ToolbarBtn>
             <ToolbarBtn
               label="Horizontal rule"
               onClick={() => editor.chain().focus().setHorizontalRule().run()}
             >
-              <Minus className="size-4" weight="bold" />
+              <Minus className={TOOLBAR_ICON_CLASS} weight="bold" />
             </ToolbarBtn>
           </ToolbarGroup>
         </>
@@ -322,20 +430,20 @@ function RichTextToolbar({
           pressed={editor.isActive("link")}
           onClick={setLink}
         >
-          <LinkIcon className="size-4" weight="bold" />
+          <LinkIcon className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Unset link"
           disabled={!editor.isActive("link")}
           onClick={() => editor.chain().focus().unsetLink().run()}
         >
-          <LinkBreak className="size-4" weight="bold" />
+          <LinkBreak className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn label="Image" onClick={addImage}>
-          <ImageIcon className="size-4" weight="bold" />
+          <ImageIcon className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn label="Insert table" onClick={insertTable}>
-          <TableIcon className="size-4" weight="bold" />
+          <TableIcon className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
       </ToolbarGroup>
 
@@ -346,7 +454,7 @@ function RichTextToolbar({
           label="Hard break"
           onClick={() => editor.chain().focus().setHardBreak().run()}
         >
-          <ArrowElbowDownLeft className="size-4" weight="bold" />
+          <ArrowElbowDownLeft className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
         <ToolbarBtn
           label="Clear formatting"
@@ -354,7 +462,7 @@ function RichTextToolbar({
             editor.chain().focus().clearNodes().unsetAllMarks().run()
           }
         >
-          <Eraser className="size-4" weight="bold" />
+          <Eraser className={TOOLBAR_ICON_CLASS} weight="bold" />
         </ToolbarBtn>
       </ToolbarGroup>
 
@@ -367,14 +475,14 @@ function RichTextToolbar({
               disabled={!editor.can().undo()}
               onClick={() => editor.chain().focus().undo().run()}
             >
-              <ArrowCounterClockwise className="size-4" weight="bold" />
+              <ArrowCounterClockwise className={TOOLBAR_ICON_CLASS} weight="bold" />
             </ToolbarBtn>
             <ToolbarBtn
               label="Redo"
               disabled={!editor.can().redo()}
               onClick={() => editor.chain().focus().redo().run()}
             >
-              <ArrowClockwise className="size-4" weight="bold" />
+              <ArrowClockwise className={TOOLBAR_ICON_CLASS} weight="bold" />
             </ToolbarBtn>
           </ToolbarGroup>
         </>
@@ -389,9 +497,9 @@ function RichTextToolbar({
           onClick={onToggleFullScreen}
         >
           {fullScreen ? (
-            <CornersIn className="size-4" weight="bold" />
+            <CornersIn className={TOOLBAR_ICON_CLASS} weight="bold" />
           ) : (
-            <CornersOut className="size-4" weight="bold" />
+            <CornersOut className={TOOLBAR_ICON_CLASS} weight="bold" />
           )}
         </ToolbarBtn>
       </ToolbarGroup>
@@ -414,6 +522,7 @@ export function RichTextEditor({
   toolbarClassName,
   hideToolbar = false,
   fullItem = true,
+  hideBubbleMenu = false,
   "aria-label": ariaLabel = "Rich text editor",
 }: RichTextEditorProps) {
   const onChangeRef = React.useRef(onChange);
@@ -484,6 +593,9 @@ export function RichTextEditor({
             onToggleFullScreen={() => setFullScreen((prev) => !prev)}
           />
         </div>
+      ) : null}
+      {!hideBubbleMenu && editor && editable ? (
+        <RichTextBubbleMenu editor={editor} />
       ) : null}
       <div
         className={cn(

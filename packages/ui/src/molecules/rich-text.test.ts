@@ -39,6 +39,15 @@ describe("Rich text surface", () => {
     );
   });
 
+  it("keeps selection-bubble deferred extras out of the TipTap schema", () => {
+    // Bubble ships B/I/U/S/Link/Unlink/Clear. Minimal next-ts has no BubbleMenu
+    // source; screenshot extras (Translate / highlight AB·ab / case Tt) stay out.
+    const extensions = createRichTextExtensions();
+    const names = extensions.map((ext: { name: string }) => ext.name);
+    expect(names).not.toEqual(expect.arrayContaining(["highlight"]));
+    expect(names).not.toEqual(expect.arrayContaining(["textStyle"]));
+  });
+
   it("converts TipTap HTML to Markdown like Minimal", () => {
     expect(isMarkdownContent("# Hello")).toBe(true);
     expect(isMarkdownContent("<h1>Hello</h1>")).toBe(false);
