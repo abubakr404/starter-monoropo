@@ -230,6 +230,8 @@ export const figmaComponentNodes = {
   Carousel: "37:66",
   /** Embla Carousel patterns board — Design System page section. */
   CarouselPatterns: "293:337",
+  /** Motion for React usage note — Design System Catalog (below Embla). */
+  MotionNote: "318:383",
   Command: "37:73",
   MenuItem: "37:84",
   Snackbar: "37:95",

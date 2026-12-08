@@ -121,6 +121,7 @@ import {
   adsAnnouncementDemo,
 } from "@starter-monoropo/ui/organisms/ads-announcement";
 import { CarouselPatternsSlot } from "@starter-monoropo/ui/organisms/carousel-patterns";
+import { MotionPatternsSlot } from "@starter-monoropo/ui/organisms/motion-patterns";
 import { RichTextPatternsSlot } from "@starter-monoropo/ui/organisms/rich-text-patterns";
 import { OnboardingContent } from "@starter-monoropo/ui/templates/onboarding-content";
 import { LoginContent } from "@starter-monoropo/ui/templates/login-content";
@@ -155,6 +156,7 @@ type CategoryId =
   | "patterns"
   | "ads"
   | "carousel"
+  | "motion"
   | "richText";
 
 type DateRange = { from: Date | undefined; to?: Date };
@@ -184,6 +186,7 @@ const CATEGORIES: {
   { id: "patterns", label: "Patterns", labelAr: "الأنماط", icon: ImageIcon },
   { id: "ads", label: "Ads carousel", labelAr: "إعلانات", icon: LayoutDashboard },
   { id: "carousel", label: "Embla carousel", labelAr: "كاروسيل Embla", icon: LayoutDashboard },
+  { id: "motion", label: "Motion", labelAr: "موشن", icon: LayoutDashboard },
   { id: "richText", label: "Rich text", labelAr: "نص غني", icon: LayoutDashboard },
 ];
 
@@ -1239,6 +1242,19 @@ function EmblaCarouselGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   );
 }
 
+function MotionGalleryPanel({ locale }: { locale: "en" | "ar" }) {
+  return (
+    <Panel title="Motion" titleAr="موشن" locale={locale}>
+      <p className="text-xs text-muted-foreground">
+        {locale === "ar"
+          ? "Motion for React · import من @starter-monoropo/ui/lib/motion · يحترم تقليل الحركة"
+          : "Motion for React · import from @starter-monoropo/ui/lib/motion · respects reduced motion"}
+      </p>
+      <MotionPatternsSlot locale={locale} />
+    </Panel>
+  );
+}
+
 function RichTextGalleryPanel({ locale }: { locale: "en" | "ar" }) {
   return (
     <Panel title="Rich text" titleAr="نص غني" locale={locale}>
@@ -1418,6 +1434,8 @@ function CategoryContent({
       return <AdsCarouselGalleryPanel locale={locale} />;
     case "carousel":
       return <EmblaCarouselGalleryPanel locale={locale} />;
+    case "motion":
+      return <MotionGalleryPanel locale={locale} />;
     case "richText":
       return <RichTextGalleryPanel locale={locale} />;
     default:
