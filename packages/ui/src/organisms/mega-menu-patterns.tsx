@@ -19,6 +19,7 @@ import { cn } from "../lib/utils";
 import {
   MegaMenuHorizontal,
   MegaMenuMobile,
+  MegaMenuMobileCollapse,
   MegaMenuVertical,
   type MegaMenuItemData,
   type MegaMenuProps,
@@ -112,6 +113,16 @@ const MULTI_CHILDREN = [
   { subheader: "Machine tools", items: ARR_5 },
 ];
 
+const SHORT_CHILDREN = [
+  {
+    items: [
+      { title: "Foods", path: "#" },
+      { title: "Cosmetics", path: "#" },
+      { title: "Clothes", path: "#" },
+    ],
+  },
+];
+
 export const MEGA_MENU_DEMO_ITEMS: MegaMenuItemData[] = [
   {
     title: "Item 1",
@@ -140,43 +151,20 @@ export const MEGA_MENU_DEMO_ITEMS: MegaMenuItemData[] = [
     path: "#",
     icon: <Confetti weight="duotone" className="size-[22px]" />,
     info: "+72",
-    children: [
-      {
-        items: [
-          { title: "Foods", path: "#" },
-          { title: "Cosmetics", path: "#" },
-          { title: "Clothes", path: "#" },
-        ],
-      },
-    ],
+    children: SHORT_CHILDREN,
   },
   {
     title: "Item 5",
     path: "#",
     icon: <Images weight="duotone" className="size-[22px]" />,
-    children: [
-      {
-        items: [
-          { title: "Foods", path: "#" },
-          { title: "Cosmetics", path: "#" },
-          { title: "Clothes", path: "#" },
-        ],
-      },
-    ],
+    info: <Badge variant="secondary">+12</Badge>,
+    children: SHORT_CHILDREN,
   },
   {
     title: "Item 6",
     path: "#",
     icon: <Headphones weight="duotone" className="size-[22px]" />,
-    children: [
-      {
-        items: [
-          { title: "Foods", path: "#" },
-          { title: "Cosmetics", path: "#" },
-          { title: "Clothes", path: "#" },
-        ],
-      },
-    ],
+    children: SHORT_CHILDREN,
   },
   {
     title: "Item 7",
@@ -219,30 +207,30 @@ export const MEGA_MENU_DEMO_WITH_RENDER: MegaMenuProps["data"] = [
     path: "#",
     icon: "icon.item4",
     info: ["info.item4", "+72"],
-    children: [
-      {
-        items: [
-          { title: "Foods", path: "#" },
-          { title: "Cosmetics", path: "#" },
-          { title: "Clothes", path: "#" },
-        ],
-      },
-    ],
+    children: SHORT_CHILDREN,
   },
   {
     title: "Item 5",
     path: "#",
     icon: "icon.item5",
-    children: [
-      {
-        items: [
-          { title: "Foods", path: "#" },
-          { title: "Cosmetics", path: "#" },
-          { title: "Clothes", path: "#" },
-        ],
-      },
-    ],
+    info: ["info.item5", "+12"],
+    children: SHORT_CHILDREN,
   },
+];
+
+/** Horizontal strip focused on simple single-column dropdown. */
+export const MEGA_MENU_SIMPLE_DROPDOWN: MegaMenuItemData[] = [
+  MEGA_MENU_DEMO_ITEMS[2]!,
+  MEGA_MENU_DEMO_ITEMS[4]!,
+  MEGA_MENU_DEMO_ITEMS[5]!,
+];
+
+/** Vertical short-list flyout demos. */
+export const MEGA_MENU_SHORT_FLYOUT: MegaMenuItemData[] = [
+  MEGA_MENU_DEMO_ITEMS[3]!,
+  MEGA_MENU_DEMO_ITEMS[4]!,
+  MEGA_MENU_DEMO_ITEMS[5]!,
+  MEGA_MENU_DEMO_ITEMS[6]!,
 ];
 
 const NAV_ICONS = {
@@ -256,6 +244,7 @@ const NAV_ICONS = {
 const NAV_INFO = (val: string) => ({
   "info.item3": <Badge variant="secondary">{val}</Badge>,
   "info.item4": <>{val}</>,
+  "info.item5": <Badge variant="secondary">{val}</Badge>,
 });
 
 function PatternBlock({
@@ -273,7 +262,7 @@ function PatternBlock({
   );
 }
 
-/** Gallery demos: horizontal mega, vertical flyout, mobile Drawer. */
+/** Gallery demos: horizontal mega, simple dropdown, vertical flyout, drawer, collapse. */
 export function MegaMenuPatternsSlot({
   locale = "en",
   className,
@@ -290,7 +279,7 @@ export function MegaMenuPatternsSlot({
       className={cn("flex w-full flex-col gap-10", className)}
       {...props}
     >
-      <PatternBlock title={ar ? "أفقي تحت الشريط" : "Horizontal · under nav"}>
+      <PatternBlock title={ar ? "أفقي · قائمة عملاقة بمنتجات" : "Horizontal · mega with products"}>
         <div className="overflow-visible rounded-2xl border border-border bg-background shadow-ui-sm">
           <div className="flex items-center gap-4 border-b border-border px-4 py-3">
             <p className="shrink-0 text-base font-semibold">
@@ -307,7 +296,44 @@ export function MegaMenuPatternsSlot({
         </div>
       </PatternBlock>
 
-      <PatternBlock title={ar ? "عمودي مع قائمة منبثقة" : "Vertical · sidebar flyout"}>
+      <PatternBlock title={ar ? "أفقي · قائمة منسدلة بسيطة" : "Horizontal · simple dropdown list"}>
+        <div className="overflow-visible rounded-2xl border border-border bg-background shadow-ui-sm">
+          <div className="flex items-center gap-4 border-b border-border px-4 py-3">
+            <p className="shrink-0 text-base font-semibold">
+              {ar ? "قوائم بسيطة" : "Simple lists"}
+            </p>
+            <MegaMenuHorizontal
+              data={MEGA_MENU_SIMPLE_DROPDOWN}
+              cssVars={{ "--nav-item-gap": "8px" } as React.CSSProperties}
+              className="min-w-0 flex-1 justify-end"
+            />
+          </div>
+          <div className="h-28 bg-background-neutral/40" />
+        </div>
+      </PatternBlock>
+
+      <PatternBlock title={ar ? "عمودي · منبثق قصير" : "Vertical · short flyout lists"}>
+        <div className="flex h-[420px] w-full gap-3">
+          <div className="flex w-[280px] shrink-0 flex-col overflow-visible rounded-2xl border border-border bg-background">
+            <p className="p-4 text-base font-semibold">{ar ? "قائمة قصيرة" : "Short flyout"}</p>
+            <Separator className="mb-2" />
+            <MegaMenuVertical
+              data={MEGA_MENU_SHORT_FLYOUT}
+              columns={1}
+              cssVars={
+                {
+                  "--nav-item-gap": "8px",
+                  "--nav-width": "260px",
+                  "--nav-dropdown-width": "240px",
+                } as React.CSSProperties
+              }
+            />
+          </div>
+          <div className="min-w-0 flex-1 rounded-2xl border border-dashed border-border bg-background-neutral/30" />
+        </div>
+      </PatternBlock>
+
+      <PatternBlock title={ar ? "عمودي · منبثق أعمدة + منتجات" : "Vertical · multi flyout + products"}>
         <div className="flex h-[640px] w-full gap-3">
           <div className="flex w-[280px] shrink-0 flex-col overflow-visible rounded-2xl border border-border bg-background">
             <p className="p-4 text-base font-semibold">{ar ? "قائمة عمودية" : "Vertical menu"}</p>
@@ -348,6 +374,30 @@ export function MegaMenuPatternsSlot({
             bottomArea: (
               <div className="border-t border-border p-4 text-center text-sm font-semibold text-text-secondary">
                 Bottom
+              </div>
+            ),
+          }}
+        />
+      </PatternBlock>
+
+      <PatternBlock
+        title={ar ? "جوال · طي هرمي (ليس الدرج)" : "Mobile · hierarchical collapse (not drawer)"}
+      >
+        <MegaMenuMobileCollapse
+          data={MEGA_MENU_DEMO_ITEMS}
+          defaultOpenTitles={["Item 1", "Item 3"]}
+          cssVars={{ "--nav-item-gap": "4px" } as React.CSSProperties}
+          slots={{
+            topArea: (
+              <div className="border-b border-border px-4 py-3">
+                <p className="text-sm font-semibold">
+                  {ar ? "قائمة متدرجة" : "Collapse menu"}
+                </p>
+              </div>
+            ),
+            bottomArea: (
+              <div className="border-t border-border p-3 text-center text-xs font-medium text-text-secondary">
+                {ar ? "بدون درج" : "Not a drawer"}
               </div>
             ),
           }}

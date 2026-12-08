@@ -21,23 +21,45 @@ await page.screenshot({
   fullPage: true,
 });
 
-const horizontal = page.locator('[data-slot="mega-menu-horizontal"]').first();
-if (await horizontal.count()) {
-  await horizontal.locator('[data-slot="mega-menu-item-title"]').first().hover();
+const horizontals = page.locator('[data-slot="mega-menu-horizontal"]');
+if (await horizontals.count()) {
+  // Horizontal mega with products (first strip — Item 1)
+  await horizontals.nth(0).locator('[data-slot="mega-menu-item-title"]').first().hover();
   await page.waitForTimeout(500);
   await page.screenshot({
     path: path.join(outDir, "impl-mega-menu-horizontal-open.png"),
   });
+
+  // Simple dropdown list (second strip — Item 3 style)
+  if ((await horizontals.count()) > 1) {
+    await horizontals.nth(1).scrollIntoViewIfNeeded();
+    await horizontals.nth(1).locator('[data-slot="mega-menu-item-title"]').first().hover();
+    await page.waitForTimeout(500);
+    await page.screenshot({
+      path: path.join(outDir, "impl-mega-menu-simple-dropdown.png"),
+    });
+  }
 }
 
-const vertical = page.locator('[data-slot="mega-menu-vertical"]').first();
-if (await vertical.count()) {
-  await vertical.scrollIntoViewIfNeeded();
-  await vertical.locator('[data-slot="mega-menu-item-title"]').first().hover();
+const verticals = page.locator('[data-slot="mega-menu-vertical"]');
+if (await verticals.count()) {
+  // Short flyout
+  await verticals.nth(0).scrollIntoViewIfNeeded();
+  await verticals.nth(0).locator('[data-slot="mega-menu-item-title"]').first().hover();
   await page.waitForTimeout(500);
   await page.screenshot({
-    path: path.join(outDir, "impl-mega-menu-vertical-open.png"),
+    path: path.join(outDir, "impl-mega-menu-vertical-short.png"),
   });
+
+  // Multi flyout + products
+  if ((await verticals.count()) > 1) {
+    await verticals.nth(1).scrollIntoViewIfNeeded();
+    await verticals.nth(1).locator('[data-slot="mega-menu-item-title"]').first().hover();
+    await page.waitForTimeout(500);
+    await page.screenshot({
+      path: path.join(outDir, "impl-mega-menu-vertical-open.png"),
+    });
+  }
 }
 
 const mobileTrigger = page.getByRole("button", { name: /Mobile menu|قائمة الجوال/i }).first();
@@ -56,6 +78,29 @@ if (await mobileTrigger.count()) {
       path: path.join(outDir, "impl-mega-menu-mobile-subdrawer.png"),
     });
   }
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+}
+
+const collapse = page.locator('[data-slot="mega-menu-mobile-collapse"]').first();
+if (await collapse.count()) {
+  await collapse.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await page.screenshot({
+    path: path.join(outDir, "impl-mega-menu-mobile-collapse.png"),
+  });
+}
+
+// Badges visible in horizontal strip (+3 / +72 / +12)
+if (await horizontals.count()) {
+  await horizontals.nth(0).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await page.screenshot({
+    path: path.join(outDir, "impl-mega-menu-badges.png"),
+    clip: { x: 0, y: 40, width: 1440, height: 120 },
+  });
 }
 
 await browser.close();

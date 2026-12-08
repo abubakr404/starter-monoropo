@@ -1263,8 +1263,8 @@ function MegaMenuGalleryPanel({ locale }: { locale: "en" | "ar" }) {
     <Panel title="Mega menu" titleAr="قائمة عملاقة" locale={locale}>
       <p className="text-xs text-muted-foreground">
         {locale === "ar"
-          ? "أفقي تحت الشريط · عمودي مع منبثق (أعمدة + كاروسيل Embla + منتجات ساخنة) · جوال Drawer"
-          : "Horizontal under nav · vertical flyout (columns + Embla carousel + hot products) · mobile Drawer"}
+          ? "أفقي بمنتجات · قوائم منسدلة بسيطة · منبثق قصير · درج جوال · طي هرمي (ليس الدرج) · شارات +12"
+          : "Horizontal + products · simple dropdowns · short flyout · mobile Drawer · hierarchical collapse (not drawer) · badges +12"}
       </p>
       <MegaMenuPatternsSlot locale={locale} />
     </Panel>

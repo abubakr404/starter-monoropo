@@ -52,8 +52,8 @@ export default function QaMegaMenuPage() {
       <header className="mb-6 space-y-1">
         <h1 className="text-xl font-semibold">
           {mode.locale === "ar"
-            ? "قائمة عملاقة — أفقي / عمودي / درج"
-            : "Mega menu — horizontal / vertical / drawer"}
+            ? "قائمة عملاقة — أفقي / عمودي / درج / طي هرمي"
+            : "Mega menu — horizontal / vertical / drawer / collapse"}
         </h1>
         <p className="text-sm text-muted-foreground">
           theme={mode.theme} · locale={mode.locale} · Figma 324:807

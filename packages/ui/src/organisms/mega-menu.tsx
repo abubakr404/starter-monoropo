@@ -20,6 +20,11 @@ import {
   SheetTitle,
   SheetDescription,
 } from "../molecules/sheet";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../molecules/collapsible";
 import { motion, useReducedMotion } from "../lib/motion";
 import { useDirection, type UiDirection } from "../lib/direction";
 import { cn } from "../lib/utils";
@@ -85,6 +90,8 @@ export type MegaMenuProps = Omit<React.ComponentProps<"nav">, "children"> & {
   columns?: number;
   /** Embla slides visible in product carousel. */
   slidesToShow?: number;
+  /** Prefill open accordion keys (mobile collapse demos / QA). */
+  defaultOpenTitles?: string[];
 };
 
 /* ------------------------------------------------------------------ */
@@ -124,24 +131,30 @@ function isMultiList(children?: MegaMenuChildGroup[]) {
 /* Shared atoms                                                        */
 /* ------------------------------------------------------------------ */
 
-function MegaNavItem({
-  item,
-  open,
-  active,
-  render,
-  enabledRootRedirect,
-  onActivate,
-  className,
-  ...props
-}: {
-  item: MegaMenuItemData;
-  open?: boolean;
-  active?: boolean;
-  render?: MegaMenuRenderProps;
-  enabledRootRedirect?: boolean;
-  onActivate?: () => void;
-  className?: string;
-} & React.HTMLAttributes<HTMLElement>) {
+const MegaNavItem = React.forwardRef<
+  HTMLButtonElement | HTMLAnchorElement,
+  {
+    item: MegaMenuItemData;
+    open?: boolean;
+    active?: boolean;
+    render?: MegaMenuRenderProps;
+    enabledRootRedirect?: boolean;
+    onActivate?: () => void;
+    className?: string;
+  } & React.HTMLAttributes<HTMLElement>
+>(function MegaNavItem(
+  {
+    item,
+    open,
+    active,
+    render,
+    enabledRootRedirect,
+    onActivate,
+    className,
+    ...props
+  },
+  ref,
+) {
   const hasChild = !!item.children?.length;
   const icon = resolveIcon(item.icon, render);
   const info = resolveInfo(item.info, render);
@@ -194,6 +207,7 @@ function MegaNavItem({
   if (hasChild && !enabledRootRedirect) {
     return (
       <button
+        ref={ref as React.Ref<HTMLButtonElement>}
         type="button"
         aria-label={item.title}
         aria-expanded={open}
@@ -213,6 +227,7 @@ function MegaNavItem({
 
   return (
     <a
+      ref={ref as React.Ref<HTMLAnchorElement>}
       aria-label={item.title}
       aria-disabled={disabled || undefined}
       className={stateClass}
@@ -223,7 +238,8 @@ function MegaNavItem({
       {content}
     </a>
   );
-}
+});
+MegaNavItem.displayName = "MegaNavItem";
 
 function MegaSubList({
   groups,
@@ -822,5 +838,214 @@ export function MegaMenuMobile({
         </SheetContent>
       </Sheet>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile collapse (hierarchical accordion — NOT drawer)               */
+/* ------------------------------------------------------------------ */
+
+function CollapseGroup({
+  group,
+  onNavigate,
+  defaultOpen,
+}: {
+  group: MegaMenuChildGroup;
+  onNavigate?: () => void;
+  defaultOpen?: boolean;
+}) {
+  const [open, setOpen] = React.useState(!!defaultOpen);
+  const key = group.subheader ?? group.items[0]?.title ?? "group";
+
+  if (!group.subheader) {
+    return (
+      <ul data-slot="mega-menu-collapse-leaf" className="ms-8 flex list-none flex-col gap-1.5 p-0">
+        {group.items.map((sub) => (
+          <li key={sub.title}>
+            <a
+              href={sub.path}
+              onClick={onNavigate}
+              className="text-[13px] text-text-secondary transition-colors hover:text-foreground"
+            >
+              {sub.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} data-slot="mega-menu-collapse-group">
+      <CollapsibleTrigger asChild>
+        <button
+          type="button"
+          aria-expanded={open}
+          className="flex w-full min-h-9 items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm font-semibold text-foreground transition-colors hover:bg-[var(--nav-item-hover-bg,hsl(var(--muted)))]"
+        >
+          <span className="flex-1 truncate">{group.subheader}</span>
+          <CaretRight
+            weight="bold"
+            className={cn(
+              "size-3.5 shrink-0 opacity-60 transition-transform rtl:rotate-180",
+              open && "rotate-90 rtl:-rotate-90",
+            )}
+          />
+        </button>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+        <ul className="ms-6 mb-1 mt-1 flex list-none flex-col gap-1.5 border-s border-border ps-3">
+          {group.items.map((sub) => (
+            <li key={`${key}-${sub.title}`}>
+              <a
+                href={sub.path}
+                onClick={onNavigate}
+                className="text-[13px] text-text-secondary transition-colors hover:text-foreground"
+              >
+                {sub.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}
+
+function CollapseNavListItem({
+  item,
+  render,
+  enabledRootRedirect,
+  defaultOpen,
+  onNavigate,
+}: {
+  item: MegaMenuItemData;
+  render?: MegaMenuRenderProps;
+  enabledRootRedirect?: boolean;
+  defaultOpen?: boolean;
+  onNavigate?: () => void;
+}) {
+  const [open, setOpen] = React.useState(!!defaultOpen);
+  const hasChild = !!item.children?.length;
+  const multi = isMultiList(item.children);
+
+  if (!hasChild) {
+    return (
+      <li data-slot="mega-menu-li" className={cn(item.disabled && "cursor-not-allowed")}>
+        <MegaNavItem
+          item={item}
+          render={render}
+          enabledRootRedirect={enabledRootRedirect}
+          onActivate={onNavigate}
+        />
+      </li>
+    );
+  }
+
+  return (
+    <li data-slot="mega-menu-li" className={cn(item.disabled && "cursor-not-allowed")}>
+      <Collapsible open={open} onOpenChange={setOpen} data-slot="mega-menu-collapse-item">
+        <CollapsibleTrigger asChild>
+          <MegaNavItem
+            item={item}
+            open={open}
+            render={render}
+            enabledRootRedirect={enabledRootRedirect}
+            className={cn(
+              "[&_[data-slot=mega-menu-item-arrow]]:transition-transform",
+              open &&
+                "[&_[data-slot=mega-menu-item-arrow]]:rotate-90 rtl:[&_[data-slot=mega-menu-item-arrow]]:-rotate-90",
+            )}
+          />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+          <div
+            data-slot="mega-menu-collapse-panel"
+            className="ms-2 flex flex-col gap-1 border-s border-border py-1 ps-2"
+          >
+            {multi
+              ? item.children!.map((group) => (
+                  <CollapseGroup
+                    key={group.subheader ?? group.items[0]?.title}
+                    group={group}
+                    onNavigate={onNavigate}
+                    defaultOpen={defaultOpen && group === item.children![0]}
+                  />
+                ))
+              : (
+                  <ul className="ms-6 flex list-none flex-col gap-1.5 p-0">
+                    <MegaSubList groups={item.children!} onNavigate={onNavigate} />
+                  </ul>
+                )}
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    </li>
+  );
+}
+
+/**
+ * Inline hierarchical mobile menu (nested accordion / collapse).
+ * Distinct from {@link MegaMenuMobile} Drawer/Sheet navigation.
+ */
+export function MegaMenuMobileCollapse({
+  data,
+  render,
+  slots,
+  enabledRootRedirect,
+  cssVars,
+  defaultOpenTitles,
+  className,
+  style,
+  ...props
+}: MegaMenuProps) {
+  const openSet = React.useMemo(
+    () => new Set(defaultOpenTitles ?? []),
+    [defaultOpenTitles],
+  );
+
+  const vars = {
+    "--nav-width": "100%",
+    "--nav-item-gap": "0.25rem",
+    "--nav-item-height": "40px",
+    "--nav-item-radius": "0.5rem",
+    "--nav-item-padding-x": "0.75rem",
+    "--nav-item-padding-y": "0.5rem",
+    "--nav-item-hover-bg": "hsl(var(--muted))",
+    "--nav-item-active-bg": "color-mix(in oklab, hsl(var(--primary)) 8%, transparent)",
+    "--nav-item-active-hover-bg": "color-mix(in oklab, hsl(var(--primary)) 16%, transparent)",
+    ...cssVars,
+  } as React.CSSProperties;
+
+  return (
+    <div
+      data-slot="mega-menu-mobile-collapse-shell"
+      className="flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-ui-sm"
+      style={{ ...vars, ...style }}
+    >
+      {slots?.topArea}
+      <nav
+        data-slot="mega-menu-mobile-collapse"
+        className={cn("py-2", className)}
+        style={vars}
+        {...props}
+      >
+        <ul
+          data-slot="mega-menu-ul"
+          className="m-0 flex list-none flex-col gap-[var(--nav-item-gap)] p-0"
+        >
+          {data.map((item) => (
+            <CollapseNavListItem
+              key={item.title}
+              item={item}
+              render={render}
+              enabledRootRedirect={enabledRootRedirect}
+              defaultOpen={openSet.has(item.title)}
+            />
+          ))}
+        </ul>
+      </nav>
+      {slots?.bottomArea}
+    </div>
   );
 }
