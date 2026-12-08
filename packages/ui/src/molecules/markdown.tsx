@@ -154,7 +154,7 @@ const defaultComponents: Components = {
       </li>
     );
   },
-  input: ({ type, checked, ...props }) => {
+  input: ({ type, checked, className, ...props }) => {
     const rest = omitNodeProp(props as Record<string, unknown>);
     if (type === "checkbox") {
       const isChecked = coerceCheckboxChecked(checked);
@@ -162,7 +162,7 @@ const defaultComponents: Components = {
         <input
           {...rest}
           type="checkbox"
-          className="ui-prose-checkbox"
+          className={cn("ui-prose-checkbox", className)}
           disabled
           readOnly
           checked={isChecked}
@@ -170,7 +170,9 @@ const defaultComponents: Components = {
         />
       );
     }
-    return <input type={type} checked={checked} {...rest} />;
+    return (
+      <input type={type} checked={checked} className={className} {...rest} />
+    );
   },
 };
 

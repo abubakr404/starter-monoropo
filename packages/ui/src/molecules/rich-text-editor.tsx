@@ -313,7 +313,7 @@ function RichTextToolbar({
   return (
     <div
       data-slot="rich-text-toolbar"
-      className="flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-1.5"
+      className="flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-2"
       role="toolbar"
       aria-label="Formatting"
     >

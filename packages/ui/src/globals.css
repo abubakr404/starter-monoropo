@@ -213,24 +213,32 @@ html.dark .ui-host-nav-active {
   margin: 0 auto 1.25em;
   border-radius: 1rem;
 }
-.ui-prose-table-wrap {
+.ui-prose-table-wrap,
+.ui-prose .tableWrapper {
   margin: 0.85rem 0;
   overflow-x: auto;
 }
+/* Tables — Minimal divider borders (editor ProseMirror + Markdown preview) */
 .ui-prose-table,
-.ui-prose :where(table) {
+.ui-prose :where(table),
+.ui-prose .tableWrapper table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
-  border: 1px solid hsl(var(--ui-border));
+  border: 1px solid hsl(var(--ui-grey-300));
+  background: hsl(var(--ui-background-paper));
 }
 .ui-prose :where(th),
-.ui-prose :where(td) {
-  border: 1px solid hsl(var(--ui-border));
+.ui-prose :where(td),
+.ui-prose .tableWrapper :where(th),
+.ui-prose .tableWrapper :where(td) {
+  border: 1px solid hsl(var(--ui-grey-300));
   padding: 0.5rem 0.75rem;
   text-align: start;
+  vertical-align: top;
 }
-.ui-prose :where(th) {
+.ui-prose :where(th),
+.ui-prose .tableWrapper :where(th) {
   background: hsl(var(--ui-background-neutral));
   font-weight: 700;
 }
@@ -263,7 +271,7 @@ html.dark .ui-host-nav-active {
 /* TipTap source of truth on <li data-checked> — keep preview in sync even if input attrs lag */
 .ui-prose li[data-checked="true"] > label > input[type="checkbox"],
 .ui-prose li[data-checked="true"] > input[type="checkbox"] {
-  background: hsl(var(--ui-success-500, var(--ui-primary)));
+  background: hsl(var(--ui-success-500));
 }
 .ui-prose-checkbox:checked::after,
 .ui-prose input[type="checkbox"]:checked::after,
@@ -287,7 +295,7 @@ html.dark .ui-prose-checkbox:checked,
 html.dark .ui-prose input[type="checkbox"]:checked,
 html.dark .ui-prose li[data-checked="true"] > label > input[type="checkbox"],
 html.dark .ui-prose li[data-checked="true"] > input[type="checkbox"] {
-  background: hsl(var(--ui-success-500, var(--ui-primary)));
+  background: hsl(var(--ui-success-500));
 }
 /* Unchecked TipTap items must not keep a stale :checked paint */
 .ui-prose li[data-checked="false"] > label > input[type="checkbox"],
@@ -304,14 +312,29 @@ html.dark .ui-prose li[data-checked="false"] > input[type="checkbox"] {
 }
 .ui-prose-task-list,
 .ui-prose ul.contains-task-list,
-.ui-prose ul[data-type="taskList"] {
+.ui-prose ul[data-type="taskList"],
+/* ProseHtml demos / raw lists that only wrap checkbox items */
+.ui-prose ul:has(> li > .ui-prose-checkbox),
+.ui-prose ul:has(> li > input[type="checkbox"]),
+.ui-prose ul:has(> li > label > input[type="checkbox"]) {
   list-style: none;
   padding-inline-start: 0;
   margin: 0.65rem 0;
 }
+.ui-prose li:has(.ui-prose-checkbox),
+.ui-prose li:has(input[type="checkbox"]) {
+  list-style: none;
+}
+/* GFM / ProseHtml: checkbox + text on one row */
 .ui-prose li:has(> .ui-prose-checkbox),
 .ui-prose li:has(> input[type="checkbox"]) {
-  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ui-prose li:has(> .ui-prose-checkbox) > .ui-prose-checkbox,
+.ui-prose li:has(> input[type="checkbox"]) > input[type="checkbox"] {
+  margin: 0;
 }
 .ui-prose-task-item,
 .ui-prose li.task-list-item,
@@ -320,14 +343,18 @@ html.dark .ui-prose li[data-checked="false"] > input[type="checkbox"] {
   align-items: flex-start;
   gap: 0.5rem;
   line-height: 2;
+  list-style: none;
 }
 .ui-prose-task-item > label,
 .ui-prose li[data-type="taskItem"] > label {
-  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.35rem;
 }
 .ui-prose-task-item > div,
 .ui-prose li[data-type="taskItem"] > div {
   flex: 1;
+  min-width: 0;
 }
 .ui-prose :where(pre) {
   position: relative;

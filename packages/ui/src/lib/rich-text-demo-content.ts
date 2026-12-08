@@ -7,14 +7,14 @@ export const RICH_TEXT_DEMO_HTML = `
   <a href="https://www.google.com/">Link (https://www.google.com/)</a>
 </p>
 <h6>List</h6>
-<ul>
-  <li>
+<ul class="ui-prose-task-list contains-task-list">
+  <li class="ui-prose-task-item task-list-item">
     <input class="ui-prose-checkbox" type="checkbox" disabled checked> Write the press release
   </li>
-  <li>
+  <li class="ui-prose-task-item task-list-item">
     <input class="ui-prose-checkbox" type="checkbox" disabled> Update the website
   </li>
-  <li>
+  <li class="ui-prose-task-item task-list-item">
     <input class="ui-prose-checkbox" type="checkbox" disabled> Contact the media
   </li>
 </ul>
@@ -105,8 +105,7 @@ export const RICH_TEXT_EDITOR_DEMO_HTML = `
 <p>
   Lorem Ipsum is simply <em>dummy text</em> of the
   <a href="https://en.wikipedia.org/wiki/Printing">printing</a> and
-  <a href="https://en.wikipedia.org/wiki/Typesetting">industry's</a>
-  <s>typesetting</s> industry. Lorem Ipsum has been the
+  <a href="https://en.wikipedia.org/wiki/Typesetting">industry's</a> <s>typesetting</s> industry. Lorem Ipsum has been the
   <strong>UNKNOWN</strong> industry's standard dummy text ever since the 1500s.
 </p>
 <p><code>This is code</code></p>
