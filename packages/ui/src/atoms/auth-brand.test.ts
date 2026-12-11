@@ -13,6 +13,11 @@ describe("auth + brand foundations", () => {
     expect(figmaComponentNodes.SocialIcon).toBe("87:295");
     expect(figmaComponentNodes.AuthDialog).toBe("86:68");
     expect(figmaComponentNodes.AuthIconBadge).toBe("86:30");
+    expect(figmaComponentNodes.AuthBrandPanel).toBe("106:746");
+    expect(figmaComponentNodes.WebFooter).toBe("52:119");
+    expect(figmaComponentNodes.FooterColumn).toBe("49:6");
+    expect(figmaComponentNodes.FooterCTA).toBe("85:47");
+    expect(figmaComponentNodes.FooterLegalBar).toBe("85:53");
     expect(figmaComponentNodes.LoginContent).toBe("86:235");
     expect(figmaComponentNodes.LoginWebContent).toBe("86:332");
     expect(figmaComponentNodes.Login).toBe("86:601");

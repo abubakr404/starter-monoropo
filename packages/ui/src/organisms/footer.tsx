@@ -1,55 +1,176 @@
-import Link from "next/link";
+"use client";
+
+import * as React from "react";
 import { cn } from "../lib/utils";
-import { Separator } from "../atoms/separator";
-import { LogoWordmark } from "../atoms/logo-wordmark";
+import { FooterColumn, type FooterColumnLink } from "../atoms/footer-column";
+import { FooterCta } from "../atoms/footer-cta";
+import { FooterLegalBar } from "../atoms/footer-legal-bar";
 
 export interface FooterLink {
   href: string;
   label: string;
 }
 
-export interface FooterProps {
-  brand?: string;
-  description?: string;
-  links?: FooterLink[];
-  className?: string;
+export type FooterVariant = "full" | "simple";
+export type FooterLocale = "en" | "ar";
+export type FooterTheme = "light" | "dark";
+
+export interface FooterColumnData {
+  title: string;
+  titleAr?: string;
+  links: FooterColumnLink[];
+  linksAr?: FooterColumnLink[];
 }
 
+export interface FooterProps extends React.HTMLAttributes<HTMLElement> {
+  /**
+   * Figma WebFooter `52:119` — Full/Simple × locale × theme.
+   * `full` = columns + subscribe CTA + legal bar; `simple` = legal bar only.
+   */
+  variant?: FooterVariant;
+  locale?: FooterLocale;
+  theme?: FooterTheme;
+  brand?: string;
+  brandAr?: string;
+  /** @deprecated Prefer `columns` for Full; kept for MarketingLayout callers. */
+  links?: FooterLink[];
+  columns?: FooterColumnData[];
+  ctaTitle?: string;
+  ctaTitleAr?: string;
+  ctaActionLabel?: string;
+  ctaActionLabelAr?: string;
+  onCta?: () => void;
+  year?: number;
+}
+
+const DEFAULT_COLUMNS: FooterColumnData[] = [
+  {
+    title: "Product",
+    titleAr: "المنتج",
+    links: [
+      { href: "#", label: "Link" },
+      { href: "#", label: "Link" },
+      { href: "#", label: "Link" },
+    ],
+    linksAr: [
+      { href: "#", label: "رابط" },
+      { href: "#", label: "رابط" },
+      { href: "#", label: "رابط" },
+    ],
+  },
+  {
+    title: "Company",
+    titleAr: "الشركة",
+    links: [
+      { href: "#", label: "Link" },
+      { href: "#", label: "Link" },
+      { href: "#", label: "Link" },
+    ],
+    linksAr: [
+      { href: "#", label: "رابط" },
+      { href: "#", label: "رابط" },
+      { href: "#", label: "رابط" },
+    ],
+  },
+  {
+    title: "Support",
+    titleAr: "الدعم",
+    links: [
+      { href: "#", label: "Link" },
+      { href: "#", label: "Link" },
+      { href: "#", label: "Link" },
+    ],
+    linksAr: [
+      { href: "#", label: "رابط" },
+      { href: "#", label: "رابط" },
+      { href: "#", label: "رابط" },
+    ],
+  },
+];
+
+/**
+ * Figma WebFooter `52:119` — Full/Simple × EN/AR × Light/Dark.
+ */
 export function Footer({
+  variant = "full",
+  locale = "en",
+  theme = "light",
   brand = "Starter",
-  description = "Full-stack starter template for shipping products faster.",
-  links = [
-    { href: "/docs", label: "Docs" },
-    { href: "/login", label: "Login" },
-    { href: "/register", label: "Register" },
-  ],
+  brandAr = "ستارتر",
+  links,
+  columns = DEFAULT_COLUMNS,
+  ctaTitle,
+  ctaTitleAr,
+  ctaActionLabel,
+  ctaActionLabelAr,
+  onCta,
+  year = new Date().getFullYear(),
   className,
+  ...props
 }: FooterProps) {
+  const isAr = locale === "ar";
+  const isDark = theme === "dark";
+  const isFull = variant === "full";
+
+  const resolvedColumns = React.useMemo(() => {
+    if (links?.length) {
+      return [
+        {
+          title: isAr ? "روابط" : "Links",
+          links: links.map((l) => ({ href: l.href, label: l.label })),
+        },
+      ] satisfies FooterColumnData[];
+    }
+    return columns;
+  }, [columns, links, isAr]);
+
   return (
-    <footer className={cn("border-t bg-background", className)}>
-      <div className="mx-auto max-w-container px-ui-4 py-ui-10">
-        <div className="grid gap-ui-8 md:grid-cols-2">
-          <div>
-            <LogoWordmark locale="en" tone="onLight" size="sm" brand={brand} />
-            <p className="mt-ui-2 max-w-md text-ui-sm text-muted-foreground">{description}</p>
-          </div>
-          <nav className="flex flex-wrap gap-ui-4 md:justify-end">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-ui-sm text-muted-foreground hover:text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+    <footer
+      data-slot="footer"
+      data-variant={variant}
+      data-locale={locale}
+      data-theme={theme}
+      dir={isAr ? "rtl" : "ltr"}
+      className={cn(
+        "flex w-full flex-col items-stretch",
+        isDark ? "bg-[#121217] text-[#d9d9e0]" : "bg-[#fafafc] text-foreground",
+        isFull ? "gap-6 px-4 pt-8" : "p-4",
+        className,
+      )}
+      {...props}
+    >
+      {isFull ? (
+        <div className="flex w-full items-start justify-between gap-4">
+          {resolvedColumns.map((col) => (
+            <FooterColumn
+              key={col.title}
+              title={isAr ? (col.titleAr ?? col.title) : col.title}
+              links={
+                isAr ? (col.linksAr ?? col.links) : col.links
+              }
+              className={cn(isDark && "[&_p]:text-[#d9d9e0] [&_a]:text-[#8c8c99]")}
+            />
+          ))}
+          <FooterCta
+            variant="subscribe"
+            locale={locale}
+            title={ctaTitle}
+            titleAr={ctaTitleAr}
+            actionLabel={ctaActionLabel}
+            actionLabelAr={ctaActionLabelAr}
+            onAction={onCta}
+            className={cn(isDark && "[&_p]:text-[#d9d9e0]")}
+          />
         </div>
-        <Separator className="my-ui-6" />
-        <p className="text-ui-xs text-muted-foreground">
-          © {new Date().getFullYear()} {brand}. All rights reserved.
-        </p>
-      </div>
+      ) : null}
+
+      <FooterLegalBar
+        locale={locale}
+        theme={theme}
+        brand={brand}
+        brandAr={brandAr}
+        year={year}
+      />
     </footer>
   );
 }
