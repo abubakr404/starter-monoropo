@@ -82,6 +82,32 @@ describe("Rich text surface", () => {
     expect(source).toContain("ui-rt-bubble-enter");
   });
 
+  it("brands prose links, code blocks, and embeds via --rt-* tokens", async () => {
+    const fs = await import("node:fs/promises");
+    const css = await fs.readFile(
+      new URL("../globals.css", import.meta.url),
+      "utf8",
+    );
+    const codeBlock = await fs.readFile(
+      new URL("./code-block.tsx", import.meta.url),
+      "utf8",
+    );
+    const embed = await fs.readFile(
+      new URL("./prose-embed.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(css).toContain("--rt-link: hsl(var(--ui-secondary-main))");
+    expect(css).toContain("--rt-code-bg: hsl(var(--ui-primary-main))");
+    expect(css).toContain("border-inline-start: 3px solid var(--rt-code-accent)");
+    expect(css).toContain(".ui-prose-embed");
+    expect(css).toMatch(/\.ui-prose-link[\s\S]*color:\s*var\(--rt-link\)/);
+    expect(css).not.toMatch(/\.ui-prose-link[\s\S]{0,120}ui-success-500/);
+    expect(codeBlock).not.toMatch(/hsl\(222_/);
+    expect(codeBlock).toContain("ui-code-block");
+    expect(embed).toContain('data-slot="prose-embed"');
+    expect(embed).toContain("ui-prose-embed");
+  });
+
   it("converts TipTap HTML to Markdown like Minimal (keep structure)", () => {
     expect(isMarkdownContent("# Hello")).toBe(true);
     expect(isMarkdownContent("- [x] Task")).toBe(true);
@@ -197,6 +223,7 @@ describe("Rich text surface", () => {
     expect(figmaComponentNodes.RichTextToolBtn).toBe("368:15");
     expect(figmaComponentNodes.RichTextBrandMark).toBe("368:16");
     expect(figmaComponentNodes.RichTextAccentTab).toBe("368:20");
+    expect(figmaComponentNodes.ProseEmbed).toBe("371:42");
     expect(figmaComponentNodes).toHaveProperty("MarkdownContent");
     expect(figmaComponentNodes).toHaveProperty("CodeBlock");
   });

@@ -52,7 +52,10 @@ export const RICH_TEXT_DEMO_HTML = `
     return i
 }</code></pre>
 <p><code>Code inline</code></p>
-<p><img alt="cover" src="https://placehold.co/640x360/e8eef5/1f2937?text=Article+image" /></p>
+<figure class="ui-prose-embed">
+  <img class="ui-prose-embed__media" alt="Product preview" src="https://placehold.co/640x360/0f172a/c4b5fd?text=Brand+embed" />
+  <figcaption>Brand embed · framed media with accent tab</figcaption>
+</figure>
 <blockquote><p>A block quote with <s>strikethrough</s> and a URL: <a href="https://reactjs.org">https://reactjs.org</a>.</p></blockquote>
 `.trim();
 
@@ -94,7 +97,10 @@ for (var i=1; i &#x3C;= 20; i++) {
 
 \`Code inline\`
 
-![cover](https://placehold.co/640x360/e8eef5/1f2937?text=Article+image)
+<figure class="ui-prose-embed">
+  <img class="ui-prose-embed__media" alt="Product preview" src="https://placehold.co/640x360/0f172a/c4b5fd?text=Brand+embed" />
+  <figcaption>Brand embed · framed media with accent tab</figcaption>
+</figure>
 
 > A block quote with ~~strikethrough~~ and a URL: [https://reactjs.org](https://reactjs.org).
 `;

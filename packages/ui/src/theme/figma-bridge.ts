@@ -307,6 +307,7 @@ export const figmaComponentNodes = {
   RichTextToolBtn: "368:15",
   RichTextBrandMark: "368:16",
   RichTextAccentTab: "368:20",
+  ProseEmbed: "371:42",
   ProseHtml: "298:391",
   MarkdownContent: "298:397",
   CodeBlock: "298:403",

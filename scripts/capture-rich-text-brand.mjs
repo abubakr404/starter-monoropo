@@ -74,12 +74,16 @@ if (target) {
   await page.mouse.up();
   await page.waitForTimeout(700);
   const bubble = page.locator('[data-slot="rich-text-bubble-menu"]');
-  await bubble.waitFor({ state: "visible", timeout: 8000 });
-  await bubble.screenshot({ path: path.join(outDir, `${prefix}-bubble.png`) });
-  await page.screenshot({
-    path: path.join(outDir, `${prefix}-editor-with-bubble.png`),
-    clip: { x: 40, y: 40, width: 900, height: 520 },
-  });
+  try {
+    await bubble.waitFor({ state: "visible", timeout: 8000 });
+    await bubble.screenshot({ path: path.join(outDir, `${prefix}-bubble.png`) });
+    await page.screenshot({
+      path: path.join(outDir, `${prefix}-editor-with-bubble.png`),
+      clip: { x: 40, y: 40, width: 900, height: 520 },
+    });
+  } catch {
+    console.warn("bubble menu not visible; skipping bubble shots");
+  }
 }
 
 // RTL pass

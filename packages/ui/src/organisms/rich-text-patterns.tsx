@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Label } from "../atoms/label";
 import { CodeBlock } from "../molecules/code-block";
+import { ProseEmbed } from "../molecules/prose-embed";
 import { Switch } from "../molecules/switch";
 import { MarkdownContent } from "../molecules/markdown";
 import { ProseHtml } from "../molecules/prose";
@@ -110,6 +111,20 @@ export function RichTextPatternsSlot({
 
 // Expand to see more lines…
 ${Array.from({ length: 12 }, (_, i) => `const line${i} = ${i};`).join("\n")}`}
+        />
+      </PatternBlock>
+
+      <PatternBlock
+        title={locale === "ar" ? "تضمين بعلامة تجارية" : "Branded embed"}
+      >
+        <ProseEmbed
+          src="https://placehold.co/800x450/0f172a/c4b5fd?text=Starter+embed"
+          caption={
+            locale === "ar"
+              ? "معاينة منتج · إطار بعلامة ولسان accent"
+              : "Product preview · framed media with accent tab"
+          }
+          title="Starter embed"
         />
       </PatternBlock>
     </div>

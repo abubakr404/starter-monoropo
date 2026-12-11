@@ -60,14 +60,11 @@ export function CodeBlock({
     <div
       data-slot="code-block"
       data-language={language}
-      className={cn(
-        "ui-code-block group relative overflow-hidden rounded-lg border border-[hsl(222_30%_18%)] bg-[hsl(222_35%_12%)] text-[hsl(210_20%_92%)]",
-        className,
-      )}
+      className={cn("ui-code-block group relative", className)}
       {...props}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-1.5">
-        <span className="text-[11px] font-medium uppercase tracking-wide text-text-secondary">
+      <div className="flex items-center justify-between gap-2 border-b border-[color:var(--ui-secondary-24)] px-3 py-1.5 ps-4">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[color:hsl(var(--ui-primary-contrast)/0.72)]">
           {language}
         </span>
         <div className="flex items-center gap-1">
