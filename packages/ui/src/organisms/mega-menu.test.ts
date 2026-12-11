@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { figmaComponentNodes } from "../theme/figma-bridge";
 import {
@@ -29,6 +30,20 @@ describe("mega-menu", () => {
     expect(MEGA_MENU_SHORT_FLYOUT[0]?.children?.[0]?.items.length).toBe(3);
     const badgeItem = MEGA_MENU_DEMO_ITEMS.find((item) => item.title === "Item 5");
     expect(badgeItem?.info).toBeTruthy();
+  });
+
+  it("ships a brand featured slot on the second multi-column item", () => {
+    const featured = MEGA_MENU_DEMO_ITEMS[1]?.featured;
+    expect(featured?.title).toBeTruthy();
+    expect(featured?.cta).toBeTruthy();
+    expect(MEGA_MENU_DEMO_WITH_RENDER[1]?.featured).toEqual(featured);
+  });
+
+  it("keeps brand signature token-driven (no hardcoded hex colors)", () => {
+    const source = readFileSync(new URL("./mega-menu.tsx", import.meta.url), "utf8");
+    expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(source).toContain('"--nav-accent": "hsl(var(--ui-secondary-main))"');
+    expect(source).not.toContain("hsl(var(--muted))");
   });
 
   it("bridges Figma catalog nodes including mobile collapse", () => {

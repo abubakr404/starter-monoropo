@@ -113,6 +113,14 @@ const MULTI_CHILDREN = [
   { subheader: "Machine tools", items: ARR_5 },
 ];
 
+const FEATURED = {
+  eyebrow: "Featured",
+  title: "Machinery sourcing week",
+  description: "Verified suppliers, ready specs and fast quotes in one place.",
+  path: "#",
+  cta: "Explore",
+};
+
 const SHORT_CHILDREN = [
   {
     items: [
@@ -137,6 +145,7 @@ export const MEGA_MENU_DEMO_ITEMS: MegaMenuItemData[] = [
     title: "Item 2",
     path: "#",
     icon: <Atom weight="duotone" className="size-[22px]" />,
+    featured: FEATURED,
     children: MULTI_CHILDREN,
   },
   {
@@ -193,6 +202,7 @@ export const MEGA_MENU_DEMO_WITH_RENDER: MegaMenuProps["data"] = [
     title: "Item 2",
     path: "#",
     icon: "icon.item2",
+    featured: FEATURED,
     children: MULTI_CHILDREN,
   },
   {
