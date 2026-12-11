@@ -430,6 +430,54 @@ html.dark .ui-prose li[data-checked="false"] > input[type="checkbox"] {
 .ui-rich-text-content {
   background: hsl(var(--ui-grey-500) / 0.08);
 }
+/* Brand signature — selection + focus use `--rt-*` (set on the editor shell) */
+.ui-rich-text-brand .ui-rich-text-content ::selection,
+.ui-rich-text-brand .ProseMirror ::selection {
+  background: var(--rt-selection-bg, var(--ui-secondary-16));
+  color: hsl(var(--ui-foreground));
+}
+.ui-rich-text-brand .ProseMirror:focus,
+.ui-rich-text-brand .ProseMirror:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--rt-focus-ring, hsl(var(--ui-secondary-main)));
+}
+.ui-rich-text-brand .ProseMirror-selectednode {
+  outline: 2px solid var(--rt-accent, hsl(var(--ui-secondary-main)));
+  outline-offset: 2px;
+}
+/* Navy active tiles — CSS beats Toggle atom defaults without fighting twMerge */
+.ui-rich-text-brand [data-slot="rich-text-toolbar"] button[data-state="on"],
+.ui-rich-text-brand [data-slot="rich-text-bubble-menu"] button[data-state="on"] {
+  background: var(--rt-icon-tile-active-bg) !important;
+  color: var(--rt-icon-tile-active-fg) !important;
+}
+.ui-rich-text-brand [data-slot="rich-text-toolbar"] button:hover,
+.ui-rich-text-brand [data-slot="rich-text-bubble-menu"] button:hover {
+  background: var(--rt-icon-tile-hover-bg);
+}
+.ui-rich-text-brand [data-slot="rich-text-toolbar"] button[data-state="on"]:hover,
+.ui-rich-text-brand [data-slot="rich-text-bubble-menu"] button[data-state="on"]:hover {
+  background: var(--rt-icon-tile-active-bg) !important;
+  color: var(--rt-icon-tile-active-fg) !important;
+}
+@keyframes ui-rt-bubble-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.ui-rt-bubble-enter {
+  animation: ui-rt-bubble-enter 0.18s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-rt-bubble-enter {
+    animation: none;
+  }
+}
 /* Lowlight / highlight.js token colors on dark code surfaces */
 .ui-prose .hljs-comment,
 .ui-prose .hljs-quote { color: #999; }

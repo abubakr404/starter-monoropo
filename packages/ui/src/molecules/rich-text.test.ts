@@ -67,6 +67,21 @@ describe("Rich text surface", () => {
     expect(source).toContain('data-slot="rich-text-bubble-menu"');
   });
 
+  it("keeps rich-text brand signature token-driven (no hardcoded hex)", async () => {
+    const source = await import("node:fs/promises").then((fs) =>
+      fs.readFile(new URL("./rich-text-editor.tsx", import.meta.url), "utf8"),
+    );
+    expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(source).toContain('"--rt-accent": "hsl(var(--ui-secondary-main))"');
+    expect(source).toContain(
+      '"--rt-icon-tile-active-bg": "hsl(var(--ui-primary-main))"',
+    );
+    expect(source).toContain('data-slot="rich-text-brand-mark"');
+    expect(source).toContain('data-slot="rich-text-accent-tab"');
+    expect(source).toContain("useReducedMotion");
+    expect(source).toContain("ui-rt-bubble-enter");
+  });
+
   it("converts TipTap HTML to Markdown like Minimal (keep structure)", () => {
     expect(isMarkdownContent("# Hello")).toBe(true);
     expect(isMarkdownContent("- [x] Task")).toBe(true);
@@ -175,6 +190,13 @@ describe("Rich text surface", () => {
   it("registers rich-text figma bridge keys", () => {
     expect(figmaComponentNodes).toHaveProperty("RichTextPatterns");
     expect(figmaComponentNodes).toHaveProperty("RichTextEditor");
+    expect(figmaComponentNodes).toHaveProperty("RichTextToolbar");
+    expect(figmaComponentNodes).toHaveProperty("RichTextSelectionBubble");
+    expect(figmaComponentNodes.RichTextSelectionBubble).toBe("315:376");
+    expect(figmaComponentNodes.RichTextIconTray).toBe("303:6366");
+    expect(figmaComponentNodes.RichTextToolBtn).toBe("368:15");
+    expect(figmaComponentNodes.RichTextBrandMark).toBe("368:16");
+    expect(figmaComponentNodes.RichTextAccentTab).toBe("368:20");
     expect(figmaComponentNodes).toHaveProperty("MarkdownContent");
     expect(figmaComponentNodes).toHaveProperty("CodeBlock");
   });

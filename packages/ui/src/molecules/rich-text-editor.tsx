@@ -32,6 +32,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { Toggle } from "../atoms/toggle";
 import { Separator } from "../atoms/separator";
+import { motion, useReducedMotion } from "../lib/motion";
 import { PROSE_EDITOR_CLASS } from "../lib/prose";
 import { createRichTextExtensions } from "../lib/rich-text-extensions";
 import { cn } from "../lib/utils";
@@ -57,16 +58,71 @@ export type RichTextEditorProps = {
   "aria-label"?: string;
 };
 
+/**
+ * Brand signature defaults shared by toolbar + bubble chrome.
+ * Every value resolves to `--ui-*` tokens so consumers can restyle via CSS.
+ */
+const RT_BRAND_VARS = {
+  "--rt-accent": "hsl(var(--ui-secondary-main))",
+  "--rt-accent-contrast": "hsl(var(--ui-secondary-contrast))",
+  "--rt-accent-soft": "var(--ui-secondary-8)",
+  "--rt-selection-bg": "var(--ui-secondary-16)",
+  "--rt-focus-ring": "hsl(var(--ui-secondary-main))",
+  "--rt-icon-tile-radius": "var(--ui-radius-md)",
+  "--rt-icon-tile-hover-bg": "var(--ui-primary-8)",
+  "--rt-icon-tile-active-bg": "hsl(var(--ui-primary-main))",
+  "--rt-icon-tile-active-fg": "hsl(var(--ui-primary-contrast))",
+  "--rt-panel-radius": "var(--ui-radius-lg)",
+  "--rt-panel-shadow":
+    "0 12px 28px -16px var(--ui-primary-32), 0 4px 10px -6px var(--ui-primary-12)",
+} as React.CSSProperties;
+
 /** Main toolbar hit target — Minimal `ToolbarItem` is 28×28 with 18px icons. */
 const TOOLBAR_BTN_CLASS =
-  "!size-7 h-7 w-7 shrink-0 gap-0 p-0 data-[state=on]:bg-primary-lighter data-[state=on]:text-primary-darker";
+  "!size-7 h-7 w-7 shrink-0 gap-0 rounded-[var(--rt-icon-tile-radius)] p-0 hover:!bg-[var(--rt-icon-tile-hover-bg)] focus-visible:!ring-[color:var(--rt-focus-ring)] data-[state=on]:!bg-[var(--rt-icon-tile-active-bg)] data-[state=on]:!text-[var(--rt-icon-tile-active-fg)] data-[state=on]:hover:!bg-[var(--rt-icon-tile-active-bg)]";
 /** Explicit pixel size — flex Toggle children were collapsing SVG width to 0. */
 const TOOLBAR_ICON_PX = 18;
 
 /** Selection bubble is denser than the main toolbar (24×24 / 14px icons). */
 const BUBBLE_BTN_CLASS =
-  "!size-6 h-6 w-6 shrink-0 gap-0 p-0 data-[state=on]:bg-primary-lighter data-[state=on]:text-primary-darker";
+  "!size-6 h-6 w-6 shrink-0 gap-0 rounded-[var(--rt-icon-tile-radius)] p-0 hover:!bg-[var(--rt-icon-tile-hover-bg)] focus-visible:!ring-[color:var(--rt-focus-ring)] data-[state=on]:!bg-[var(--rt-icon-tile-active-bg)] data-[state=on]:!text-[var(--rt-icon-tile-active-fg)] data-[state=on]:hover:!bg-[var(--rt-icon-tile-active-bg)]";
 const BUBBLE_ICON_PX = 14;
+
+/** Two-bar glyph — same signature mark used by Mega Menu, scoped to rich text. */
+function RichTextBrandMark({ className }: { className?: string }) {
+  return (
+    <span
+      data-slot="rich-text-brand-mark"
+      aria-hidden
+      className={cn("inline-flex w-3 shrink-0 flex-col items-start gap-[2px]", className)}
+    >
+      <span className="h-[3px] w-[58%] rounded-full bg-[var(--rt-accent)]" />
+      <span className="h-[3px] w-full rounded-full bg-[var(--rt-accent)]" />
+    </span>
+  );
+}
+
+/** Short accent tongue on panel chrome (toolbar / bubble). */
+function RichTextAccentTab({
+  className,
+  align = "start",
+}: {
+  className?: string;
+  align?: "start" | "center";
+}) {
+  return (
+    <span
+      data-slot="rich-text-accent-tab"
+      aria-hidden
+      className={cn(
+        // Keep inside the chrome box — editor shell uses overflow-hidden.
+        "pointer-events-none absolute top-0 z-10 h-[3px] w-10 rounded-b-full bg-[var(--rt-accent)]",
+        align === "center" ? "start-1/2 -translate-x-1/2 rtl:translate-x-1/2" : "start-3",
+        className,
+      )}
+    />
+  );
+}
 
 /** Keep editor glyphs from flex-shrinking to 0×N inside Toggle. */
 function iconBoxStyle(size: number): React.CSSProperties {
@@ -188,6 +244,7 @@ function promptEditorLink(editor: Editor) {
  */
 function RichTextBubbleMenu({ editor }: { editor: Editor }) {
   const px = iconPx("bubble");
+  const reduceMotion = useReducedMotion();
   return (
     <BubbleMenu
       editor={editor}
@@ -201,12 +258,15 @@ function RichTextBubbleMenu({ editor }: { editor: Editor }) {
         return true;
       }}
       className={cn(
-        "z-[90] flex items-center gap-0.5 rounded-lg border border-border bg-background-paper px-1 py-0.5 shadow-ui-md",
+        "relative z-[90] flex items-center gap-0.5 rounded-[var(--rt-panel-radius)] border border-border bg-background-paper px-1.5 py-1 shadow-[var(--rt-panel-shadow)]",
+        !reduceMotion && "ui-rt-bubble-enter",
       )}
+      style={RT_BRAND_VARS}
       data-slot="rich-text-bubble-menu"
       role="toolbar"
       aria-label="Selection formatting"
     >
+      <RichTextAccentTab align="center" />
       <ToolbarBtn
         density="bubble"
         label="Bold"
@@ -310,20 +370,31 @@ function RichTextToolbar({
     [editor],
   );
 
+  const reduceMotion = useReducedMotion();
+
   return (
     <div
       data-slot="rich-text-toolbar"
-      className="flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-2"
+      className="relative flex flex-wrap items-center gap-1 border-b border-border bg-background-paper px-2.5 py-2"
       role="toolbar"
       aria-label="Formatting"
     >
+      <RichTextAccentTab />
+      <motion.span
+        className="me-0.5 inline-flex items-center"
+        initial={reduceMotion ? false : { opacity: 0, y: -2 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
+      >
+        <RichTextBrandMark />
+      </motion.span>
       <label className="sr-only" htmlFor="rich-text-heading">
         Heading
       </label>
       <select
         id="rich-text-heading"
         aria-label="Heading"
-        className="h-7 max-w-[7.75rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground"
+        className="h-7 max-w-[7.75rem] shrink-0 rounded-md border border-border bg-background-paper px-2 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--rt-focus-ring)]"
         value={String(
           ([1, 2, 3, 4, 5, 6] as const).find((level) =>
             editor.isActive("heading", { level }),
@@ -628,8 +699,9 @@ export function RichTextEditor({
       data-slot="rich-text-editor"
       data-figma-node="rich-text-editor"
       data-fullscreen={fullScreen ? "true" : undefined}
+      style={RT_BRAND_VARS}
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-background-paper",
+        "ui-rich-text-brand overflow-hidden rounded-xl border border-border bg-background-paper",
         fullScreen &&
           "fixed inset-4 z-[80] flex max-h-none flex-col shadow-2xl",
         className,
