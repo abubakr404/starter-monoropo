@@ -56,6 +56,12 @@ describe("app shell phone-first", () => {
     expect(figmaComponentNodes.AppBar).toBe("52:90");
   });
 
+  it("registers general-pages PolicyBlock and Accordion nodes", () => {
+    expect(figmaComponentNodes.PolicyBlock).toBe("389:1872");
+    expect(figmaComponentNodes.Accordion).toBe("41:200");
+    expect(figmaComponentNodes.WebFooter).toBe("52:119");
+  });
+
   it("registers extracted shell atom figma nodes", () => {
     expect(figmaComponentNodes.StatusBar).toBe("85:65");
     expect(figmaComponentNodes.AppTabBar).toBe("85:91");

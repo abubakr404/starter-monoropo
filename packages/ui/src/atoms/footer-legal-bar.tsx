@@ -6,6 +6,11 @@ import { cn } from "../lib/utils";
 export type FooterLegalBarLocale = "en" | "ar";
 export type FooterLegalBarTheme = "light" | "dark";
 
+export interface FooterLegalLink {
+  href: string;
+  label: string;
+}
+
 export interface FooterLegalBarProps
   extends React.HTMLAttributes<HTMLDivElement> {
   /** Figma FooterLegalBar `85:53` / WebFooter legal row. */
@@ -13,11 +18,16 @@ export interface FooterLegalBarProps
   theme?: FooterLegalBarTheme;
   copyright?: string;
   copyrightAr?: string;
+  /** @deprecated Prefer `legalLinks` — kept for callers that pass a single label. */
   linksLabel?: string;
   linksLabelAr?: string;
   year?: number;
   brand?: string;
   brandAr?: string;
+  /** Privacy / Terms (and optional extras) — real routes, not placeholders. */
+  legalLinks?: FooterLegalLink[];
+  privacyHref?: string;
+  termsHref?: string;
 }
 
 /**
@@ -33,18 +43,61 @@ export function FooterLegalBar({
   year = new Date().getFullYear(),
   brand = "Starter",
   brandAr = "ستارتر",
+  legalLinks,
+  privacyHref = "/privacy",
+  termsHref = "/terms",
   className,
   ...props
 }: FooterLegalBarProps) {
   const isAr = locale === "ar";
   const isDark = theme === "dark";
 
-  const left = isAr
-    ? (linksLabelAr ?? "الخصوصية · الشروط")
-    : (copyright ?? `© ${year} ${brand}`);
-  const right = isAr
+  const copyrightText = isAr
     ? (copyrightAr ?? `© ${year} ${brandAr}`)
-    : (linksLabel ?? "Privacy · Terms");
+    : (copyright ?? `© ${year} ${brand}`);
+
+  const resolvedLinks: FooterLegalLink[] =
+    legalLinks ??
+    (isAr
+      ? [
+          { href: privacyHref, label: "الخصوصية" },
+          { href: termsHref, label: "الشروط" },
+        ]
+      : [
+          { href: privacyHref, label: "Privacy" },
+          { href: termsHref, label: "Terms" },
+        ]);
+
+  const linksNode =
+    linksLabel || linksLabelAr ? (
+      <p className={cn(isAr ? "font-medium" : "font-medium")}>
+        {isAr ? (linksLabelAr ?? linksLabel) : (linksLabel ?? linksLabelAr)}
+      </p>
+    ) : (
+      <nav
+        aria-label={isAr ? "روابط قانونية" : "Legal"}
+        className={cn(
+          "flex items-center gap-1.5 font-medium",
+          isAr && "flex-row-reverse",
+        )}
+      >
+        {resolvedLinks.map((link, index) => (
+          <React.Fragment key={link.href}>
+            {index > 0 ? (
+              <span aria-hidden className="text-text-disabled">
+                ·
+              </span>
+            ) : null}
+            <a
+              href={link.href}
+              className="hover:text-foreground hover:underline"
+            >
+              {link.label}
+            </a>
+          </React.Fragment>
+        ))}
+      </nav>
+    );
 
   return (
     <div
@@ -60,8 +113,17 @@ export function FooterLegalBar({
       )}
       {...props}
     >
-      <p className={cn(isAr ? "font-medium" : "font-normal")}>{left}</p>
-      <p className={cn(isAr ? "font-normal" : "font-medium")}>{right}</p>
+      {isAr ? (
+        <>
+          {linksNode}
+          <p className="font-normal">{copyrightText}</p>
+        </>
+      ) : (
+        <>
+          <p className="font-normal">{copyrightText}</p>
+          {linksNode}
+        </>
+      )}
     </div>
   );
 }

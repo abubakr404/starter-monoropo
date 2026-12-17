@@ -242,6 +242,9 @@ export const figmaComponentNodes = {
   ButtonIcon: "54:287",
   FormFieldPhone: "75:284",
   EmptyState: "54:250",
+  /** General pages catalog — PolicyBlock. */
+  PolicyBlock: "389:1872",
+  Accordion: "41:200",
   AppShell: "47:2",
   WebShell: "47:46",
   HostSidebar: "52:9",

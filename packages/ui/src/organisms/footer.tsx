@@ -41,6 +41,8 @@ export interface FooterProps extends React.HTMLAttributes<HTMLElement> {
   ctaActionLabelAr?: string;
   onCta?: () => void;
   year?: number;
+  privacyHref?: string;
+  termsHref?: string;
 }
 
 const DEFAULT_COLUMNS: FooterColumnData[] = [
@@ -48,42 +50,42 @@ const DEFAULT_COLUMNS: FooterColumnData[] = [
     title: "Product",
     titleAr: "المنتج",
     links: [
-      { href: "#", label: "Link" },
-      { href: "#", label: "Link" },
-      { href: "#", label: "Link" },
+      { href: "/about", label: "Features" },
+      { href: "/coming-soon", label: "Pricing" },
+      { href: "/faq", label: "FAQ" },
     ],
     linksAr: [
-      { href: "#", label: "رابط" },
-      { href: "#", label: "رابط" },
-      { href: "#", label: "رابط" },
+      { href: "/about", label: "المزايا" },
+      { href: "/coming-soon", label: "الأسعار" },
+      { href: "/faq", label: "أسئلة شائعة" },
     ],
   },
   {
     title: "Company",
     titleAr: "الشركة",
     links: [
-      { href: "#", label: "Link" },
-      { href: "#", label: "Link" },
-      { href: "#", label: "Link" },
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+      { href: "/coming-soon", label: "Coming soon" },
     ],
     linksAr: [
-      { href: "#", label: "رابط" },
-      { href: "#", label: "رابط" },
-      { href: "#", label: "رابط" },
+      { href: "/about", label: "من نحن" },
+      { href: "/contact", label: "تواصل" },
+      { href: "/coming-soon", label: "قريبًا" },
     ],
   },
   {
     title: "Support",
     titleAr: "الدعم",
     links: [
-      { href: "#", label: "Link" },
-      { href: "#", label: "Link" },
-      { href: "#", label: "Link" },
+      { href: "/faq", label: "Help center" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
     ],
     linksAr: [
-      { href: "#", label: "رابط" },
-      { href: "#", label: "رابط" },
-      { href: "#", label: "رابط" },
+      { href: "/faq", label: "مركز المساعدة" },
+      { href: "/privacy", label: "الخصوصية" },
+      { href: "/terms", label: "الشروط" },
     ],
   },
 ];
@@ -105,6 +107,8 @@ export function Footer({
   ctaActionLabelAr,
   onCta,
   year = new Date().getFullYear(),
+  privacyHref = "/privacy",
+  termsHref = "/terms",
   className,
   ...props
 }: FooterProps) {
@@ -170,6 +174,8 @@ export function Footer({
         brand={brand}
         brandAr={brandAr}
         year={year}
+        privacyHref={privacyHref}
+        termsHref={termsHref}
       />
     </footer>
   );

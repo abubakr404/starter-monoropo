@@ -1,0 +1,48 @@
+"use client";
+
+import Link from "next/link";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@starter-monoropo/ui/molecules/accordion";
+import { PublicShell } from "@/components/public-shell";
+import { publicCopy, t } from "@/lib/public-copy";
+import { usePublicLocale } from "@/lib/public-locale";
+
+export default function FaqPage() {
+  const [locale] = usePublicLocale();
+  const copy = publicCopy.faq;
+
+  return (
+    <PublicShell>
+      <header className="mb-7 space-y-3">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground">
+          {t(locale, copy.title)}
+        </h1>
+        <p className="max-w-2xl text-ui-base text-text-secondary">
+          {t(locale, copy.intro)}{" "}
+          <Link
+            href="/contact"
+            className="text-foreground underline-offset-2 hover:underline"
+          >
+            {t(locale, copy.contactLink)}
+          </Link>
+          .
+        </p>
+      </header>
+
+      <div className="rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-5">
+        <Accordion type="single" collapsible defaultValue="item-0">
+          {copy.items.map((item, index) => (
+            <AccordionItem key={item.q.en} value={`item-${index}`}>
+              <AccordionTrigger>{t(locale, item.q)}</AccordionTrigger>
+              <AccordionContent>{t(locale, item.a)}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </PublicShell>
+  );
+}
