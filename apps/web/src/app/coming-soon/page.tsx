@@ -20,14 +20,24 @@ function ComingSoonContent() {
 
   return (
     <PublicShell center>
-      <div className="flex w-full max-w-xl flex-col items-center gap-5 text-center">
-        <EmptyIllustration name="welcome" className="h-36 w-48" />
-        <h1 className="text-4xl font-bold tracking-tight text-foreground">
+      <div className="flex w-full max-w-xl flex-col items-center gap-4 px-1 text-center sm:gap-5">
+        <EmptyIllustration
+          name="welcome"
+          className="h-28 w-36 sm:h-36 sm:w-48"
+        />
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {t(locale, copy.title)}
         </h1>
-        <p className="text-ui-base text-text-secondary">{t(locale, copy.body)}</p>
+        <p className="text-ui-sm text-text-secondary sm:text-ui-base">
+          {t(locale, copy.body)}
+        </p>
         <ComingSoonCountdown locale={locale} frozen={frozen} />
-        <Button onClick={() => router.push("/")}>{t(locale, copy.cta)}</Button>
+        <Button
+          className="h-11 w-full max-w-xs sm:h-10 sm:w-auto"
+          onClick={() => router.push("/")}
+        >
+          {t(locale, copy.cta)}
+        </Button>
       </div>
     </PublicShell>
   );

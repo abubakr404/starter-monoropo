@@ -149,7 +149,7 @@ export function WebTopNav({
       data-slot="web-top-nav"
       data-auth={auth}
       className={cn(
-        "flex h-16 shrink-0 items-center justify-between gap-6 border-b border-border bg-card px-6",
+        "flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-3 sm:h-16 sm:gap-4 sm:px-6",
         isAr && "flex-row-reverse",
         className,
       )}
@@ -166,7 +166,7 @@ export function WebTopNav({
 
       <nav
         className={cn(
-          "flex flex-1 items-center justify-center gap-5 text-[13px] font-medium text-text-secondary",
+          "hidden min-w-0 flex-1 items-center justify-center gap-3 text-[13px] font-medium text-text-secondary md:flex md:gap-5",
           isAr && "flex-row-reverse",
         )}
       >
@@ -192,7 +192,7 @@ export function WebTopNav({
 
       <div
         className={cn(
-          "flex shrink-0 items-center gap-2",
+          "flex shrink-0 items-center gap-1.5 sm:gap-2",
           isAr && "flex-row-reverse",
         )}
       >
@@ -202,21 +202,21 @@ export function WebTopNav({
               icon={MagnifyingGlass}
               aria-label={isAr ? "بحث" : "Search"}
               tone="soft"
-              className="size-8 bg-background-neutral"
+              className="hidden size-9 bg-background-neutral sm:inline-flex sm:size-8"
               onClick={onSearchClick}
             />
             <ButtonIcon
               icon={Globe}
               aria-label={isAr ? "اللغة" : "Language"}
               tone="soft"
-              className="size-8 bg-background-neutral"
+              className="size-9 bg-background-neutral sm:size-8"
               onClick={handleLocale}
             />
             <ButtonIcon
               icon={theme === "dark" ? Sun : Moon}
               aria-label={isAr ? "المظهر" : "Theme"}
               tone="soft"
-              className="size-8 bg-background-neutral"
+              className="size-9 bg-background-neutral sm:size-8"
               onClick={handleTheme}
             />
           </>

@@ -72,8 +72,8 @@ export function PublicShell({
         className={
           contentClassName ??
           (center
-            ? "flex flex-1 flex-col items-center justify-center px-6 py-12"
-            : "mx-auto w-full max-w-[1120px] flex-1 px-6 py-12 md:px-12")
+            ? "flex w-full min-w-0 flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12"
+            : "mx-auto w-full min-w-0 max-w-[1120px] flex-1 px-4 py-8 sm:px-6 sm:py-12 md:px-12")
         }
       >
         {children}

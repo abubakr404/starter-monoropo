@@ -105,7 +105,7 @@ export function FooterLegalBar({
       data-theme={theme}
       dir={isAr ? "rtl" : "ltr"}
       className={cn(
-        "flex h-10 w-full shrink-0 items-center justify-between px-4 text-[12px] whitespace-nowrap",
+        "flex min-h-10 w-full shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2 text-[12px] sm:px-4 sm:whitespace-nowrap",
         isDark
           ? "bg-[#0d0d12] text-[#8c8c99]"
           : "bg-[#f2f2f5] text-text-secondary",

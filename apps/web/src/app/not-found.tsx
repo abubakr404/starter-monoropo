@@ -19,7 +19,7 @@ export default function NotFoundPage() {
         description={t(locale, copy.body)}
         actionLabel={t(locale, copy.cta)}
         onAction={() => router.push("/")}
-        className="max-w-md border-solid"
+        className="w-full max-w-md border-solid"
       />
     </PublicShell>
   );

@@ -28,12 +28,15 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-background-paper px-ui-6 py-ui-12 text-center",
+        "flex w-full max-w-md flex-col items-center justify-center rounded-lg border border-dashed border-border bg-background-paper px-4 py-8 text-center sm:px-ui-6 sm:py-ui-12",
         className,
       )}
     >
       {illustration ? (
-        <EmptyIllustration name={illustration} className="mb-ui-4" />
+        <EmptyIllustration
+          name={illustration}
+          className="mb-ui-4 h-[140px] w-[186px] sm:h-[180px] sm:w-[240px]"
+        />
       ) : icon ? (
         <div className="mb-ui-3 text-muted-foreground">{icon}</div>
       ) : null}
@@ -44,7 +47,7 @@ export function EmptyState({
         </p>
       ) : null}
       {actionLabel && onAction ? (
-        <Button className="mt-ui-4" onClick={onAction}>
+        <Button className="mt-ui-4 h-11 w-full sm:h-10 sm:w-auto" onClick={onAction}>
           {actionLabel}
         </Button>
       ) : null}

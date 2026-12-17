@@ -55,29 +55,29 @@ export function ComingSoonCountdown({
   ];
 
   return (
-    <div className="flex w-full max-w-lg flex-col items-center gap-4">
-      <div className="grid w-full grid-cols-4 gap-3">
+    <div className="flex w-full max-w-lg flex-col items-center gap-3 sm:gap-4">
+      <div className="grid w-full grid-cols-4 gap-1.5 sm:gap-3">
         {cells.map((cell) => (
           <div
             key={cell.label}
-            className="flex flex-col items-center rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-2 py-4"
+            className="flex min-w-0 flex-col items-center rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-1 py-3 sm:px-2 sm:py-4"
           >
-            <span className="text-2xl font-bold tabular-nums text-foreground md:text-3xl">
+            <span className="text-xl font-bold tabular-nums text-foreground sm:text-2xl md:text-3xl">
               {parts.done ? "00" : cell.value}
             </span>
-            <span className="mt-1 text-ui-xs text-text-secondary">
+            <span className="mt-1 text-center text-[10px] text-text-secondary sm:text-ui-xs">
               {cell.label}
             </span>
           </div>
         ))}
       </div>
-      <p className="text-center text-ui-sm text-text-secondary">
+      <p className="px-1 text-center text-ui-sm text-text-secondary">
         {parts.done
           ? t(locale, publicCopy.comingSoon.done)
           : t(locale, publicCopy.comingSoon.until)}
       </p>
       {!parts.done ? (
-        <p className="text-center text-ui-xs text-text-disabled">
+        <p className="px-1 text-center text-ui-xs text-text-disabled">
           {t(locale, publicCopy.comingSoon.zeroHint)}
         </p>
       ) : null}
