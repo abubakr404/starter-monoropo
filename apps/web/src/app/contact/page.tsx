@@ -30,17 +30,17 @@ export default function ContactPage() {
 
   return (
     <PublicShell>
-      <header className="mb-6 space-y-3 sm:mb-7">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <header className="mb-6 min-w-0 space-y-3 sm:mb-7">
+        <h1 className="text-balance break-words text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {t(locale, copy.title)}
         </h1>
-        <p className="max-w-2xl text-ui-sm text-text-secondary sm:text-ui-base">
+        <p className="max-w-2xl text-pretty break-words text-ui-sm text-text-secondary sm:text-ui-base">
           {t(locale, copy.intro)}
         </p>
       </header>
 
-      <div className="grid min-w-0 gap-5 sm:gap-7 lg:grid-cols-2">
-        <aside className="order-2 flex min-w-0 flex-col gap-2 lg:order-1">
+      <div className="grid w-full min-w-0 gap-5 sm:gap-7 lg:grid-cols-2">
+        <aside className="order-2 flex w-full min-w-0 flex-col gap-2 lg:order-1">
           {copy.channels.map((channel) => {
             const value =
               typeof channel.value === "string"
@@ -50,68 +50,73 @@ export default function ContactPage() {
             return (
               <div
                 key={channel.icon}
-                className="flex min-w-0 items-center gap-3 rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-3 py-3.5 sm:px-4"
+                className="flex w-full min-w-0 items-start gap-3 overflow-hidden rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-3 py-3.5 sm:items-center sm:px-4"
               >
-                <Icon
-                  icon={Phosphor}
-                  size={24}
-                  weight="regular"
-                  className="shrink-0 text-foreground"
-                />
                 <div className="min-w-0 flex-1">
                   <p className="text-ui-sm font-semibold text-foreground">
                     {t(locale, channel.title)}
                   </p>
-                  <p className="break-words text-ui-sm text-text-secondary">
+                  <p className="mt-0.5 break-words text-ui-sm leading-snug text-text-secondary [overflow-wrap:anywhere]">
                     {value}
                   </p>
                 </div>
+                <Icon
+                  icon={Phosphor}
+                  size={24}
+                  weight="regular"
+                  className="mt-0.5 shrink-0 text-foreground sm:mt-0"
+                />
               </div>
             );
           })}
         </aside>
 
         <form
-          className="order-1 flex min-w-0 flex-col gap-4 rounded-[var(--ui-radius-lg,12px)] border border-border bg-card p-4 sm:p-6 lg:order-2"
+          className="order-1 flex w-full min-w-0 flex-col gap-4 overflow-hidden rounded-[var(--ui-radius-lg,12px)] border border-border bg-card p-4 sm:p-6 lg:order-2"
           onSubmit={(event) => {
             event.preventDefault();
             setSent(true);
           }}
         >
           <FormField
+            id="contact-name"
             label={t(locale, copy.name)}
             name="name"
             placeholder={t(locale, copy.namePh)}
             required
-            className="w-full"
           />
           <FormField
+            id="contact-email"
             label={t(locale, copy.email)}
             name="email"
             type="email"
             placeholder={t(locale, copy.emailPh)}
             required
-            className="w-full"
             autoComplete="email"
           />
-          <div className="w-full space-y-2">
-            <Label htmlFor="contact-message">{t(locale, copy.message)}</Label>
+          <div className="min-w-0 w-full space-y-2">
+            <Label htmlFor="contact-message" className="block w-full">
+              {t(locale, copy.message)}
+            </Label>
             <Textarea
               id="contact-message"
               name="message"
               placeholder={t(locale, copy.messagePh)}
               required
               rows={4}
-              className="min-h-28 w-full"
+              className="min-h-28"
             />
           </div>
-          <div className="w-full">
-            <Button type="submit" className="h-11 w-full sm:h-10 sm:w-auto">
+          <div className="min-w-0 w-full">
+            <Button
+              type="submit"
+              className="h-11 w-full max-w-full sm:h-10 sm:w-auto"
+            >
               {t(locale, copy.send)}
             </Button>
             {sent ? (
               <p
-                className="mt-2 text-ui-sm text-[hsl(var(--ui-success-main))]"
+                className="mt-2 break-words text-ui-sm text-[hsl(var(--ui-success-main))]"
                 role="status"
               >
                 {locale === "ar"

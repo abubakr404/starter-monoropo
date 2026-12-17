@@ -93,7 +93,7 @@ export function WebShell({
         data-shell="web"
         data-shell-layout={layout}
         className={cn(
-          "flex min-h-svh flex-col bg-background text-foreground",
+          "flex min-h-svh w-full max-w-[100vw] flex-col overflow-x-clip bg-background text-foreground",
           className,
         )}
         {...props}
@@ -117,7 +117,7 @@ export function WebShell({
         )}
         <main
           className={cn(
-            "flex min-h-0 flex-1 flex-col",
+            "flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-x-clip",
             isDashboard && "bg-background-neutral",
           )}
         >

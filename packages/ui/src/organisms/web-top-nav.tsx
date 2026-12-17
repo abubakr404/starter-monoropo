@@ -149,8 +149,8 @@ export function WebTopNav({
       data-slot="web-top-nav"
       data-auth={auth}
       className={cn(
-        "flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-3 sm:h-16 sm:gap-4 sm:px-6",
-        isAr && "flex-row-reverse",
+        // Rely on ancestor `dir` for RTL — do not also flex-row-reverse (double-flip).
+        "flex h-14 w-full min-w-0 shrink-0 items-center justify-between gap-2 overflow-x-clip border-b border-border bg-card px-3 sm:h-16 sm:gap-4 sm:px-6",
         className,
       )}
       {...props}
@@ -161,14 +161,11 @@ export function WebTopNav({
         size="sm"
         brand={brand}
         brandAr={brandAr}
-        className="shrink-0"
+        className="min-w-0 shrink"
       />
 
       <nav
-        className={cn(
-          "hidden min-w-0 flex-1 items-center justify-center gap-3 text-[13px] font-medium text-text-secondary md:flex md:gap-5",
-          isAr && "flex-row-reverse",
-        )}
+        className="hidden min-w-0 flex-1 items-center justify-center gap-3 text-[13px] font-medium text-text-secondary md:flex md:gap-5"
       >
         {navItems.map((item) => {
           const label = isAr && item.labelAr ? item.labelAr : item.label;
@@ -176,10 +173,7 @@ export function WebTopNav({
             <a
               key={item.label}
               href={item.href ?? "#"}
-              className={cn(
-                "inline-flex items-center gap-1.5 whitespace-nowrap hover:text-foreground",
-                isAr && "flex-row-reverse",
-              )}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-foreground"
             >
               {item.icon ? (
                 <Icon icon={item.icon} size={24} weight="regular" />
@@ -190,12 +184,7 @@ export function WebTopNav({
         })}
       </nav>
 
-      <div
-        className={cn(
-          "flex shrink-0 items-center gap-1.5 sm:gap-2",
-          isAr && "flex-row-reverse",
-        )}
-      >
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         {showUtilityActions ? (
           <>
             <ButtonIcon
@@ -236,10 +225,7 @@ export function WebTopNav({
               data-slot="web-top-nav-user"
               onClick={onUserMenuClick ?? onCtaClick}
               aria-label={isAr ? "قائمة المستخدم" : "User menu"}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-full bg-background-neutral py-1 pl-1.5 pr-2",
-                isAr && "flex-row-reverse pl-2 pr-1.5",
-              )}
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-background-neutral py-1 ps-1.5 pe-2"
             >
               <span className="flex size-6 items-center justify-center rounded-full bg-primary-main text-[10px] font-semibold text-primary-contrast">
                 {userInitials}
@@ -251,7 +237,7 @@ export function WebTopNav({
           <Button
             size="sm"
             onClick={onCtaClick}
-            className="bg-primary-main text-primary-contrast hover:bg-primary-darker dark:bg-white dark:text-primary-lighter dark:hover:bg-white/90"
+            className="max-w-[9.5rem] truncate bg-primary-main px-2.5 text-primary-contrast hover:bg-primary-darker sm:max-w-none sm:px-px-sm dark:bg-white dark:text-primary-lighter dark:hover:bg-white/90"
           >
             {isAr ? ctaLabelAr : ctaLabel}
           </Button>

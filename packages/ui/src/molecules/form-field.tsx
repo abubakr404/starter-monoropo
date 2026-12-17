@@ -14,9 +14,17 @@ export const FormField = React.forwardRef<HTMLInputElement, FormFieldProps>(
     const fieldId = id ?? label.toLowerCase().replace(/\s+/g, "-");
 
     return (
-      <div className={cn("space-y-2", className)}>
-        <Label htmlFor={fieldId}>{label}</Label>
-        <Input id={fieldId} ref={ref} aria-invalid={!!error} {...props} />
+      <div className={cn("min-w-0 w-full space-y-2", className)}>
+        <Label htmlFor={fieldId} className="block w-full">
+          {label}
+        </Label>
+        <Input
+          id={fieldId}
+          ref={ref}
+          aria-invalid={!!error}
+          className="min-w-0 max-w-full"
+          {...props}
+        />
         {description && !error && (
           <p className="text-sm text-muted-foreground">{description}</p>
         )}

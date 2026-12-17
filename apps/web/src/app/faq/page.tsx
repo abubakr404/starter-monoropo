@@ -33,14 +33,18 @@ export default function FaqPage() {
         </p>
       </header>
 
-      <div className="min-w-0 rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-3 sm:px-5">
+      <div className="w-full min-w-0 overflow-hidden rounded-[var(--ui-radius-lg,12px)] border border-border bg-card px-3 sm:px-5">
         <Accordion type="single" collapsible defaultValue="item-0">
           {copy.items.map((item, index) => (
             <AccordionItem key={item.q.en} value={`item-${index}`}>
-              <AccordionTrigger className="min-h-11 gap-3 text-start text-ui-sm sm:min-h-0 sm:text-ui-sm">
-                {t(locale, item.q)}
+              <AccordionTrigger className="min-h-11 gap-3 text-start text-ui-sm [&>svg]:shrink-0">
+                <span className="min-w-0 flex-1 break-words text-start">
+                  {t(locale, item.q)}
+                </span>
               </AccordionTrigger>
-              <AccordionContent>{t(locale, item.a)}</AccordionContent>
+              <AccordionContent className="break-words">
+                {t(locale, item.a)}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
